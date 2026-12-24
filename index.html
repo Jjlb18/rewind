@@ -46,6 +46,9 @@ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-conte
 #shout{position:fixed;z-index:9;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-3deg);width:max-content;max-width:92vw;background:var(--paper);border:5px solid var(--ink);border-radius:22px;padding:18px 40px;text-align:center;font-size:clamp(36px,7vw,84px);overflow-wrap:anywhere;pointer-events:none;animation:shout 2.2s both}#shout small{display:block;font:800 26px Figtree,system-ui,sans-serif;color:var(--blue)}
 @keyframes shout{0%{opacity:0;scale:.4}12%{opacity:1;scale:1.1}20%{scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:.9}}@keyframes land{from{scale:0}}
 dialog{width:min(620px,94vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:24px}dialog::backdrop{background:rgb(20 20 43/.6)}
+#seat{position:fixed;inset:0 0 0 auto;width:390px;background:var(--sun);border-left:5px solid var(--ink);z-index:3}#seat iframe{border:0;width:100%;height:100%;display:block}
+@media(min-width:1000px){.seated #host .wrap{max-width:none;margin:0;padding-right:430px}.seated #host .two{gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seated #clock{font-size:clamp(80px,11vw,150px)}}
+@media(max-width:999px){#seat{position:static;width:auto;height:560px;border:5px solid var(--ink);border-radius:18px;overflow:hidden;margin:20px}}
 #cover{width:170px;height:170px;border:3px solid var(--ink);border-radius:12px}
 a{color:var(--blue);font-weight:600}
 #podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:36px auto 24px;text-align:center}
@@ -61,7 +64,7 @@ a{color:var(--blue);font-weight:600}
 <body>
 <!-- big screen -->
 <div id="host"><div class="wrap">
-  <header id="bar" hidden><b>Rewind UK</b><b id="mid"></b><b id="joinAt"></b><button id="change">Change game</button></header>
+  <header id="bar" hidden><b>Rewind UK</b><b id="mid"></b><b id="joinAt"></b><span class="row" style="gap:8px"><button class="me">Play too</button><button id="change">Change game</button></span></header>
 
   <section id="setup">
     <h1>Rewind UK party</h1>
@@ -86,7 +89,7 @@ a{color:var(--blue);font-weight:600}
   <section id="lobby" hidden>
     <div class="two">
       <div class="stack"><h2>Scan to join</h2><div id="qr"></div><p>or open <b id="url" style="overflow-wrap:anywhere"></b> and enter</p><div id="code" class="big"></div></div>
-      <div class="stack"><h2 id="pc">Waiting for players</h2><ul id="chips" class="chips"></ul><p id="kickTip" hidden>Click a name to remove it.</p><button id="begin" class="hot" disabled>Start game</button><button id="change2">Change settings</button><p id="lErr" class="err" role="status"></p></div>
+      <div class="stack"><h2 id="pc">Waiting for players</h2><ul id="chips" class="chips"></ul><p id="kickTip" hidden>Click a name to remove it.</p><button id="begin" class="hot" disabled>Start game</button><button class="me">Play too</button><button id="change2">Change settings</button><p id="lErr" class="err" role="status"></p></div>
     </div>
   </section>
 
@@ -1855,7 +1858,7 @@ function create(){
   peer.on('error',e=>{if(phase!=='setup')return;peer.destroy();reset();if(e.type==='unavailable-id')return create();$('hErr').textContent='Couldn’t reach the game server. Check your connection and try again.'})}
 function lobby(){
   phase='lobby';round=0;P.forEach(p=>{p.score=p.base=0;Object.assign(p,blank())});
-  const link=base().split('?')[0]+'?v=7#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
+  const link=base().split('?')[0]+'?v=8#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
   $('url').textContent=base().replace(/^https?:\/\//,'');$('code').textContent=code;$('joinAt').textContent='Join code '+code;
   makeDeck();prep();show('lobby');players();tellAll()}
 function makeDeck(){
@@ -1897,7 +1900,7 @@ function gain(p){
   return 0}
 function players(){
   const a=[...P.values()];$('pc').textContent=a.length?a.length+(a.length===1?' player':' players'):'Waiting for players';$('begin').disabled=!a.length;$('kickTip').hidden=!a.length;
-  $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
+  $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{if(p.conn?.local)return standUp();banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
 /* shows who got it, and never what the song is; several at once take turns */
 let queue=[],shouting=0,closing=false;
 function announce(p){const n=speed(p);$('found').append(el('li',ord(n)+' '+p.name));queue.push([p.name,n]);if(!shouting)nextShout()}
@@ -1967,6 +1970,19 @@ function finish(){
   $('rest').textContent=r.slice(3).map(p=>`${rankOf(p)}. ${p.name} ${p.score.toLocaleString('en-GB')}`).join('   ');show('end');tellAll()}
 $('create').onclick=create;$('begin').onclick=nextRound;$('next').onclick=()=>round>=opt.n?finish():nextRound();$('finish').onclick=finish;$('hold').onclick=hold;$('endRound').onclick=reveal;$('again').onclick=()=>startOver({...opt,n:chosen().n});
 /* close the room, let the phones know, and go back to the start */
+/* ---- the host playing on this screen: the phone page in a side panel, wired straight to this one ---- */
+const copy=m=>JSON.parse(JSON.stringify(m));
+window.rewindLocal=deliver=>{const c={open:true,local:true,close(){c.open=false},send:m=>{const x=copy(m);setTimeout(()=>{if(c.open)deliver(x)})}};
+  return{get open(){return c.open},close:c.close,send:m=>{const x=copy(m);setTimeout(()=>heard(c,x))}}};
+const meButtons=on=>document.querySelectorAll('.me').forEach(b=>b.textContent=on?'Stop playing':'Play too');
+function sitDown(){
+  const d=el('div'),f=el('iframe');d.id='seat';f.title='Your guesses';f.src=location.href.split(/[?#]/)[0]+'?v=8#'+code;d.append(f);$('host').append(d);document.body.classList.add('seated');meButtons(true)}
+function standUp(){
+  $('seat')?.remove();document.body.classList.remove('seated');meButtons(false);
+  for(const p of [...P.values()])if(p.conn?.local){p.conn.close();P.delete(p.pid)}
+  players();if(phase==='ask')count()}
+document.querySelectorAll('.me').forEach(b=>b.onclick=()=>$('seat')?standUp():sitDown());
+
 /* ---- changing the game while everyone stays connected ---- */
 let nextOpt=null;
 function openChange(){
@@ -1996,7 +2012,10 @@ function phone(c){
   try{me=sessionStorage.getItem('rewind-pid')}catch{}
   if(!me){me=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16)).join('');try{sessionStorage.setItem('rewind-pid',me)}catch{}}}
 function dial(){
-  if(out)return;clearTimeout(trying);trying=setTimeout(()=>{if(!link?.open){if(!joined)$('pErr').textContent='Still trying to connect. Check your internet and that the game is open on the big screen.';dial()}},10000);
+  if(out)return;
+  let direct;try{direct=self!==top&&parent.rewindLocal}catch{}
+  if(direct){link=direct(m=>{last=Date.now();$('pErr').textContent='';got(m)});last=Date.now();link.send({t:'hi',pid:me,name:$('nick').value});return}
+  clearTimeout(trying);trying=setTimeout(()=>{if(!link?.open){if(!joined)$('pErr').textContent='Still trying to connect. Check your internet and that the game is open on the big screen.';dial()}},10000);
   try{link?.close()}catch{}
   const go=()=>{const l=link=pp.connect(PRE+room,{reliable:true});
     l.on('open',()=>{if(l!==link)return;last=Date.now();l.send({t:'hi',pid:me,name:$('nick').value})});
