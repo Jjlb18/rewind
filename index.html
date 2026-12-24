@@ -42,6 +42,9 @@ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-conte
 #rows b{overflow-wrap:anywhere}#rows .pts{font-weight:800;text-align:right}#rows .pts small{display:block;font-weight:600;color:var(--blue)}
 .ans{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
 .ans span,#past li{padding:4px 12px;font-size:15px;font-weight:600;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;overflow-wrap:anywhere}.ans .right,#past .right{background:var(--blue)}.ans .artist,#past .artist{background:var(--red)}
+#found{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#found li{background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:800;font-size:20px;overflow-wrap:anywhere;animation:land .5s}
+#shout{position:fixed;z-index:9;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-3deg);width:max-content;max-width:92vw;background:var(--paper);border:5px solid var(--ink);border-radius:22px;padding:18px 40px;text-align:center;font-size:clamp(36px,7vw,84px);overflow-wrap:anywhere;pointer-events:none;animation:shout 2.2s both}#shout small{display:block;font:800 26px Figtree,system-ui,sans-serif;color:var(--blue)}
+@keyframes shout{0%{opacity:0;scale:.4}12%{opacity:1;scale:1.1}20%{scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:.9}}@keyframes land{from{scale:0}}
 #cover{width:170px;height:170px;border:3px solid var(--ink);border-radius:12px}
 a{color:var(--blue);font-weight:600}
 #podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:36px auto 24px;text-align:center}
@@ -69,7 +72,7 @@ a{color:var(--blue);font-weight:600}
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Gap between sections<select id="oT"><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="7" selected>7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option></select></label>
           <label>Years<select id="oE"><option value="1980-2026">All, 1980 to 2026</option><option value="1980-1990">1980 to 1990</option><option value="1990-2000">1990 to 2000</option><option value="2000-2010">2000 to 2010</option><option value="2010-2020">2010 to 2020</option><option value="2020-2026">2020 to 2026</option><optgroup label="One year"><option value="2026-2026">2026</option><option value="2025-2025">2025</option><option value="2024-2024">2024</option><option value="2023-2023">2023</option><option value="2022-2022">2022</option><option value="2021-2021">2021</option><option value="2020-2020">2020</option><option value="2019-2019">2019</option><option value="2018-2018">2018</option><option value="2017-2017">2017</option><option value="2016-2016">2016</option><option value="2015-2015">2015</option><option value="2014-2014">2014</option><option value="2013-2013">2013</option><option value="2012-2012">2012</option><option value="2011-2011">2011</option><option value="2010-2010">2010</option><option value="2009-2009">2009</option><option value="2008-2008">2008</option><option value="2007-2007">2007</option><option value="2006-2006">2006</option><option value="2005-2005">2005</option><option value="2004-2004">2004</option><option value="2003-2003">2003</option><option value="2002-2002">2002</option><option value="2001-2001">2001</option><option value="2000-2000">2000</option><option value="1999-1999">1999</option><option value="1998-1998">1998</option><option value="1997-1997">1997</option><option value="1996-1996">1996</option><option value="1995-1995">1995</option><option value="1994-1994">1994</option><option value="1993-1993">1993</option><option value="1992-1992">1992</option><option value="1991-1991">1991</option><option value="1990-1990">1990</option><option value="1989-1989">1989</option><option value="1988-1988">1988</option><option value="1987-1987">1987</option><option value="1986-1986">1986</option><option value="1985-1985">1985</option><option value="1984-1984">1984</option><option value="1983-1983">1983</option><option value="1982-1982">1982</option><option value="1981-1981">1981</option><option value="1980-1980">1980</option></optgroup></select></label>
-          <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="s">Soul, R&amp;B, rap, reggae</option></select></label>
+          <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="s">Soul, R&amp;B, rap, reggae</option><option value="x">Christmas songs</option></select></label>
         </div>
         <label id="addrBox" hidden>Web address of this page<input id="addr" type="url" placeholder="https://name.github.io/rewind/"><span style="font-weight:400">You opened this as a file on your computer, which phones can’t reach. Put the file online, then open it there, or paste its address here.</span></label>
         <p id="pool" role="status"></p>
@@ -96,7 +99,7 @@ a{color:var(--blue);font-weight:600}
         <g class="reel"><circle cx="176" cy="176" r="25" fill="#fff"/><path d="M176 153v13M176 186v13M153 176h13M186 176h13" stroke="#14142b" stroke-width="7"/></g><g class="reel"><circle cx="384" cy="176" r="25" fill="#fff"/><path d="M384 153v13M384 186v13M361 176h13M394 176h13" stroke="#14142b" stroke-width="7"/></g>
         <path d="M112 350l22-68h292l22 68z" fill="#ffd21f" stroke="#14142b" stroke-width="6"/><g fill="#14142b"><circle cx="176" cy="320" r="11"/><circle cx="384" cy="320" r="11"/></g>
       </svg>
-      <div class="stack" style="text-align:center"><p id="cue" class="big" style="font-size:28px"></p><div id="clock" class="big"></div><div id="secs"></div><div class="meter"><div id="fill"></div></div><h2 id="got"></h2><div class="row" style="justify-content:center"><button id="endRound">Show answer now</button></div></div>
+      <div class="stack" style="text-align:center"><p id="cue" class="big" style="font-size:28px"></p><div id="clock" class="big"></div><div id="secs"></div><div class="meter"><div id="fill"></div></div><ul id="found" aria-live="polite"></ul><h2 id="got"></h2><div class="row" style="justify-content:center"><button id="endRound">Show answer now</button></div></div>
     </div>
   </section>
 
@@ -128,10 +131,10 @@ a{color:var(--blue);font-weight:600}
 
 <script>
 {
-/* Add songs here: Artist|Title|Year|Genre   (put ; between artists on a duet)
+/* Add songs here: Artist|Title|Year|Genre   (put ; between artists on a duet, and add |x for a Christmas song)
    Genres: p pop, r rock and indie, d dance and electronic, s soul, R&B, rap and reggae */
 const SONGS=`Wham!|Wake Me Up Before You Go-Go|1984|p
-Wham!|Last Christmas|1984|p
+Wham!|Last Christmas|1984|p|x
 Wham!|Club Tropicana|1983|p
 Wham!|Freedom|1984|p
 Wham!|I'm Your Man|1985|p
@@ -193,7 +196,7 @@ Pet Shop Boys|Always on My Mind|1987|d
 Pet Shop Boys|Heart|1988|d
 Frankie Goes to Hollywood|Relax|1983|p
 Frankie Goes to Hollywood|Two Tribes|1984|p
-Frankie Goes to Hollywood|The Power of Love|1984|p
+Frankie Goes to Hollywood|The Power of Love|1984|p|x
 Kate Bush|Running Up That Hill|1985|p
 Kate Bush|Cloudbusting|1985|p
 Kate Bush|Babooshka|1980|p
@@ -291,7 +294,7 @@ Modern English|I Melt with You|1982|r
 Echo & The Bunnymen|The Killing Moon|1984|r
 The Jam|Town Called Malice|1982|r
 The Jam|Going Underground|1980|r
-Shakin' Stevens|Merry Christmas Everyone|1985|p
+Shakin' Stevens|Merry Christmas Everyone|1985|p|x
 Big Country|In a Big Country|1983|r
 The Housemartins|Happy Hour|1986|r
 Johnny Hates Jazz|Shattered Dreams|1987|p
@@ -408,7 +411,7 @@ Robbie Williams|Let Me Entertain You|1998|p
 Robbie Williams|Millennium|1998|p
 Robbie Williams|She's the One|1999|p
 Robbie Williams|Rock DJ|2000|p
-East 17|Stay Another Day|1994|p
+East 17|Stay Another Day|1994|p|x
 East 17|House of Love|1992|p
 All Saints|Never Ever|1997|p
 All Saints|Pure Shores|2000|p
@@ -965,7 +968,7 @@ Prospa ; Murda Beatz|Baby|2026|d
 Bebe Rexha ; Faithless|New Religion|2026|d
 Paul McCartney|Home to Us|2026|r
 The Rolling Stones|In the Stars|2026|r
-Jona Lewie|Stop the Cavalry|1980|p
+Jona Lewie|Stop the Cavalry|1980|p|x
 Sheena Easton|9 to 5|1980|p
 Kelly Marie|Feels Like I'm in Love|1980|p
 Sheena Easton|Modern Girl|1980|p
@@ -1064,12 +1067,12 @@ Blancmange|Living on the Ceiling|1982|r
 Culture Club|Time (Clock of the Heart)|1982|p
 Fleetwood Mac|Oh Diane|1982|r
 Wah!|The Story of the Blues|1982|r
-David Essex|A Winter's Tale|1982|p
+David Essex|A Winter's Tale|1982|p|x
 Bucks Fizz|If You Can't Stand the Heat|1982|p
 Supertramp|It's Raining Again|1982|r
 David Bowie ; Bing Crosby|Peace on Earth|1982|r
 Dexys Midnight Runners|Let's Get This Straight|1982|r
-Cliff Richard|Little Town|1982|p
+Cliff Richard|Little Town|1982|p|x
 Haircut 100|Love Plus One|1982|p
 The Stranglers|Golden Brown|1982|r
 Tight Fit|Fantasy Island|1982|p
@@ -1090,7 +1093,7 @@ Musical Youth|Never Gonna Give You Up|1983|s
 Snowy White|Bird of Paradise|1983|s
 Paul McCartney ; Michael Jackson|Say Say Say|1983|p
 Mike Oldfield|Moonlight Shadow|1983|r
-Pretenders|2000 Miles|1983|r
+Pretenders|2000 Miles|1983|r|x
 Wham!|Bad Boys|1983|p
 Howard Jones|New Song|1983|p
 Shakin' Stevens|Cry Just a Little Bit|1983|p
@@ -1149,7 +1152,7 @@ UB40|I Got You Babe|1985|s
 Dee C. Lee|See the Day|1985|s
 Paul Young|Every Time You Go Away|1985|s
 David Grant ; Jaki Graham|Could It Be I'm Falling in Love|1985|s
-Band Aid|Do They Know It's Christmas|1985|p
+Band Aid|Do They Know It's Christmas|1984|p|x
 Marillion|Kayleigh|1985|r
 Level 42|Something About You|1985|p
 David Bowie and Mick Jagger|Dancing in the Street|1985|r
@@ -1209,7 +1212,7 @@ Mel & Kim|Respectable|1987|p
 Wet Wet Wet|Angel Eyes|1987|p
 Rick Astley|Whenever You Need Somebody|1987|p
 The Christians|Ideal World|1987|p
-The Pogues|Fairytale of New York|1987|r
+The Pogues|Fairytale of New York|1987|r|x
 The Proclaimers|Letter from America|1987|r
 Fleetwood Mac|Little Lies|1987|r
 The Housemartins|Build|1987|r
@@ -1247,7 +1250,7 @@ Wet Wet Wet|Wishing I Was Lucky|1987|p
 Bananarama|Love in the First Degree|1987|p
 Wet Wet Wet|Sweet Little Mystery|1987|p
 Cliff Richard|Some People|1987|p
-Chris Rea|Driving Home for Christmas|1988|p
+Chris Rea|Driving Home for Christmas|1988|p|x
 Yazz|Stand Up for Your Love Rights|1988|p
 Phil Collins|Two Hearts|1988|p
 Kim Wilde|Four Letter Word|1988|p
@@ -1277,7 +1280,7 @@ Maxi Priest|Wild World|1988|s
 Wee Papa Girl Rappers|Wee Rule|1988|s
 Aswad|Don't Turn Around|1988|s
 Brother Beyond|He Ain't No Competition|1988|p
-Cliff Richard|Mistletoe and Wine|1988|p
+Cliff Richard|Mistletoe and Wine|1988|p|x
 Brother Beyond|The Harder I Try|1988|p
 Phil Collins|Groovy Kind of Love|1988|p
 Bros|I Quit|1988|p
@@ -1371,7 +1374,7 @@ Rod Stewart ; Tina Turner|It Takes Two|1990|p
 808 State|Cubik|1990|d
 Robert Palmer|Mercy Mercy Me|1990|r
 Adamski|The Space Jungle|1990|d
-Cliff Richard|Saviour's Day|1990|p
+Cliff Richard|Saviour's Day|1990|p|x
 George Michael|Praying for Time|1990|p
 Del Amitri|Nothing Ever Happens|1990|r
 The Stone Roses|One Love|1990|r
@@ -1839,7 +1842,7 @@ Gareth Gates|Spirit in the Sky|2003|p
 Daniel Bedingfield|Never Gonna Leave Your Side|2003|p
 Sugababes|Hole in the Head|2003|p
 Busted|Crashed the Wedding|2003|p
-The Darkness|Christmas Time (Don't Let the Bells End)|2003|r
+The Darkness|Christmas Time (Don't Let the Bells End)|2003|r|x
 Oasis|Songbird|2003|r
 Stereophonics|Maybe Tomorrow|2003|r
 Blur|Out of Time|2003|r
@@ -2118,7 +2121,7 @@ The Wanted|All Time Low|2010|p
 Take That|The Flood|2010|p
 Olly Murs|Please Don't Let Me Go|2010|p
 Scouting for Girls|This Ain't a Love Song|2010|p
-Coldplay|Christmas Lights|2010|r
+Coldplay|Christmas Lights|2010|r|x
 Fyfe Dangerfield|She's Always a Woman|2010|r
 Muse|Neutron Star Collision (Love Is Forever)|2010|r
 Hurts|Wonderful Life|2010|r
@@ -2221,7 +2224,7 @@ Jessie J|Laserlight|2012|p
 Emeli Sandé|My Kind of Love|2012|s
 Labrinth|Express Yourself|2012|s
 The Wanted|Chasing the Sun|2012|p
-Gabrielle Aplin|The Power of Love|2012|p
+Gabrielle Aplin|The Power of Love|2012|p|x
 Conor Maynard|Can't Say No|2012|p
 Conor Maynard|Turn Around|2012|p
 Military Wives|Wherever You Are|2012|p
@@ -2231,7 +2234,7 @@ Marina & The Diamonds|Primadonna|2012|p
 Sub Focus|Tidal Wave|2012|d
 Little Mix|DNA|2012|p
 Amelia Lily|You Bring Me Joy|2012|p
-Leona Lewis|One More Sleep|2013|p
+Leona Lewis|One More Sleep|2013|p|x
 Ellie Goulding|How Long Will I Love You|2013|p
 Ed Sheeran|I See Fire|2013|p
 Olly Murs|Dear Darlin'|2013|p
@@ -2384,7 +2387,7 @@ Offaiah|Trouble|2016|d
 Adele|Water Under the Bridge|2016|p
 Robbie Williams|Love My Life|2016|p
 Riton|Rinse & Repeat|2016|d
-Matt Terry|When Christmas Comes Around|2016|p
+Matt Terry|When Christmas Comes Around|2016|p|x
 Snakehips|Cruel|2016|d
 Sigma|Find Me|2016|d
 Sigma|Cry|2016|d
@@ -2570,12 +2573,12 @@ Headie One|Princess Cuts|2020|s
 J Hus|Play Play|2020|s
 Rudimental|Come Over|2020|d
 DigDat|Ei8ht Mile|2020|s
-Jess Glynne|This Christmas|2020|p
+Jess Glynne|This Christmas|2020|p|x
 Nathan Dawe ; Little Mix|No Time for Tears|2020|d
 Sam Smith|To Die For|2020|p
 Anne-Marie|Birthday|2020|p
 Elton John ; Dua Lipa|Cold Heart|2021|p
-Ed Sheeran ; Elton John|Merry Christmas|2021|p
+Ed Sheeran ; Elton John|Merry Christmas|2021|p|x
 Ella Henderson ; Tom Grennan|Let's Go Home Together|2021|p
 Anne-Marie|Don't Play|2021|p
 Coldplay ; BTS|My Universe|2021|r
@@ -2675,7 +2678,7 @@ Chase & Status|Liquor & Cigarettes|2023|d
 Tom Odell|Black Friday|2023|p
 Digga D|Energy|2023|s
 Headie One|Martin's Sofa|2023|s
-Sam Ryder|You're Christmas to Me|2023|p
+Sam Ryder|You're Christmas to Me|2023|p|x
 Hannah Laing ; HVRR|Party All the Time|2023|d
 Dave|Trojan Horse|2023|s
 Tom Grennan|Here|2023|p
@@ -2716,7 +2719,7 @@ KSI|Thick of It|2024|p
 Good Neighbours|Home|2024|p
 Charli xcx|Sympathy Is a Knife|2024|p
 Perrie|Forget About Us|2024|p
-Tom Grennan|It Can't Be Christmas|2024|p
+Tom Grennan|It Can't Be Christmas|2024|p|x
 Charli xcx|Von Dutch|2024|p
 Charli xcx|Talk Talk|2024|p
 Clean Bandit|Cry Baby|2024|d
@@ -2768,7 +2771,30 @@ JADE|It Girl|2025|p
 Central Cee ; Sexyy Red|Guilt Trippin|2025|s
 Black Sabbath|War Pigs|2025|r
 Sam Fender|Remember My Name|2025|r
-Black Sabbath|Iron Man|2025|r`.split('\n').map((l,id)=>{const [a,t,y,g]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g}});
+Slade|Merry Xmas Everybody|1973|r|x
+Wizzard|I Wish It Could Be Christmas Everyday|1973|r|x
+Elton John|Step into Christmas|1973|p|x
+John Lennon ; Yoko Ono|Happy Xmas (War Is Over)|1971|r|x
+Paul McCartney|Wonderful Christmastime|1979|p|x
+Greg Lake|I Believe in Father Christmas|1975|r|x
+Mud|Lonely This Christmas|1974|r|x
+Mike Oldfield|In Dulci Jubilo|1975|r|x
+Jethro Tull|Ring Out, Solstice Bells|1976|r|x
+Steeleye Span|Gaudete|1973|r|x
+Showaddywaddy|Hey Mister Christmas|1974|r|x
+Kate Bush|December Will Be Magic Again|1980|p|x
+Queen|Thank God It's Christmas|1984|r|x
+Aled Jones|Walking in the Air|1985|p|x
+Shakin' Stevens|Blue Christmas|1982|r|x
+Mel Smith ; Kim Wilde|Rockin' Around the Christmas Tree|1987|p|x
+Saint Etienne|I Was Born on Christmas Day|1993|d|x
+Girls Aloud|Not Tonight Santa|2005|p|x
+Status Quo|It's Christmas Time|2008|r|x
+The Wombats|Is This Christmas?|2008|r|x
+George Michael|December Song (I Dreamed of Christmas)|2009|p|x
+Pet Shop Boys|It Doesn't Often Snow at Christmas|2009|d|x
+Erasure|Gaudete|2013|d|x
+Sam Smith|Have Yourself a Merry Little Christmas|2014|p|x`.split('\n').map((l,id)=>{const [a,t,y,g,x]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g,xmas:!!x}});
 /* Other names people may search for */
 const ALSO={"I'm Gonna Be (500 Miles)":['500 miles'],"If You Tolerate This Your Children Will Be Next":['if you tolerate this'],"Running Up That Hill":['a deal with god'],"5, 6, 7, 8":['5678'],"Sweet Dreams (Are Made of This)":['sweet dreams'],
 "Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Boy's a liar":['boys a liar pt 2'],"Florence + The Machine":['florence','florence and the machine'],"Noel Gallagher's High Flying Birds":['noel gallagher'],"Bring Me the Horizon":['bmth'],"Mumford & Sons":['mumford'],"Fred again..":['fred'],"Blinded by Your Grace, Pt. 2":['blinded by your grace'],"Marea (We've Lost Dancing)":['weve lost dancing'],"When the Going Gets Tough, the Tough Get Going":['when the going gets tough'],"The Shapeshifters":['shapeshifters'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
@@ -2832,9 +2858,10 @@ const over=p=>p.ok.s||p.used>=TRIES;
 const blank=()=>({used:0,guesses:[],fr:{s:0,a:0},seq:{s:0,a:0},ok:{s:false,a:false}});
 let arrivals=0;
 
-const inPool=(e,g)=>{const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
+/* Christmas songs come from every year, older classics included */
+const inPool=(e,g)=>{if(g==='x')return SONGS.filter(s=>s.xmas);const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
 const poolNow=()=>inPool($('oE').value,$('oG').value);
-const showPool=()=>$('pool').textContent=poolNow().length+' British songs to draw from';
+const showPool=()=>{const x=$('oG').value==='x';$('oE').disabled=x;$('pool').textContent=poolNow().length+(x?' British Christmas songs, from every year':' British songs to draw from')};
 $('oE').onchange=$('oG').onchange=showPool;showPool();
 function create(){
   const b=base();$('hErr').textContent='';
@@ -2878,7 +2905,7 @@ function heard(c,m){
     p.used++;p.guesses.push({id:g.id,r:song?'right':artist?'artist':'wrong'});
     if(artist&&!p.ok.a){p.ok.a=true;p.fr.a=fr;p.seq.a=++arrivals}
     if(song){p.ok.s=true;p.fr.s=fr;p.seq.s=++arrivals}
-    tell(p);count()}}
+    tell(p);if(song)announce(p);count()}}
 /* right artist: up to 50, right song: up to 100 more; half is for speed */
 const part=(on,max,fr)=>on?max*(.5+.5*fr):0;
 /* Answers reach this screen one at a time, so there is always a first. Each later player
@@ -2893,7 +2920,16 @@ function gain(p){
 function players(){
   const a=[...P.values()];$('pc').textContent=a.length?a.length+(a.length===1?' player':' players'):'Waiting for players';$('begin').disabled=!a.length;$('kickTip').hidden=!a.length;
   $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
-function count(){const on=[...P.values()].filter(p=>live(p)||over(p)),d=on.filter(over).length;$('got').textContent=`${d} of ${on.length} finished`;if(on.length&&d===on.length)reveal()}
+/* shows who got it, and never what the song is; several at once take turns */
+let queue=[],shouting=0,closing=false;
+function announce(p){const n=speed(p);$('found').append(el('li',ord(n)+' '+p.name));queue.push([p.name,n]);if(!shouting)nextShout()}
+function nextShout(){
+  $('shout')?.remove();const q=queue.shift();if(!q){shouting=0;return}
+  const d=el('div',q[0],'big');d.id='shout';d.append(el('small',q[1]===1?'got it first!':'got it! '+ord(q[1])));$('host').append(d);
+  shouting=setTimeout(nextShout,queue.length?1100:2200)}
+function hush(){clearTimeout(shouting);shouting=0;queue=[];$('shout')?.remove()}
+function count(){const on=[...P.values()].filter(p=>live(p)||over(p)),d=on.filter(over).length;$('got').textContent=`${d} of ${on.length} finished`;
+  if(on.length&&d===on.length&&!closing){closing=true;const r=round,j=job,wait=()=>{if(phase==='ask'&&r===round&&j===job&&shouting)return setTimeout(wait,150);closing=false;if(phase==='ask'&&r===round&&j===job)reveal()};setTimeout(wait,300)}}
 
 async function nextRound(){
   clearInterval(auto);
@@ -2909,7 +2945,7 @@ async function nextRound(){
   btn.disabled=false;btn.textContent=was;
   cur=got;round++;prep();save('used',[...load('used',[]),cur.s.id]);
   P.forEach(p=>{p.base=p.score;Object.assign(p,blank())});
-  phase='count';$('mid').textContent=`Song ${round} of ${opt.n}`;$('tl').textContent='Song '+round;$('cue').textContent='Get ready';$('got').textContent='';$('fill').style.width='100%';$('endRound').hidden=true;drawSecs(-1);$('ask').classList.add('still');$('clock').textContent=3;show('ask');tellAll();
+  phase='count';$('mid').textContent=`Song ${round} of ${opt.n}`;$('tl').textContent='Song '+round;$('cue').textContent='Get ready';$('got').textContent='';$('found').replaceChildren();hush();closing=false;$('fill').style.width='100%';$('endRound').hidden=true;drawSecs(-1);$('ask').classList.add('still');$('clock').textContent=3;show('ask');tellAll();
   for(let i=3;i>0;i--){$('clock').textContent=i;await sleep(900);if(me!==job)return}
   au.muted=false;au.currentTime=0;
   try{await au.play()}catch{$('cue').textContent='Click to play the song';$('clock').textContent='▶';await new Promise(r=>$('clock').onclick=r);$('clock').onclick=null;await au.play().catch(()=>{})}
@@ -2929,7 +2965,7 @@ async function nextRound(){
     $('ask').classList.toggle('still',!('play' in st))},25)}
 function drawSecs(n){$('secs').replaceChildren(...SEC.map((x,i)=>el('span',x+'s',i<n?'done':i===n?'now':'')))}
 function reveal(){
-  if(phase!=='ask')return;clearInterval(timer);phase='reveal';au.currentTime=0;au.play().catch(()=>{});
+  if(phase!=='ask')return;clearInterval(timer);hush();phase='reveal';au.currentTime=0;au.play().catch(()=>{});
   $('rT').textContent=cur.s.t;$('rA').textContent=cur.s.a+', '+cur.s.y;$('cover').hidden=!cur.clip.art;if(cur.clip.art)$('cover').src=cur.clip.art;
   $('buy').href=cur.clip.link;$('buy').textContent=cur.clip.shop;$('rErr').textContent='';
   $('finish').hidden=round>=opt.n;score();show('reveal');rest()}
@@ -2947,7 +2983,7 @@ function score(){
     li.append(el('b',rankOf(p)),el('b',p.name),pts,box);return li}));
   tellAll()}
 function finish(){
-  job++;clearInterval(auto);au.pause();phase='end';const r=ranked(),H=[150,210,110],C=['var(--blue)','var(--red)','var(--ink)'];
+  job++;hush();clearInterval(auto);au.pause();phase='end';const r=ranked(),H=[150,210,110],C=['var(--blue)','var(--red)','var(--ink)'];
   $('mid').textContent='Final scores';
   $('podium').replaceChildren(...[1,0,2].map((i,c)=>{const d=el('div');if(r[i]){d.append(el('b',r[i].name),el('span',r[i].score.toLocaleString('en-GB')));const s=el('div',rankOf(r[i]));s.style.cssText=`height:${H[c]}px;background:${C[c]}`;d.append(s)}return d}));
   $('rest').textContent=r.slice(3).map(p=>`${rankOf(p)}. ${p.name} ${p.score.toLocaleString('en-GB')}`).join('   ');show('end');tellAll()}
