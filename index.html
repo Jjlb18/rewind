@@ -41,12 +41,12 @@ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-conte
 #rows li:first-child{background:#fff;box-shadow:inset 0 0 0 3px var(--red)}
 #rows b{overflow-wrap:anywhere}#rows .pts{font-weight:800;text-align:right}#rows .pts small{display:block;font-weight:600;color:var(--blue)}
 .ans{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
-.ans button{min-height:36px;padding:2px 12px;font-size:15px;font-weight:600;border-width:2px;background:var(--ink);color:#fff;text-align:left;overflow-wrap:anywhere}.ans button[aria-pressed=true]{background:var(--blue)}.ans button:hover{background:var(--red)}
+.ans span,#past li{padding:4px 12px;font-size:15px;font-weight:600;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;overflow-wrap:anywhere}.ans .right,#past .right{background:var(--blue)}.ans .artist,#past .artist{background:var(--red)}
 #cover{width:170px;height:170px;border:3px solid var(--ink);border-radius:12px}
 a{color:var(--blue);font-weight:600}
 #podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:36px auto 24px;text-align:center}
 #podium div div{border:3px solid var(--ink);border-radius:14px 14px 0 0;color:#fff;padding-top:14px;font:48px "Bowlby One",Impact,sans-serif}#podium b{display:block;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
-#phone .wrap{max-width:480px}#phone input{width:100%;min-height:58px;font-size:20px}#phone .hot{width:100%}#phone input:disabled{background:var(--blue);color:#fff;opacity:1;-webkit-text-fill-color:#fff}
+#phone .wrap{max-width:480px}#phone input{width:100%;min-height:58px;font-size:20px}#phone .hot{width:100%}#ansForm{gap:12px}#opts{max-height:42vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:3px solid var(--ink);border-radius:12px}#opts div{padding:12px 14px;border-bottom:1px solid #d9d4bd;cursor:pointer;line-height:1.3}#opts div:last-child{border:0}#opts b{display:block}#opts [aria-selected=true]{background:var(--blue);color:#fff}#past{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 #pcard{text-align:center;min-height:60vh;display:grid;align-content:center;gap:14px}
 .full{color:#fff}.good{background:var(--blue)}.bad{background:var(--ink)}.full a{color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -64,7 +64,7 @@ a{color:var(--blue);font-weight:600}
     <div class="two">
       <div class="panel stack">
         <h2>Host a game</h2>
-        <p>This screen plays each song in longer and longer sections. Everyone else scans a code and types the song and artist on their phone. They get 5 tries at each song, and faster answers score more.</p>
+        <p>This screen plays each song in longer and longer sections. Everyone else scans a code and picks the song on their phone by typing part of the artist or title. They get 5 tries at each song, and faster answers score more.</p>
         <div class="row">
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Gap between sections<select id="oT"><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="7" selected>7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option></select></label>
@@ -103,7 +103,7 @@ a{color:var(--blue);font-weight:600}
   <section id="reveal" hidden>
     <div class="two">
       <div class="stack"><p>It was</p><h2 id="rT"></h2><p id="rA" style="font-size:24px;font-weight:600"></p><img id="cover" alt=""><a id="buy" target="_blank" rel="noopener"></a><div class="row"><button id="next" class="hot"></button><button id="hold">Pause</button><button id="finish">End game</button></div><p id="rErr" class="err" role="status"></p></div>
-      <div class="stack"><h2>Scores</h2><p>Blue answers count. Click an answer to change the ruling, which also pauses the break.</p><ol id="rows"></ol></div>
+      <div class="stack"><h2>Scores</h2><p>Blue is right. Red is the right artist but the wrong song.</p><ol id="rows"></ol></div>
     </div>
   </section>
 
@@ -119,7 +119,8 @@ a{color:var(--blue);font-weight:600}
   <header><b id="pName">Rewind UK</b><b id="pScore"></b></header>
   <form id="nameForm" class="stack" style="margin-top:28px"><h2>Join the game</h2><label>Your name<input id="nick" maxlength="16" autocomplete="off" required></label><button class="hot">Join</button></form>
   <form id="ansForm" class="stack" style="margin-top:20px" hidden><div class="meter"><div id="pFill"></div></div><h2 id="pQ"></h2><p id="fb" role="status" style="font-weight:600"></p>
-    <label>Song title<input id="aS" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><label>Artist<input id="aA" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></label><button class="hot">Guess</button></form>
+    <label>Artist or song<input id="aQ" maxlength="80" type="text" role="combobox" aria-controls="opts" aria-expanded="false" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type, then tap the right one"></label>
+    <div id="opts" role="listbox" aria-label="Matching songs" hidden></div><button id="guess" class="hot" disabled>Guess</button><ul id="past"></ul></form>
   <div id="pcard" hidden><h2 id="pBig"></h2><p id="pSmall" style="font-size:20px"></p></div>
   <p id="pErr" class="err" role="status" style="margin-top:14px"></p>
 </div></div>
@@ -2768,7 +2769,7 @@ Central Cee ; Sexyy Red|Guilt Trippin|2025|s
 Black Sabbath|War Pigs|2025|r
 Sam Fender|Remember My Name|2025|r
 Black Sabbath|Iron Man|2025|r`.split('\n').map((l,id)=>{const [a,t,y,g]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g}});
-/* Other spellings that should count */
+/* Other names people may search for */
 const ALSO={"I'm Gonna Be (500 Miles)":['500 miles'],"If You Tolerate This Your Children Will Be Next":['if you tolerate this'],"Running Up That Hill":['a deal with god'],"5, 6, 7, 8":['5678'],"Sweet Dreams (Are Made of This)":['sweet dreams'],
 "Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Boy's a liar":['boys a liar pt 2'],"Florence + The Machine":['florence','florence and the machine'],"Noel Gallagher's High Flying Birds":['noel gallagher'],"Bring Me the Horizon":['bmth'],"Mumford & Sons":['mumford'],"Fred again..":['fred'],"Blinded by Your Grace, Pt. 2":['blinded by your grace'],"Marea (We've Lost Dancing)":['weve lost dancing'],"When the Going Gets Tough, the Tough Get Going":['when the going gets tough'],"The Shapeshifters":['shapeshifters'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
 
@@ -2778,14 +2779,16 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const bare=s=>norm(s.replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/ - .*/,'').trim());
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 
-/* ---- marking typed answers ---- */
+/* ---- the list players pick from ---- */
 const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-const flat=s=>norm(s.toLowerCase().replace(/[a-z]+/g,w=>NUM[w]??w));
-function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
-function matches(typed,real){
-  const v=flat(typed);if(!v)return false;
-  return [real,real.replace(/\([^)]*\)/g,''),...(ALSO[real]||[])].some(r=>{const x=flat(r),n=x.length;if(!n)return false;
-    return dist(v,x)<=(n<5?0:n<9?1:n<15?2:3)||(n>=8&&v.startsWith(x))})}
+const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const label=x=>x.a+' – '+x.t;
+const INDEX=SONGS.map(x=>{const n=v=>v.toLowerCase().replace(/[a-z]+/g,w=>NUM[w]??w);
+  return{x,a:plain(x.a),t:plain(x.t),all:[label(x),n(label(x)),...(ALSO[x.a]||[]),...(ALSO[x.t]||[])].map(plain).join(' ')}});
+function search(q){
+  const w=q.split(/\s+/).map(plain).filter(Boolean),f=plain(q);if(!w.length)return [];
+  const rank=i=>i.t===f||i.a===f?0:i.t.startsWith(f)||i.a.startsWith(f)||i.a.startsWith('the'+f)||i.t.startsWith('the'+f)?1:2;
+  return INDEX.filter(i=>w.every(x=>i.all.includes(x)||(NUM[x]&&i.all.includes(NUM[x])))).map(i=>[rank(i),i.x]).sort((a,b)=>a[0]-b[0]||label(a[1]).localeCompare(label(b[1]))).slice(0,60).map(i=>i[1])}
 
 /* ---- finding clips ---- */
 let cbN=0;
@@ -2819,14 +2822,14 @@ const base=()=>{const v=location.protocol.startsWith('http')?location.href:$('ad
 function tell(p){
   if(!p.conn?.open)return;
   const m={t:'state',phase,name:p.name,score:p.score,n:round,total:opt.n};
-  if(phase==='ask'){m.left=Math.max(0,opt.t*1000-(performance.now()-t0));m.all=opt.t*1000;m.done=over(p);m.ok=p.ok;m.right=p.right;m.used=p.used;m.tries=TRIES-p.used}
+  if(phase==='ask'){m.left=Math.max(0,opt.t*1000-(performance.now()-t0));m.all=opt.t*1000;m.done=over(p);m.ok=p.ok;m.used=p.used;m.tries=TRIES-p.used;m.guesses=p.guesses}
   if(phase==='reveal')Object.assign(m,{title:cur.s.t,artist:cur.s.a,ok:p.ok,gain:gain(p),rank:rankOf(p),of:P.size});
   if(phase==='end')Object.assign(m,{rank:rankOf(p),of:P.size});
   try{p.conn.send(m)}catch{}}
 const tellAll=()=>P.forEach(tell);
-/* a player's round is over once both parts are right or the tries run out */
-const over=p=>(p.ok.s&&p.ok.a)||p.used>=TRIES;
-const blank=()=>({used:0,typed:{s:'',a:''},right:{s:'',a:''},fr:{s:0,a:0},ok:{s:false,a:false}});
+/* a player's round is over once the song is right or the tries run out */
+const over=p=>p.ok.s||p.used>=TRIES;
+const blank=()=>({used:0,guesses:[],fr:{s:0,a:0},ok:{s:false,a:false}});
 
 const inPool=(e,g)=>{const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
 const poolNow=()=>inPool($('oE').value,$('oG').value);
@@ -2856,8 +2859,6 @@ function lobby(){
 /* get the next clip ready early; ahead resolves to {s,clip} or throws */
 function prep(){ahead=(async()=>{while(deck.length){const s=deck.pop();let c;try{c=await find(s)}catch(e){deck.push(s);throw e}if(c){new Audio(c.clip).preload='auto';return{s,clip:c}}}throw Error('empty')})();ahead.catch(()=>{})}
 
-/* on a duet, naming either artist counts */
-const byWho=v=>[cur.s.a,...cur.s.who,...cur.s.a.split(/ (?:&|and) /i).filter(x=>norm(x).length>4)].some(w=>matches(v,w));
 function heard(c,m){
   if(!m||typeof m!=='object')return;
   if(m.t==='hi'){
@@ -2871,12 +2872,13 @@ function heard(c,m){
   const p=P.get(c.pid);if(!p||p.conn!==c)return;p.seen=Date.now();
   if(m.t==='ping'){try{c.send({t:'pong'})}catch{}}
   if(m.t==='ans'&&phase==='ask'&&m.n===round&&!over(p)){
-    const cut=x=>String(x??'').slice(0,80).trim(),s=cut(m.s),a=cut(m.a),fr=Math.max(0,1-(performance.now()-t0)/(opt.t*1000));
-    if(!s&&!a)return;p.used++;
-    const mark=(k,x,y,test)=>{if(p.ok[k])return;const hit=[x,y].find(test);p.fr[k]=fr;if(x)p.typed[k]=x;if(hit){p.ok[k]=true;p.typed[k]=p.right[k]=hit}};
-    mark('s',s,a,v=>matches(v,cur.s.t));mark('a',a,s,byWho);
+    const g=SONGS[m.id];if(!g||p.guesses.some(x=>x.id===g.id))return;
+    const fr=Math.max(0,1-(performance.now()-t0)/(opt.t*1000)),song=g.id===cur.s.id,artist=g.who.some(w=>cur.s.who.includes(w)); /* on a duet, either artist counts */
+    p.used++;p.guesses.push({id:g.id,r:song?'right':artist?'artist':'wrong'});
+    if(artist&&!p.ok.a){p.ok.a=true;p.fr.a=fr}
+    if(song){p.ok.s=true;p.fr.s=fr}
     tell(p);count()}}
-/* song: up to 1000, artist: up to 500; half is for speed */
+/* right artist: up to 500, right song: up to 1000 more; half is for speed */
 const part=(on,max,fr)=>on?max*(.5+.5*fr):0;
 const gain=p=>p.used?Math.round((part(p.ok.s,1000,p.fr.s)+part(p.ok.a,500,p.fr.a))/10)*10:0;
 function players(){
@@ -2932,7 +2934,7 @@ function score(){
   $('rows').replaceChildren(...ranked().map(p=>{
     const li=el('li'),pts=el('span',p.score.toLocaleString('en-GB'),'pts');if(gain(p))pts.append(el('small','+'+gain(p)));
     const box=el('div',null,'ans');
-    if(!p.used)box.textContent='No answer';else for(const k of ['s','a']){const b=el('button',(k==='s'?'Song: ':'Artist: ')+(p.typed[k]||'blank'));b.setAttribute('aria-pressed',p.ok[k]);b.onclick=()=>{p.ok[k]=!p.ok[k];score();hold()};box.append(b)}
+    if(!p.used)box.textContent='No answer';else box.append(...p.guesses.map(g=>el('span',label(SONGS[g.id]),g.r)));
     li.append(el('b',rankOf(p)),el('b',p.name),pts,box);return li}));
   tellAll()}
 function finish(){
@@ -2946,7 +2948,7 @@ setInterval(()=>{if(phase==='lobby')players();else if(phase==='ask')count()},400
 addEventListener('beforeunload',e=>{if(!['setup','end'].includes(phase))e.preventDefault()});
 
 /* ================= PHONE ================= */
-let room,me,pp,link,last=0,pn=0,sent='',used=0,pt=0,joined=false,out=false,trying=0;
+let room,me,pp,link,last=0,pn=0,used=0,past=[],pickd=null,opts=[],hot=-1,pt=0,joined=false,out=false,trying=0;
 const card=(big,small,cls)=>{$('nameForm').hidden=$('ansForm').hidden=true;$('pcard').hidden=false;$('pBig').textContent=big;$('pSmall').textContent=small||'';document.body.className=cls?'full '+cls:''};
 function phone(c){
   room=c;$('host').hidden=true;$('phone').hidden=false;$('nick').value=load('nick','');
@@ -2975,29 +2977,37 @@ function got(m){
   if(m.phase==='lobby')card('You’re in!','See your name on the big screen? Wait for the host to start.');
   if(m.phase==='count')card('Get ready','Song '+m.n+' of '+m.total);
   if(m.phase==='ask'){
-    if(m.done){clearInterval(pt);return m.ok.s&&m.ok.a?card('Both right!','Waiting for everyone else.','good'):card('Out of tries',(m.ok.s?'You got the song. ':m.ok.a?'You got the artist. ':'')+'Waiting for everyone else.')}
+    if(m.done){clearInterval(pt);return m.ok.s?card('Got it!','Waiting for everyone else.','good'):card('Out of tries',(m.ok.a?'You got the artist. ':'')+'Waiting for everyone else.')}
     const first=pn!==m.n,shown=!$('ansForm').hidden,tried=!first&&m.used>used;
-    if(first)$('aS').value=$('aA').value=sent='';
+    if(first||tried)choose(null);
+    past=m.guesses;$('past').replaceChildren(...past.map(g=>el('li',label(SONGS[g.id]),g.r)));
     pn=m.n;used=m.used;document.body.className='';$('pcard').hidden=$('nameForm').hidden=true;$('ansForm').hidden=false;$('pQ').textContent='Song '+m.n;
-    for(const [k,f] of [['s','aS'],['a','aA']]){$(f).disabled=m.ok[k];if(m.ok[k])$(f).value=m.right[k]}
     const n=m.tries+(m.tries===1?' try':' tries')+' left';
-    $('fb').textContent=m.ok.s?`Song right! Now the artist. ${n}.`:m.ok.a?`Artist right! Now the song. ${n}.`:m.used?`Not quite. ${n}.`:`You have ${m.tries} tries.`;
-    if(first||!shown||tried){const f=$(m.ok.s?'aA':'aS');f.focus();f.select()}
+    $('fb').textContent=!m.used?`You have ${m.tries} tries.`:past.at(-1).r==='artist'?`Right artist, wrong song. ${n}.`:`Not that one. ${n}.`;
+    if(first||!shown||tried)$('aQ').focus();
     const end=performance.now()+m.left;clearInterval(pt);pt=setInterval(()=>{const l=end-performance.now();$('pFill').style.width=Math.max(0,l/m.all*100)+'%';if(l<200){clearInterval(pt);answer()}},100)}
-  if(m.phase==='reveal'){const s=m.ok.s,a=m.ok.a;card(s&&a?'Both right!':s?'Got the song!':a?'Got the artist!':'Not this time',`${m.title} by ${m.artist}. ${m.gain?'+'+m.gain+' points. ':''}${place}.`,s||a?'good':'bad')}
+  if(m.phase==='reveal'){const s=m.ok.s,a=m.ok.a;card(s?'Got it!':a?'Right artist!':'Not this time',`${m.title} by ${m.artist}. ${m.gain?'+'+m.gain+' points. ':''}${place}.`,s||a?'good':'bad')}
   if(m.phase==='end')card(m.rank===1?'You win!':`You finished ${ord(m.rank)}`,m.score.toLocaleString('en-GB')+' points',m.rank===1?'good':'')}
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function answer(){
-  const s=$('aS').disabled?'':$('aS').value.trim(),a=$('aA').disabled?'':$('aA').value.trim(),key=s+'|'+a;
-  if(!s&&!a||$('ansForm').hidden)return;
-  if(key===sent)return $('fb').textContent='You already tried that. Change it and guess again.';
+  if(!pickd||$('ansForm').hidden)return;
+  if(past.some(g=>g.id===pickd.id))return $('fb').textContent='You already tried that one. Pick another.';
   if(!link?.open)return $('pErr').textContent='Reconnecting. Try again in a moment.';
-  link.send({t:'ans',n:pn,s,a});sent=key}
+  link.send({t:'ans',n:pn,id:pickd.id})}
+function choose(x){pickd=x;$('aQ').value=x?label(x):'';$('guess').disabled=!x;shut()}
+function shut(){opts=[];hot=-1;$('opts').hidden=true;$('aQ').setAttribute('aria-expanded',false);$('aQ').removeAttribute('aria-activedescendant')}
+function draw(){
+  $('opts').replaceChildren(...opts.map((x,i)=>{const d=el('div');d.id='op'+i;d.role='option';d.setAttribute('aria-selected',i===hot);d.append(el('b',x.t),x.a);d.onclick=()=>{choose(x);$('guess').focus()};return d}));
+  if(!opts.length)$('opts').append(el('div','No match. Try fewer letters.'));
+  $('opts').hidden=false;$('aQ').setAttribute('aria-expanded',true);if(hot>=0){$('aQ').setAttribute('aria-activedescendant','op'+hot);$('op'+hot).scrollIntoView({block:'nearest'})}}
+$('aQ').oninput=()=>{pickd=null;$('guess').disabled=true;if(!$('aQ').value.trim())return shut();opts=search($('aQ').value);hot=opts.length?0:-1;draw();$('opts').scrollTop=0};
+$('aQ').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();opts.length?choose(opts[hot]):answer()}
+  else if(e.key==='Escape')shut();
+  else if(opts.length&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();hot=(hot+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;draw()}};
 $('nameForm').onsubmit=e=>{e.preventDefault();if(!$('nick').value.trim())return;if(!window.Peer)return $('pErr').textContent='Part of the page didn’t load. Reload and try again.';
   save('nick',$('nick').value.trim());$('pErr').textContent='';card('Joining…','');dial();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}};
-$('aS').onkeydown=e=>{if(e.key==='Enter'&&$('aS').value.trim()&&!$('aA').disabled&&!$('aA').value.trim()){e.preventDefault();$('aA').focus()}};
-$('ansForm').onsubmit=e=>{e.preventDefault();const S=$('aS'),A=$('aA');
-  if(!(S.disabled?'':S.value.trim())&&!(A.disabled?'':A.value.trim()))return (S.disabled?A:S).focus();answer()};
+$('ansForm').onsubmit=e=>{e.preventDefault();answer()};
 setInterval(()=>{if(!joined||out)return;if(link?.open){try{link.send({t:'ping'})}catch{}if(Date.now()-last>14000){last=Date.now();dial()}}},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&joined&&!out&&(!link?.open||Date.now()-last>9000)){$('pErr').textContent='Reconnecting…';dial()}});
 
