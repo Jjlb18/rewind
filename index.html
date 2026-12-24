@@ -2878,9 +2878,9 @@ function heard(c,m){
     if(artist&&!p.ok.a){p.ok.a=true;p.fr.a=fr}
     if(song){p.ok.s=true;p.fr.s=fr}
     tell(p);count()}}
-/* right artist: up to 500, right song: up to 1000 more; half is for speed */
+/* right artist: up to 50, right song: up to 100 more; half is for speed */
 const part=(on,max,fr)=>on?max*(.5+.5*fr):0;
-const gain=p=>p.used?Math.round((part(p.ok.s,1000,p.fr.s)+part(p.ok.a,500,p.fr.a))/10)*10:0;
+const gain=p=>p.used?Math.round(part(p.ok.s,100,p.fr.s)+part(p.ok.a,50,p.fr.a)):0;
 function players(){
   const a=[...P.values()];$('pc').textContent=a.length?a.length+(a.length===1?' player':' players'):'Waiting for players';$('begin').disabled=!a.length;$('kickTip').hidden=!a.length;
   $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
