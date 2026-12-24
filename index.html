@@ -45,6 +45,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-conte
 #found{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#found li{background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:800;font-size:20px;overflow-wrap:anywhere;animation:land .5s}
 #shout{position:fixed;z-index:9;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-3deg);width:max-content;max-width:92vw;background:var(--paper);border:5px solid var(--ink);border-radius:22px;padding:18px 40px;text-align:center;font-size:clamp(36px,7vw,84px);overflow-wrap:anywhere;pointer-events:none;animation:shout 2.2s both}#shout small{display:block;font:800 26px Figtree,system-ui,sans-serif;color:var(--blue)}
 @keyframes shout{0%{opacity:0;scale:.4}12%{opacity:1;scale:1.1}20%{scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:.9}}@keyframes land{from{scale:0}}
+dialog{width:min(620px,94vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:24px}dialog::backdrop{background:rgb(20 20 43/.6)}
 #cover{width:170px;height:170px;border:3px solid var(--ink);border-radius:12px}
 a{color:var(--blue);font-weight:600}
 #podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:36px auto 24px;text-align:center}
@@ -60,7 +61,7 @@ a{color:var(--blue);font-weight:600}
 <body>
 <!-- big screen -->
 <div id="host"><div class="wrap">
-  <header id="bar" hidden><b>Rewind UK</b><b id="mid"></b><b id="joinAt"></b></header>
+  <header id="bar" hidden><b>Rewind UK</b><b id="mid"></b><b id="joinAt"></b><button id="change">Change game</button></header>
 
   <section id="setup">
     <h1>Rewind UK party</h1>
@@ -68,14 +69,14 @@ a{color:var(--blue);font-weight:600}
       <div class="panel stack">
         <h2>Host a game</h2>
         <p>This screen plays each song in longer and longer sections. Everyone else scans a code and picks the song on their phone by typing part of the artist or title. They get 5 tries at each song, and the first to get it scores the most.</p>
-        <div class="row">
+        <label id="addrBox" hidden>Web address of this page<input id="addr" type="url" placeholder="https://name.github.io/rewind/"><span style="font-weight:400">You opened this as a file on your computer, which phones can’t reach. Put the file online, then open it there, or paste its address here.</span></label>
+        <div id="settings" class="stack"><div class="row">
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Gap between sections<select id="oT"><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="7" selected>7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option></select></label>
           <label>Years<select id="oE"><option value="1980-2026">All, 1980 to 2026</option><option value="1980-1990">1980 to 1990</option><option value="1990-2000">1990 to 2000</option><option value="2000-2010">2000 to 2010</option><option value="2010-2020">2010 to 2020</option><option value="2020-2026">2020 to 2026</option><optgroup label="One year"><option value="2026-2026">2026</option><option value="2025-2025">2025</option><option value="2024-2024">2024</option><option value="2023-2023">2023</option><option value="2022-2022">2022</option><option value="2021-2021">2021</option><option value="2020-2020">2020</option><option value="2019-2019">2019</option><option value="2018-2018">2018</option><option value="2017-2017">2017</option><option value="2016-2016">2016</option><option value="2015-2015">2015</option><option value="2014-2014">2014</option><option value="2013-2013">2013</option><option value="2012-2012">2012</option><option value="2011-2011">2011</option><option value="2010-2010">2010</option><option value="2009-2009">2009</option><option value="2008-2008">2008</option><option value="2007-2007">2007</option><option value="2006-2006">2006</option><option value="2005-2005">2005</option><option value="2004-2004">2004</option><option value="2003-2003">2003</option><option value="2002-2002">2002</option><option value="2001-2001">2001</option><option value="2000-2000">2000</option><option value="1999-1999">1999</option><option value="1998-1998">1998</option><option value="1997-1997">1997</option><option value="1996-1996">1996</option><option value="1995-1995">1995</option><option value="1994-1994">1994</option><option value="1993-1993">1993</option><option value="1992-1992">1992</option><option value="1991-1991">1991</option><option value="1990-1990">1990</option><option value="1989-1989">1989</option><option value="1988-1988">1988</option><option value="1987-1987">1987</option><option value="1986-1986">1986</option><option value="1985-1985">1985</option><option value="1984-1984">1984</option><option value="1983-1983">1983</option><option value="1982-1982">1982</option><option value="1981-1981">1981</option><option value="1980-1980">1980</option></optgroup></select></label>
           <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="s">Soul, R&amp;B, rap, reggae</option><option value="x">Christmas songs</option></select></label>
         </div>
-        <label id="addrBox" hidden>Web address of this page<input id="addr" type="url" placeholder="https://name.github.io/rewind/"><span style="font-weight:400">You opened this as a file on your computer, which phones can’t reach. Put the file online, then open it there, or paste its address here.</span></label>
-        <p id="pool" role="status"></p>
+        <p id="pool" role="status"></p></div>
         <button id="create" class="hot">Create game</button><p id="hErr" class="err" role="alert"></p>
       </div>
       <form id="codeForm" class="panel stack"><h2>Join a game</h2><label>Game code<input id="codeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Join</button></form>
@@ -85,7 +86,7 @@ a{color:var(--blue);font-weight:600}
   <section id="lobby" hidden>
     <div class="two">
       <div class="stack"><h2>Scan to join</h2><div id="qr"></div><p>or open <b id="url" style="overflow-wrap:anywhere"></b> and enter</p><div id="code" class="big"></div></div>
-      <div class="stack"><h2 id="pc">Waiting for players</h2><ul id="chips" class="chips"></ul><p id="kickTip" hidden>Click a name to remove it.</p><button id="begin" class="hot" disabled>Start game</button><p id="lErr" class="err" role="status"></p></div>
+      <div class="stack"><h2 id="pc">Waiting for players</h2><ul id="chips" class="chips"></ul><p id="kickTip" hidden>Click a name to remove it.</p><button id="begin" class="hot" disabled>Start game</button><button id="change2">Change settings</button><p id="lErr" class="err" role="status"></p></div>
     </div>
   </section>
 
@@ -116,6 +117,9 @@ a{color:var(--blue);font-weight:600}
   </section>
   <p style="margin-top:30px" class="row"><label style="display:flex;flex:none;gap:10px;align-items:center">Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".8" style="min-height:0;padding:0;width:140px;accent-color:var(--blue)"></label></p>
 </div></div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="stack"><h2 id="dlgT">Change game</h2><div id="slot"></div><p id="dlgNote"></p>
+  <div class="row"><button id="keep" class="hot">Keep scores</button><button id="over">Start from zero</button><button id="cancel">Cancel</button></div></div></dialog>
 
 <!-- phones -->
 <div id="phone" hidden><div class="wrap">
@@ -1833,14 +1837,15 @@ let arrivals=0;
 /* Christmas songs come from every year, older classics included */
 const inPool=(e,g)=>{if(g==='x')return SONGS.filter(s=>s.xmas);const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
 const poolNow=()=>inPool($('oE').value,$('oG').value);
-const showPool=()=>{const x=$('oG').value==='x';$('oE').disabled=x;const n=poolNow().length;$('create').disabled=!n;$('pool').textContent=!n?'No big hits for this mix. Choose more years or another genre.':n+(x?' British Christmas songs, from every year':' British hits to draw from')};
+const showPool=()=>{const x=$('oG').value==='x';$('oE').disabled=x;const n=poolNow().length;for(const b of ['create','keep','over'])$(b).disabled=!n;$('pool').textContent=!n?'No big hits for this mix. Choose more years or another genre.':n+(x?' British Christmas songs, from every year':' British hits to draw from')};
 $('oE').onchange=$('oG').onchange=showPool;showPool();
+const chosen=()=>({n:Math.min(+$('oN').value,poolNow().length),gap:+$('oT').value,t:plan(+$('oT').value).at(-1).to,e:$('oE').value,g:$('oG').value});
 function create(){
   const b=base();$('hErr').textContent='';
   if(!/^https?:\/\/[^\s/]+/.test(b)){$('hErr').textContent='Add the web address of this page first, starting with https://';$('addr').focus();return}
   if(!window.Peer||!window.qrcode){$('hErr').textContent='Part of the page didn’t load. Check your connection and reload.';return}
   save('addr',$('addr').value.trim());$('create').disabled=true;$('create').textContent='Creating…';
-  opt={n:Math.min(+$('oN').value,poolNow().length),gap:+$('oT').value,t:plan(+$('oT').value).at(-1).to,e:$('oE').value,g:$('oG').value};
+  opt=chosen();
   const L='ABCDEFGHJKLMNPQRSTUVWXYZ';code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>L[x%24]).join('');
   peer=new Peer(PRE+code,{});
   const reset=()=>{$('create').disabled=false;$('create').textContent='Create game'};
@@ -1850,14 +1855,15 @@ function create(){
   peer.on('error',e=>{if(phase!=='setup')return;peer.destroy();reset();if(e.type==='unavailable-id')return create();$('hErr').textContent='Couldn’t reach the game server. Check your connection and try again.'})}
 function lobby(){
   phase='lobby';round=0;P.forEach(p=>{p.score=p.base=0;Object.assign(p,blank())});
-  const link=base().split('?')[0]+'?v=6#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
+  const link=base().split('?')[0]+'?v=7#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
   $('url').textContent=base().replace(/^https?:\/\//,'');$('code').textContent=code;$('joinAt').textContent='Join code '+code;
+  makeDeck();prep();show('lobby');players();tellAll()}
+function makeDeck(){
   const used=load('used2',[]),pool=inPool(opt.e,opt.g);
   let fresh=pool.filter(s=>!used.includes(s.id));if(fresh.length<Math.min(opt.n+5,pool.length)){fresh=pool;save('used2',used.filter(i=>!pool.some(s=>s.id===i)))}
-  deck=fresh.map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  prep();show('lobby');players();tellAll()}
+  deck=fresh.map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
 /* get the next clip ready early; ahead resolves to {s,clip} or throws */
-function prep(){ahead=(async()=>{while(deck.length){const s=deck.pop();let c;try{c=await find(s)}catch(e){deck.push(s);throw e}if(c){new Audio(c.clip).preload='auto';return{s,clip:c}}}throw Error('empty')})();ahead.catch(()=>{})}
+function prep(){const d=deck;ahead=(async()=>{while(d.length){const s=d.pop();let c;try{c=await find(s)}catch(e){d.push(s);throw e}if(c){new Audio(c.clip).preload='auto';return{s,clip:c}}}throw Error('empty')})();ahead.catch(()=>{})}
 
 function heard(c,m){
   if(!m||typeof m!=='object')return;
@@ -1937,13 +1943,13 @@ async function nextRound(){
     $('ask').classList.toggle('still',!('play' in st))},25)}
 function drawSecs(n){$('secs').replaceChildren(...SEC.map((x,i)=>el('span',x+'s',i<n?'done':i===n?'now':'')))}
 function reveal(){
-  if(phase!=='ask')return;clearInterval(timer);hush();phase='reveal';au.currentTime=0;au.play().catch(()=>{});
+  if(phase!=='ask')return;clearInterval(timer);hush();phase='reveal';applyNext();au.currentTime=0;au.play().catch(()=>{});
   $('rT').textContent=cur.s.t;$('rA').textContent=cur.s.a+', '+cur.s.y;$('cover').hidden=!cur.clip.art;if(cur.clip.art)$('cover').src=cur.clip.art;
   $('buy').href=cur.clip.link;$('buy').textContent=cur.clip.shop;$('rErr').textContent='';
   $('finish').hidden=round>=opt.n;score();show('reveal');rest()}
 /* the break after each song: goes on by itself unless the host pauses it */
 let auto=0;const nextLabel=()=>round>=opt.n?'See the winners':'Next song';
-function rest(){let n=BREAK;clearInterval(auto);$('hold').hidden=false;$('next').textContent=`${nextLabel()} (${n})`;
+function rest(){let n=BREAK;clearInterval(auto);if($('dlg').open)return hold();$('hold').hidden=false;$('next').textContent=`${nextLabel()} (${n})`;
   auto=setInterval(()=>{n--;$('next').textContent=`${nextLabel()} (${n})`;if(n<=0){clearInterval(auto);$('next').click()}},1000)}
 function hold(){clearInterval(auto);$('hold').hidden=true;$('next').textContent=nextLabel()}
 function score(){
@@ -1959,8 +1965,24 @@ function finish(){
   $('mid').textContent='Final scores';
   $('podium').replaceChildren(...[1,0,2].map((i,c)=>{const d=el('div');if(r[i]){d.append(el('b',r[i].name),el('span',r[i].score.toLocaleString('en-GB')));const s=el('div',rankOf(r[i]));s.style.cssText=`height:${H[c]}px;background:${C[c]}`;d.append(s)}return d}));
   $('rest').textContent=r.slice(3).map(p=>`${rankOf(p)}. ${p.name} ${p.score.toLocaleString('en-GB')}`).join('   ');show('end');tellAll()}
-$('create').onclick=create;$('begin').onclick=nextRound;$('next').onclick=()=>round>=opt.n?finish():nextRound();$('finish').onclick=finish;$('hold').onclick=hold;$('endRound').onclick=reveal;$('again').onclick=lobby;
+$('create').onclick=create;$('begin').onclick=nextRound;$('next').onclick=()=>round>=opt.n?finish():nextRound();$('finish').onclick=finish;$('hold').onclick=hold;$('endRound').onclick=reveal;$('again').onclick=()=>startOver({...opt,n:chosen().n});
 /* close the room, let the phones know, and go back to the start */
+/* ---- changing the game while everyone stays connected ---- */
+let nextOpt=null;
+function openChange(){
+  const o=nextOpt||opt,playing=['count','ask','reveal'].includes(phase);
+  $('oT').value=o.gap;$('oE').value=o.e;$('oG').value=o.g;$('slot').append($('settings'));showPool();
+  $('dlgT').textContent=phase==='lobby'?'Change settings':'Change game';$('keep').hidden=!playing;$('over').textContent=phase==='lobby'?'Save':playing?'Start from zero':'New game';$('over').classList.toggle('hot',!playing);
+  $('dlgNote').textContent=!playing?'Everyone stays connected.':phase==='reveal'?'Everyone stays connected. Keep scores carries on with your new choice, and Songs is how many more to play.':'Everyone stays connected. Keep scores finishes this song, then switches to your new choice. Songs is how many more to play.';
+  if(phase==='reveal')hold();$('dlg').showModal()}
+function applyNext(){if(!nextOpt)return;opt={...nextOpt,n:round+nextOpt.n};nextOpt=null;makeDeck();prep()}
+function startOver(o){
+  job++;clearInterval(timer);clearInterval(auto);hush();closing=false;au.pause();nextOpt=null;opt=o;
+  $('next').disabled=false;$('begin').textContent='Start game';$('dlg').close();lobby()}
+$('change').onclick=$('change2').onclick=openChange;$('cancel').onclick=()=>$('dlg').close();
+$('over').onclick=()=>startOver(chosen());
+$('keep').onclick=()=>{nextOpt=chosen();if(phase==='reveal'){applyNext();$('finish').hidden=false}$('dlg').close()};
+$('dlg').onclose=()=>{if(phase==='reveal'&&!$('next').disabled)rest()};
 $('exit').onclick=()=>{$('exit').disabled=$('again').disabled=true;P.forEach(p=>{try{p.conn.send({t:'bye'})}catch{}});setTimeout(()=>{peer.destroy();location.reload()},500)};
 $('vol').value=load('vol',.8);au.volume=$('vol').value;$('vol').oninput=()=>{au.volume=$('vol').value;save('vol',+$('vol').value)};
 setInterval(()=>{if(phase==='lobby')players();else if(phase==='ask')count()},4000);
