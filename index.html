@@ -109,7 +109,7 @@ a{color:var(--blue);font-weight:600}
 
   <section id="end" hidden>
     <h1 style="text-align:center;margin-top:28px">And the winner is…</h1><div id="podium"></div><p id="rest" style="text-align:center"></p>
-    <div class="row" style="justify-content:center;margin-top:24px"><button id="again" class="hot">Play again</button></div>
+    <div class="row" style="justify-content:center;margin-top:24px"><button id="again" class="hot">Play again</button><button id="exit" style="min-height:62px">Exit game</button></div>
   </section>
   <p style="margin-top:30px" class="row"><label style="display:flex;flex:none;gap:10px;align-items:center">Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".8" style="min-height:0;padding:0;width:140px;accent-color:var(--blue)"></label></p>
 </div></div>
@@ -2943,6 +2943,8 @@ function finish(){
   $('podium').replaceChildren(...[1,0,2].map((i,c)=>{const d=el('div');if(r[i]){d.append(el('b',r[i].name),el('span',r[i].score.toLocaleString('en-GB')));const s=el('div',rankOf(r[i]));s.style.cssText=`height:${H[c]}px;background:${C[c]}`;d.append(s)}return d}));
   $('rest').textContent=r.slice(3).map(p=>`${rankOf(p)}. ${p.name} ${p.score.toLocaleString('en-GB')}`).join('   ');show('end');tellAll()}
 $('create').onclick=create;$('begin').onclick=nextRound;$('next').onclick=()=>round>=opt.n?finish():nextRound();$('finish').onclick=finish;$('hold').onclick=hold;$('endRound').onclick=reveal;$('again').onclick=lobby;
+/* close the room, let the phones know, and go back to the start */
+$('exit').onclick=()=>{$('exit').disabled=$('again').disabled=true;P.forEach(p=>{try{p.conn.send({t:'bye'})}catch{}});setTimeout(()=>{peer.destroy();location.reload()},500)};
 $('vol').value=load('vol',.8);au.volume=$('vol').value;$('vol').oninput=()=>{au.volume=$('vol').value;save('vol',+$('vol').value)};
 setInterval(()=>{if(phase==='lobby')players();else if(phase==='ask')count()},4000);
 addEventListener('beforeunload',e=>{if(!['setup','end'].includes(phase))e.preventDefault()});
@@ -2969,6 +2971,7 @@ function dial(){
 const lost=()=>{if(out||!joined)return;$('pErr').textContent='Connection lost. Reconnecting…';clearTimeout(trying);trying=setTimeout(dial,1000)};
 function got(m){
   if(m.t==='kick'){out=true;clearInterval(pt);return card('You’ve been removed','The host took you out of this game.','bad')}
+  if(m.t==='bye'){out=true;clearInterval(pt);clearTimeout(trying);return card('Thanks for playing!',`You finished with ${$('pScore').textContent} points.`)}
   if(m.t==='full'){out=true;return card('This game is full','')}
   if(m.t!=='state')return;
   joined=true;$('pName').textContent=m.name;$('pScore').textContent=m.score.toLocaleString('en-GB');
