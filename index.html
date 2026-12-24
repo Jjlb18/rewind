@@ -64,7 +64,7 @@ a{color:var(--blue);font-weight:600}
     <div class="two">
       <div class="panel stack">
         <h2>Host a game</h2>
-        <p>This screen plays each song in longer and longer sections. Everyone else scans a code and picks the song on their phone by typing part of the artist or title. They get 5 tries at each song, and faster answers score more.</p>
+        <p>This screen plays each song in longer and longer sections. Everyone else scans a code and picks the song on their phone by typing part of the artist or title. They get 5 tries at each song, and the first to get it scores the most.</p>
         <div class="row">
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Gap between sections<select id="oT"><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="7" selected>7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option></select></label>
@@ -103,7 +103,7 @@ a{color:var(--blue);font-weight:600}
   <section id="reveal" hidden>
     <div class="two">
       <div class="stack"><p>It was</p><h2 id="rT"></h2><p id="rA" style="font-size:24px;font-weight:600"></p><img id="cover" alt=""><a id="buy" target="_blank" rel="noopener"></a><div class="row"><button id="next" class="hot"></button><button id="hold">Pause</button><button id="finish">End game</button></div><p id="rErr" class="err" role="status"></p></div>
-      <div class="stack"><h2>Scores</h2><p>Blue is right. Red is the right artist but the wrong song.</p><ol id="rows"></ol></div>
+      <div class="stack"><h2>Scores</h2><p>The first to get it scores the most. Blue is right. Red is the right artist but the wrong song.</p><ol id="rows"></ol></div>
     </div>
   </section>
 
@@ -2823,13 +2823,14 @@ function tell(p){
   if(!p.conn?.open)return;
   const m={t:'state',phase,name:p.name,score:p.score,n:round,total:opt.n};
   if(phase==='ask'){m.left=Math.max(0,opt.t*1000-(performance.now()-t0));m.all=opt.t*1000;m.done=over(p);m.ok=p.ok;m.used=p.used;m.tries=TRIES-p.used;m.guesses=p.guesses}
-  if(phase==='reveal')Object.assign(m,{title:cur.s.t,artist:cur.s.a,ok:p.ok,gain:gain(p),rank:rankOf(p),of:P.size});
+  if(phase==='reveal')Object.assign(m,{title:cur.s.t,artist:cur.s.a,ok:p.ok,gain:gain(p),speed:speed(p),rank:rankOf(p),of:P.size});
   if(phase==='end')Object.assign(m,{rank:rankOf(p),of:P.size});
   try{p.conn.send(m)}catch{}}
 const tellAll=()=>P.forEach(tell);
 /* a player's round is over once the song is right or the tries run out */
 const over=p=>p.ok.s||p.used>=TRIES;
-const blank=()=>({used:0,guesses:[],fr:{s:0,a:0},ok:{s:false,a:false}});
+const blank=()=>({used:0,guesses:[],fr:{s:0,a:0},seq:{s:0,a:0},ok:{s:false,a:false}});
+let arrivals=0;
 
 const inPool=(e,g)=>{const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
 const poolNow=()=>inPool($('oE').value,$('oG').value);
@@ -2875,12 +2876,20 @@ function heard(c,m){
     const g=SONGS[m.id];if(!g||p.guesses.some(x=>x.id===g.id))return;
     const fr=Math.max(0,1-(performance.now()-t0)/(opt.t*1000)),song=g.id===cur.s.id,artist=g.who.some(w=>cur.s.who.includes(w)); /* on a duet, either artist counts */
     p.used++;p.guesses.push({id:g.id,r:song?'right':artist?'artist':'wrong'});
-    if(artist&&!p.ok.a){p.ok.a=true;p.fr.a=fr}
-    if(song){p.ok.s=true;p.fr.s=fr}
+    if(artist&&!p.ok.a){p.ok.a=true;p.fr.a=fr;p.seq.a=++arrivals}
+    if(song){p.ok.s=true;p.fr.s=fr;p.seq.s=++arrivals}
     tell(p);count()}}
 /* right artist: up to 50, right song: up to 100 more; half is for speed */
 const part=(on,max,fr)=>on?max*(.5+.5*fr):0;
-const gain=p=>p.used?Math.round(part(p.ok.s,100,p.fr.s)+part(p.ok.a,50,p.fr.a)):0;
+/* Answers reach this screen one at a time, so there is always a first. Each later player
+   scores at least a few points less than the one before, even within the same second. */
+const inOrder=k=>[...P.values()].filter(p=>p.ok[k]&&(k==='s'||!p.ok.s)).sort((x,y)=>x.seq[k]-y.seq[k]);
+const speed=p=>p.ok.s?inOrder('s').indexOf(p)+1:0;
+function gain(p){
+  const k=p.ok.s?'s':p.ok.a?'a':'';if(!k)return 0;
+  const step=Math.max(1,Math.min(k==='s'?5:2,Math.floor(60/P.size)));let prev=Infinity;
+  for(const o of inOrder(k)){prev=Math.max(1,Math.min(Math.round(part(o.ok.s,100,o.fr.s)+part(o.ok.a,50,o.fr.a)),prev-step));if(o===p)return prev}
+  return 0}
 function players(){
   const a=[...P.values()];$('pc').textContent=a.length?a.length+(a.length===1?' player':' players'):'Waiting for players';$('begin').disabled=!a.length;$('kickTip').hidden=!a.length;
   $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
@@ -2932,7 +2941,7 @@ function hold(){clearInterval(auto);$('hold').hidden=true;$('next').textContent=
 function score(){
   P.forEach(p=>p.score=p.base+gain(p));
   $('rows').replaceChildren(...ranked().map(p=>{
-    const li=el('li'),pts=el('span',p.score.toLocaleString('en-GB'),'pts');if(gain(p))pts.append(el('small','+'+gain(p)));
+    const li=el('li'),pts=el('span',p.score.toLocaleString('en-GB'),'pts');if(gain(p))pts.append(el('small','+'+gain(p)+(speed(p)?', '+ord(speed(p)):'')));
     const box=el('div',null,'ans');
     if(!p.used)box.textContent='No answer';else box.append(...p.guesses.map(g=>el('span',label(SONGS[g.id]),g.r)));
     li.append(el('b',rankOf(p)),el('b',p.name),pts,box);return li}));
@@ -2989,7 +2998,7 @@ function got(m){
     $('fb').textContent=!m.used?`You have ${m.tries} tries.`:past.at(-1).r==='artist'?`Right artist, wrong song. ${n}.`:`Not that one. ${n}.`;
     if(first||!shown||tried)$('aQ').focus();
     const end=performance.now()+m.left;clearInterval(pt);pt=setInterval(()=>{const l=end-performance.now();$('pFill').style.width=Math.max(0,l/m.all*100)+'%';if(l<200){clearInterval(pt);answer()}},100)}
-  if(m.phase==='reveal'){const s=m.ok.s,a=m.ok.a;card(s?'Got it!':a?'Right artist!':'Not this time',`${m.title} by ${m.artist}. ${m.gain?'+'+m.gain+' points. ':''}${place}.`,s||a?'good':'bad')}
+  if(m.phase==='reveal'){const s=m.ok.s,a=m.ok.a;card(s?'Got it!':a?'Right artist!':'Not this time',`${m.title} by ${m.artist}. ${m.gain?'+'+m.gain+' points. ':''}${m.speed===1?'You were first! ':m.speed?`You were ${ord(m.speed)} to get it. `:''}${place}.`,s||a?'good':'bad')}
   if(m.phase==='end')card(m.rank===1?'You win!':`You finished ${ord(m.rank)}`,m.score.toLocaleString('en-GB')+' points',m.rank===1?'good':'')}
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function answer(){
