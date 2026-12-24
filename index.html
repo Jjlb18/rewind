@@ -21,7 +21,7 @@ select{padding-inline:10px;width:100%}
 label{font-weight:600;display:grid;gap:4px}
 .wrap{max-width:1180px;margin:auto;padding:24px 20px 40px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start;margin-top:28px}
-.stack{display:grid;gap:16px;align-content:start}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row>label{flex:1 1 135px}
+.stack{display:grid;gap:16px;align-content:start}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row>label{flex:1 1 200px}
 .panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:22px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}header b{font-size:20px}
@@ -66,9 +66,11 @@ a{color:var(--blue);font-weight:600}
         <div class="row">
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Answer time (s)<select id="oT"><option>15</option><option selected>20</option><option>30</option></select></label>
-          <label>Years<select id="oE"><option value="all">1980 to 2000</option><option value="80">1980s</option><option value="90">1990 to 2000</option></select></label>
+          <label>Years<select id="oE"><option value="1980-2026">All, 1980 to 2026</option><option value="1980-1990">1980 to 1990</option><option value="1990-2000">1990 to 2000</option><option value="2000-2010">2000 to 2010</option><option value="2010-2020">2010 to 2020</option><option value="2020-2026">2020 to 2026</option><optgroup label="One year"><option value="2026-2026">2026</option><option value="2025-2025">2025</option><option value="2024-2024">2024</option><option value="2023-2023">2023</option><option value="2022-2022">2022</option><option value="2021-2021">2021</option><option value="2020-2020">2020</option><option value="2019-2019">2019</option><option value="2018-2018">2018</option><option value="2017-2017">2017</option><option value="2016-2016">2016</option><option value="2015-2015">2015</option><option value="2014-2014">2014</option><option value="2013-2013">2013</option><option value="2012-2012">2012</option><option value="2011-2011">2011</option><option value="2010-2010">2010</option><option value="2009-2009">2009</option><option value="2008-2008">2008</option><option value="2007-2007">2007</option><option value="2006-2006">2006</option><option value="2005-2005">2005</option><option value="2004-2004">2004</option><option value="2003-2003">2003</option><option value="2002-2002">2002</option><option value="2001-2001">2001</option><option value="2000-2000">2000</option><option value="1999-1999">1999</option><option value="1998-1998">1998</option><option value="1997-1997">1997</option><option value="1996-1996">1996</option><option value="1995-1995">1995</option><option value="1994-1994">1994</option><option value="1993-1993">1993</option><option value="1992-1992">1992</option><option value="1991-1991">1991</option><option value="1990-1990">1990</option><option value="1989-1989">1989</option><option value="1988-1988">1988</option><option value="1987-1987">1987</option><option value="1986-1986">1986</option><option value="1985-1985">1985</option><option value="1984-1984">1984</option><option value="1983-1983">1983</option><option value="1982-1982">1982</option><option value="1981-1981">1981</option><option value="1980-1980">1980</option></optgroup></select></label>
+          <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="s">Soul, R&amp;B, rap, reggae</option></select></label>
         </div>
         <label id="addrBox" hidden>Web address of this page<input id="addr" type="url" placeholder="https://name.github.io/rewind/"><span style="font-weight:400">You opened this as a file on your computer, which phones can’t reach. Put the file online, then open it there, or paste its address here.</span></label>
+        <p id="pool" role="status"></p>
         <button id="create" class="hot">Create game</button><p id="hErr" class="err" role="alert"></p>
       </div>
       <form id="codeForm" class="panel stack"><h2>Join a game</h2><label>Game code<input id="codeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Join</button></form>
@@ -123,375 +125,2650 @@ a{color:var(--blue);font-weight:600}
 
 <script>
 {
-/* Add songs here: Artist|Title|Year */
-const SONGS=`Wham!|Wake Me Up Before You Go-Go|1984
-Wham!|Last Christmas|1984
-Wham!|Club Tropicana|1983
-Wham!|Freedom|1984
-Wham!|I'm Your Man|1985
-George Michael|Careless Whisper|1984
-George Michael|Faith|1987
-Queen|Another One Bites the Dust|1980
-Queen|I Want to Break Free|1984
-Queen|Radio Ga Ga|1984
-Queen|A Kind of Magic|1986
-Queen|I Want It All|1989
-Queen & David Bowie|Under Pressure|1981
-David Bowie|Ashes to Ashes|1980
-David Bowie|Let's Dance|1983
-David Bowie|Modern Love|1983
-David Bowie|China Girl|1983
-Duran Duran|Rio|1982
-Duran Duran|Hungry Like the Wolf|1982
-Duran Duran|Girls on Film|1981
-Duran Duran|The Reflex|1984
-Duran Duran|Save a Prayer|1982
-Duran Duran|A View to a Kill|1985
-Spandau Ballet|True|1983
-Spandau Ballet|Gold|1983
-Culture Club|Karma Chameleon|1983
-Culture Club|Do You Really Want to Hurt Me|1982
-Eurythmics|Sweet Dreams (Are Made of This)|1983
-Eurythmics|Here Comes the Rain Again|1984
-Eurythmics|There Must Be an Angel (Playing with My Heart)|1985
-The Human League|Don't You Want Me|1981
-The Human League|(Keep Feeling) Fascination|1983
-The Human League|Human|1986
-Soft Cell|Tainted Love|1981
-Depeche Mode|Just Can't Get Enough|1981
-Depeche Mode|Everything Counts|1983
-Depeche Mode|People Are People|1984
-Depeche Mode|Never Let Me Down Again|1987
-Depeche Mode|Personal Jesus|1989
-New Order|Blue Monday|1983
-New Order|Bizarre Love Triangle|1986
-New Order|True Faith|1987
-Joy Division|Love Will Tear Us Apart|1980
-The Cure|Just Like Heaven|1987
-The Cure|Close to Me|1985
-The Cure|In Between Days|1985
-The Cure|Lovesong|1989
-The Cure|Lullaby|1989
-The Smiths|This Charming Man|1983
-The Smiths|How Soon Is Now?|1985
-The Smiths|Heaven Knows I'm Miserable Now|1984
-The Smiths|Panic|1986
-Tears for Fears|Shout|1984
-Tears for Fears|Everybody Wants to Rule the World|1985
-Tears for Fears|Mad World|1982
-Tears for Fears|Head Over Heels|1985
-Tears for Fears|Sowing the Seeds of Love|1989
-Pet Shop Boys|West End Girls|1985
-Pet Shop Boys|It's a Sin|1987
-Pet Shop Boys|Always on My Mind|1987
-Pet Shop Boys|Heart|1988
-Frankie Goes to Hollywood|Relax|1983
-Frankie Goes to Hollywood|Two Tribes|1984
-Frankie Goes to Hollywood|The Power of Love|1984
-Kate Bush|Running Up That Hill|1985
-Kate Bush|Cloudbusting|1985
-Kate Bush|Babooshka|1980
-Phil Collins|In the Air Tonight|1981
-Phil Collins|Sussudio|1985
-Phil Collins|Against All Odds|1984
-Phil Collins|Another Day in Paradise|1989
-Genesis|Invisible Touch|1986
-Genesis|Land of Confusion|1986
-Peter Gabriel|Sledgehammer|1986
-Dire Straits|Money for Nothing|1985
-Dire Straits|Walk of Life|1985
-Dire Straits|Romeo and Juliet|1981
-The Police|Don't Stand So Close to Me|1980
-The Police|Every Breath You Take|1983
-The Police|Every Little Thing She Does Is Magic|1981
-Madness|Our House|1982
-Madness|It Must Be Love|1981
-Madness|Baggy Trousers|1980
-Madness|House of Fun|1982
-The Specials|Ghost Town|1981
-Dexys Midnight Runners|Come On Eileen|1982
-Dexys Midnight Runners|Geno|1980
-Adam & The Ants|Stand and Deliver|1981
-Adam & The Ants|Prince Charming|1981
-Adam Ant|Goody Two Shoes|1982
-Ultravox|Vienna|1981
-Ultravox|Dancing with Tears in My Eyes|1984
-Orchestral Manoeuvres in the Dark|Enola Gay|1980
-Orchestral Manoeuvres in the Dark|Souvenir|1981
-Orchestral Manoeuvres in the Dark|If You Leave|1986
-Yazoo|Only You|1982
-Yazoo|Don't Go|1982
-Erasure|A Little Respect|1988
-Erasure|Sometimes|1986
-Bronski Beat|Smalltown Boy|1984
-The Communards|Don't Leave Me This Way|1986
-Simple Minds|Don't You (Forget About Me)|1985
-Simple Minds|Alive and Kicking|1985
-Simply Red|Holding Back the Years|1985
-Rick Astley|Never Gonna Give You Up|1987
-Rick Astley|Together Forever|1988
-Bananarama|Venus|1986
-Bananarama|Cruel Summer|1983
-Kim Wilde|Kids in America|1981
-Kim Wilde|You Keep Me Hangin' On|1986
-Bonnie Tyler|Total Eclipse of the Heart|1983
-Bonnie Tyler|Holding Out for a Hero|1984
-Billy Idol|White Wedding|1982
-Billy Idol|Rebel Yell|1983
-The Clash|Should I Stay or Should I Go|1982
-The Clash|Rock the Casbah|1982
-Elton John|I'm Still Standing|1983
-Elton John|I Guess That's Why They Call It the Blues|1983
-Elton John|Nikita|1985
-Iron Maiden|Run to the Hills|1982
-Iron Maiden|The Number of the Beast|1982
-Motörhead|Ace of Spades|1980
-Def Leppard|Pour Some Sugar on Me|1987
-Def Leppard|Photograph|1983
-Whitesnake|Is This Love|1987
-Talk Talk|It's My Life|1984
-Talk Talk|Life's What You Make It|1985
-A Flock of Seagulls|I Ran (So Far Away)|1982
-Thompson Twins|Hold Me Now|1983
-Howard Jones|What Is Love?|1983
-Howard Jones|Things Can Only Get Better|1985
-Nik Kershaw|Wouldn't It Be Good|1984
-Nik Kershaw|The Riddle|1984
-Paul Young|Wherever I Lay My Hat|1983
-Level 42|Lessons in Love|1986
-Go West|We Close Our Eyes|1985
-T'Pau|China in Your Hand|1987
-Fine Young Cannibals|Good Thing|1989
-The Stone Roses|She Bangs the Drums|1989
-The Stone Roses|Fools Gold|1989
-Soul II Soul|Back to Life|1989
-The Proclaimers|I'm Gonna Be (500 Miles)|1988
-Deacon Blue|Real Gone Kid|1988
-UB40|Red Red Wine|1983
-Musical Youth|Pass the Dutchie|1982
-Kajagoogoo|Too Shy|1983
-Dead or Alive|You Spin Me Round (Like a Record)|1984
-Visage|Fade to Grey|1980
-Robert Palmer|Addicted to Love|1986
-Steve Winwood|Higher Love|1986
-John Lennon|(Just Like) Starting Over|1980
-John Lennon|Woman|1981
-The Rolling Stones|Start Me Up|1981
-Cutting Crew|(I Just) Died in Your Arms|1986
-Sade|Smooth Operator|1984
-Sade|Your Love Is King|1984
-Swing Out Sister|Breakout|1986
-Modern English|I Melt with You|1982
-Echo & The Bunnymen|The Killing Moon|1984
-The Jam|Town Called Malice|1982
-The Jam|Going Underground|1980
-Shakin' Stevens|Merry Christmas Everyone|1985
-Big Country|In a Big Country|1983
-The Housemartins|Happy Hour|1986
-Johnny Hates Jazz|Shattered Dreams|1987
-ABC|The Look of Love|1982
-Heaven 17|Temptation|1983
-Asia|Heat of the Moment|1982
-Yes|Owner of a Lonely Heart|1983
-Depeche Mode|Enjoy the Silence|1990
-George Michael|Freedom! '90|1990
-George Michael|Fastlove|1996
-George Michael|Jesus to a Child|1996
-Elton John|Sacrifice|1989
-Elton John|Can You Feel the Love Tonight|1994
-Queen|Innuendo|1991
-Queen|The Show Must Go On|1991
-Pet Shop Boys|Go West|1993
-Pet Shop Boys|Being Boring|1990
-Duran Duran|Ordinary World|1993
-The Cure|Friday I'm in Love|1992
-Erasure|Always|1994
-New Order|Regret|1993
-Iron Maiden|Fear of the Dark|1992
-Oasis|Supersonic|1994
-Oasis|Live Forever|1994
-Oasis|Cigarettes & Alcohol|1994
-Oasis|Some Might Say|1995
-Oasis|Roll with It|1995
-Oasis|Wonderwall|1995
-Oasis|Don't Look Back in Anger|1996
-Oasis|D'You Know What I Mean?|1997
-Oasis|Stand by Me|1997
-Oasis|Go Let It Out|2000
-Blur|There's No Other Way|1991
-Blur|Girls & Boys|1994
-Blur|Parklife|1994
-Blur|Country House|1995
-Blur|The Universal|1995
-Blur|Beetlebum|1997
-Blur|Song 2|1997
-Blur|Tender|1999
-Blur|Coffee & TV|1999
-Pulp|Common People|1995
-Pulp|Disco 2000|1995
-Pulp|Do You Remember the First Time?|1994
-Suede|Animal Nitrate|1993
-Suede|Trash|1996
-Suede|Beautiful Ones|1996
-Supergrass|Alright|1995
-Supergrass|Pumping on Your Stereo|1999
-Elastica|Connection|1994
-The Verve|Bitter Sweet Symphony|1997
-The Verve|The Drugs Don't Work|1997
-The Verve|Lucky Man|1997
-Radiohead|Creep|1992
-Radiohead|High and Dry|1995
-Radiohead|Street Spirit (Fade Out)|1996
-Radiohead|Paranoid Android|1997
-Radiohead|Karma Police|1997
-Radiohead|No Surprises|1998
-Manic Street Preachers|A Design for Life|1996
-Manic Street Preachers|If You Tolerate This Your Children Will Be Next|1998
-Stereophonics|The Bartender and the Thief|1998
-Stereophonics|Pick a Part That's New|1999
-Travis|Why Does It Always Rain on Me?|1999
-Travis|Driftwood|1999
-Coldplay|Yellow|2000
-Coldplay|Trouble|2000
-Muse|Muscle Museum|1999
-Placebo|Nancy Boy|1997
-Placebo|Pure Morning|1998
-James|Sit Down|1991
-James|Laid|1993
-The La's|There She Goes|1990
-Happy Mondays|Step On|1990
-Happy Mondays|Kinky Afro|1990
-The Charlatans|The Only One I Know|1990
-Primal Scream|Loaded|1990
-Primal Scream|Movin' On Up|1991
-Primal Scream|Rocks|1994
-Ocean Colour Scene|The Riverboat Song|1996
-Ocean Colour Scene|The Day We Caught the Train|1996
-Paul Weller|You Do Something to Me|1995
-Cast|Walkaway|1996
-Kula Shaker|Tattva|1996
-Sleeper|Inbetweener|1995
-Embrace|Come Back to What You Know|1998
-Space|Female of the Species|1996
-The Lightning Seeds|Lucky You|1994
-The Lightning Seeds|Pure|1989
-Dodgy|Good Enough|1996
-Babybird|You're Gorgeous|1996
-White Town|Your Woman|1997
-Chumbawamba|Tubthumping|1997
-EMF|Unbelievable|1990
-Jesus Jones|Right Here, Right Now|1990
-Bush|Glycerine|1995
-Skunk Anansie|Hedonism (Just Because You Feel Good)|1997
-Spice Girls|Wannabe|1996
-Spice Girls|Say You'll Be There|1996
-Spice Girls|2 Become 1|1996
-Spice Girls|Who Do You Think You Are|1997
-Spice Girls|Spice Up Your Life|1997
-Spice Girls|Stop|1998
-Spice Girls|Viva Forever|1998
-Geri Halliwell|Mi Chico Latino|1999
-Melanie C|Never Be the Same Again|2000
-Melanie C|I Turn to You|2000
-Take That|Pray|1993
-Take That|Relight My Fire|1993
-Take That|Back for Good|1995
-Take That|Never Forget|1995
-Robbie Williams|Angels|1997
-Robbie Williams|Let Me Entertain You|1998
-Robbie Williams|Millennium|1998
-Robbie Williams|She's the One|1999
-Robbie Williams|Rock DJ|2000
-East 17|Stay Another Day|1994
-East 17|House of Love|1992
-All Saints|Never Ever|1997
-All Saints|Pure Shores|2000
-Eternal|I Wanna Be the Only One|1997
-Louise|Naked|1996
-Steps|Tragedy|1998
-Steps|5, 6, 7, 8|1997
-S Club 7|Bring It All Back|1999
-S Club 7|Reach|2000
-Five|Keep On Movin'|1999
-Billie Piper|Because We Want To|1998
-Sugababes|Overload|2000
-Atomic Kitten|Right Now|1999
-Craig David|7 Days|2000
-Craig David|Fill Me In|2000
-Gabrielle|Dreams|1993
-Gabrielle|Rise|2000
-Des'ree|You Gotta Be|1994
-Des'ree|Life|1998
-Mark Morrison|Return of the Mack|1996
-Seal|Crazy|1990
-Seal|Kiss from a Rose|1994
-Lisa Stansfield|All Around the World|1989
-M People|Moving On Up|1993
-M People|Search for the Hero|1995
-Simply Red|Stars|1991
-Simply Red|Fairground|1995
-Jamiroquai|Virtual Insanity|1996
-Jamiroquai|Cosmic Girl|1996
-Jamiroquai|Canned Heat|1999
-Brand New Heavies|Midnight at the Oasis|1994
-Annie Lennox|Why|1992
-Annie Lennox|Walking on Broken Glass|1992
-Annie Lennox|No More "I Love You's"|1995
-Sting|Fields of Gold|1993
-Sting|Shape of My Heart|1993
-Eric Clapton|Tears in Heaven|1992
-Eric Clapton|Change the World|1996
-Wet Wet Wet|Love Is All Around|1994
-Right Said Fred|I'm Too Sexy|1991
-The Beautiful South|A Little Time|1990
-The Beautiful South|Rotterdam (Or Anywhere)|1996
-The Beautiful South|Perfect 10|1998
-Texas|Say What You Want|1997
-Texas|Summer Son|1999
-Shakespears Sister|Stay|1992
-Dido|Here with Me|1999
-Dido|Thank You|1998
-Everything But the Girl|Missing|1994
-Massive Attack|Unfinished Sympathy|1991
-Massive Attack|Teardrop|1998
-Portishead|Glory Box|1994
-Portishead|Sour Times|1994
-Morcheeba|The Sea|1998
-Sneaker Pimps|6 Underground|1996
-The Prodigy|Out of Space|1992
-The Prodigy|No Good (Start the Dance)|1994
-The Prodigy|Firestarter|1996
-The Prodigy|Breathe|1996
-The Prodigy|Smack My Bitch Up|1997
-The Chemical Brothers|Block Rockin' Beats|1997
-The Chemical Brothers|Hey Boy Hey Girl|1999
-Fatboy Slim|The Rockafeller Skank|1998
-Fatboy Slim|Praise You|1999
-Fatboy Slim|Right Here, Right Now|1999
-Underworld|Born Slippy|1996
-Faithless|Insomnia|1995
-Faithless|God Is a DJ|1998
-Orbital|Halcyon|1992
-The KLF|3 a.m. Eternal|1991
-The KLF|Justified & Ancient|1991
-N-Trance|Set You Free|1994
-Baby D|Let Me Be Your Fantasy|1994
-Olive|You're Not Alone|1997
-Moloko|Sing It Back|1999
-Moloko|The Time Is Now|2000
-Basement Jaxx|Red Alert|1999
-Basement Jaxx|Rendez-Vu|1999
-Artful Dodger|Re-Rewind|1999
-Shanks & Bigfoot|Sweet Like Chocolate|1999
-Apollo 440|Stop the Rock|1999
-Lo Fidelity Allstars|Battle Flag|1998
-Cornershop|Brimful of Asha|1997
-Toploader|Dancing in the Moonlight|2000
-Sonique|It Feels So Good|1998
-David Gray|Babylon|2000`.split('\n').map((l,id)=>{const [a,t,y]=l.split('|');return{id,a,t,y:+y}});
+/* Add songs here: Artist|Title|Year|Genre   (put ; between artists on a duet)
+   Genres: p pop, r rock and indie, d dance and electronic, s soul, R&B, rap and reggae */
+const SONGS=`Wham!|Wake Me Up Before You Go-Go|1984|p
+Wham!|Last Christmas|1984|p
+Wham!|Club Tropicana|1983|p
+Wham!|Freedom|1984|p
+Wham!|I'm Your Man|1985|p
+George Michael|Careless Whisper|1984|p
+George Michael|Faith|1987|p
+Queen|Another One Bites the Dust|1980|r
+Queen|I Want to Break Free|1984|r
+Queen|Radio Ga Ga|1984|r
+Queen|A Kind of Magic|1986|r
+Queen|I Want It All|1989|r
+Queen ; David Bowie|Under Pressure|1981|r
+David Bowie|Ashes to Ashes|1980|r
+David Bowie|Let's Dance|1983|r
+David Bowie|Modern Love|1983|r
+David Bowie|China Girl|1983|r
+Duran Duran|Rio|1982|p
+Duran Duran|Hungry Like the Wolf|1982|p
+Duran Duran|Girls on Film|1981|p
+Duran Duran|The Reflex|1984|p
+Duran Duran|Save a Prayer|1982|p
+Duran Duran|A View to a Kill|1985|p
+Spandau Ballet|True|1983|p
+Spandau Ballet|Gold|1983|p
+Culture Club|Karma Chameleon|1983|p
+Culture Club|Do You Really Want to Hurt Me|1982|p
+Eurythmics|Sweet Dreams (Are Made of This)|1983|d
+Eurythmics|Here Comes the Rain Again|1984|d
+Eurythmics|There Must Be an Angel (Playing with My Heart)|1985|d
+The Human League|Don't You Want Me|1981|d
+The Human League|(Keep Feeling) Fascination|1983|d
+The Human League|Human|1986|d
+Soft Cell|Tainted Love|1981|d
+Depeche Mode|Just Can't Get Enough|1981|d
+Depeche Mode|Everything Counts|1983|d
+Depeche Mode|People Are People|1984|d
+Depeche Mode|Never Let Me Down Again|1987|d
+Depeche Mode|Personal Jesus|1989|d
+New Order|Blue Monday|1983|d
+New Order|Bizarre Love Triangle|1986|d
+New Order|True Faith|1987|d
+Joy Division|Love Will Tear Us Apart|1980|r
+The Cure|Just Like Heaven|1987|r
+The Cure|Close to Me|1985|r
+The Cure|In Between Days|1985|r
+The Cure|Lovesong|1989|r
+The Cure|Lullaby|1989|r
+The Smiths|This Charming Man|1983|r
+The Smiths|How Soon Is Now?|1985|r
+The Smiths|Heaven Knows I'm Miserable Now|1984|r
+The Smiths|Panic|1986|r
+Tears for Fears|Shout|1984|r
+Tears for Fears|Everybody Wants to Rule the World|1985|r
+Tears for Fears|Mad World|1982|r
+Tears for Fears|Head Over Heels|1985|r
+Tears for Fears|Sowing the Seeds of Love|1989|r
+Pet Shop Boys|West End Girls|1985|d
+Pet Shop Boys|It's a Sin|1987|d
+Pet Shop Boys|Always on My Mind|1987|d
+Pet Shop Boys|Heart|1988|d
+Frankie Goes to Hollywood|Relax|1983|p
+Frankie Goes to Hollywood|Two Tribes|1984|p
+Frankie Goes to Hollywood|The Power of Love|1984|p
+Kate Bush|Running Up That Hill|1985|p
+Kate Bush|Cloudbusting|1985|p
+Kate Bush|Babooshka|1980|p
+Phil Collins|In the Air Tonight|1981|p
+Phil Collins|Sussudio|1985|p
+Phil Collins|Against All Odds|1984|p
+Phil Collins|Another Day in Paradise|1989|p
+Genesis|Invisible Touch|1986|r
+Genesis|Land of Confusion|1986|r
+Peter Gabriel|Sledgehammer|1986|r
+Dire Straits|Money for Nothing|1985|r
+Dire Straits|Walk of Life|1985|r
+Dire Straits|Romeo and Juliet|1981|r
+The Police|Don't Stand So Close to Me|1980|r
+The Police|Every Breath You Take|1983|r
+The Police|Every Little Thing She Does Is Magic|1981|r
+Madness|Our House|1982|r
+Madness|It Must Be Love|1981|r
+Madness|Baggy Trousers|1980|r
+Madness|House of Fun|1982|r
+The Specials|Ghost Town|1981|r
+Dexys Midnight Runners|Come On Eileen|1982|r
+Dexys Midnight Runners|Geno|1980|r
+Adam & The Ants|Stand and Deliver|1981|r
+Adam & The Ants|Prince Charming|1981|r
+Adam Ant|Goody Two Shoes|1982|p
+Ultravox|Vienna|1981|d
+Ultravox|Dancing with Tears in My Eyes|1984|d
+Orchestral Manoeuvres in the Dark|Enola Gay|1980|d
+Orchestral Manoeuvres in the Dark|Souvenir|1981|d
+Orchestral Manoeuvres in the Dark|If You Leave|1986|d
+Yazoo|Only You|1982|d
+Yazoo|Don't Go|1982|d
+Erasure|A Little Respect|1988|d
+Erasure|Sometimes|1986|d
+Bronski Beat|Smalltown Boy|1984|d
+The Communards|Don't Leave Me This Way|1986|d
+Simple Minds|Don't You (Forget About Me)|1985|r
+Simple Minds|Alive and Kicking|1985|r
+Simply Red|Holding Back the Years|1985|s
+Rick Astley|Never Gonna Give You Up|1987|p
+Rick Astley|Together Forever|1988|p
+Bananarama|Venus|1986|p
+Bananarama|Cruel Summer|1983|p
+Kim Wilde|Kids in America|1981|p
+Kim Wilde|You Keep Me Hangin' On|1986|p
+Bonnie Tyler|Total Eclipse of the Heart|1983|p
+Bonnie Tyler|Holding Out for a Hero|1984|p
+Billy Idol|White Wedding|1982|r
+Billy Idol|Rebel Yell|1983|r
+The Clash|Should I Stay or Should I Go|1982|r
+The Clash|Rock the Casbah|1982|r
+Elton John|I'm Still Standing|1983|p
+Elton John|I Guess That's Why They Call It the Blues|1983|p
+Elton John|Nikita|1985|p
+Iron Maiden|Run to the Hills|1982|r
+Iron Maiden|The Number of the Beast|1982|r
+Motörhead|Ace of Spades|1980|r
+Def Leppard|Pour Some Sugar on Me|1987|r
+Def Leppard|Photograph|1983|r
+Whitesnake|Is This Love|1987|r
+Talk Talk|It's My Life|1984|p
+Talk Talk|Life's What You Make It|1985|p
+A Flock of Seagulls|I Ran (So Far Away)|1982|d
+Thompson Twins|Hold Me Now|1983|p
+Howard Jones|What Is Love?|1983|p
+Howard Jones|Things Can Only Get Better|1985|p
+Nik Kershaw|Wouldn't It Be Good|1984|p
+Nik Kershaw|The Riddle|1984|p
+Paul Young|Wherever I Lay My Hat|1983|s
+Level 42|Lessons in Love|1986|p
+Go West|We Close Our Eyes|1985|p
+T'Pau|China in Your Hand|1987|p
+Fine Young Cannibals|Good Thing|1989|p
+The Stone Roses|She Bangs the Drums|1989|r
+The Stone Roses|Fools Gold|1989|r
+Soul II Soul|Back to Life|1989|s
+The Proclaimers|I'm Gonna Be (500 Miles)|1988|r
+Deacon Blue|Real Gone Kid|1988|r
+UB40|Red Red Wine|1983|s
+Musical Youth|Pass the Dutchie|1982|s
+Kajagoogoo|Too Shy|1983|p
+Dead or Alive|You Spin Me Round (Like a Record)|1984|d
+Visage|Fade to Grey|1980|d
+Robert Palmer|Addicted to Love|1986|r
+Steve Winwood|Higher Love|1986|r
+John Lennon|(Just Like) Starting Over|1980|r
+John Lennon|Woman|1981|r
+The Rolling Stones|Start Me Up|1981|r
+Cutting Crew|(I Just) Died in Your Arms|1986|r
+Sade|Smooth Operator|1984|s
+Sade|Your Love Is King|1984|s
+Swing Out Sister|Breakout|1986|p
+Modern English|I Melt with You|1982|r
+Echo & The Bunnymen|The Killing Moon|1984|r
+The Jam|Town Called Malice|1982|r
+The Jam|Going Underground|1980|r
+Shakin' Stevens|Merry Christmas Everyone|1985|p
+Big Country|In a Big Country|1983|r
+The Housemartins|Happy Hour|1986|r
+Johnny Hates Jazz|Shattered Dreams|1987|p
+ABC|The Look of Love|1982|p
+Heaven 17|Temptation|1983|d
+Asia|Heat of the Moment|1982|r
+Yes|Owner of a Lonely Heart|1983|r
+Depeche Mode|Enjoy the Silence|1990|d
+George Michael|Freedom! '90|1990|p
+George Michael|Fastlove|1996|p
+George Michael|Jesus to a Child|1996|p
+Elton John|Sacrifice|1989|p
+Elton John|Can You Feel the Love Tonight|1994|p
+Queen|Innuendo|1991|r
+Queen|The Show Must Go On|1991|r
+Pet Shop Boys|Go West|1993|d
+Pet Shop Boys|Being Boring|1990|d
+Duran Duran|Ordinary World|1993|p
+The Cure|Friday I'm in Love|1992|r
+Erasure|Always|1994|d
+New Order|Regret|1993|d
+Iron Maiden|Fear of the Dark|1992|r
+Oasis|Supersonic|1994|r
+Oasis|Live Forever|1994|r
+Oasis|Cigarettes & Alcohol|1994|r
+Oasis|Some Might Say|1995|r
+Oasis|Roll with It|1995|r
+Oasis|Wonderwall|1995|r
+Oasis|Don't Look Back in Anger|1996|r
+Oasis|D'You Know What I Mean?|1997|r
+Oasis|Stand by Me|1997|r
+Oasis|Go Let It Out|2000|r
+Blur|There's No Other Way|1991|r
+Blur|Girls & Boys|1994|r
+Blur|Parklife|1994|r
+Blur|Country House|1995|r
+Blur|The Universal|1995|r
+Blur|Beetlebum|1997|r
+Blur|Song 2|1997|r
+Blur|Tender|1999|r
+Blur|Coffee & TV|1999|r
+Pulp|Common People|1995|r
+Pulp|Disco 2000|1995|r
+Pulp|Do You Remember the First Time?|1994|r
+Suede|Animal Nitrate|1993|r
+Suede|Trash|1996|r
+Suede|Beautiful Ones|1996|r
+Supergrass|Alright|1995|r
+Supergrass|Pumping on Your Stereo|1999|r
+Elastica|Connection|1994|r
+The Verve|Bitter Sweet Symphony|1997|r
+The Verve|The Drugs Don't Work|1997|r
+The Verve|Lucky Man|1997|r
+Radiohead|Creep|1992|r
+Radiohead|High and Dry|1995|r
+Radiohead|Street Spirit (Fade Out)|1996|r
+Radiohead|Paranoid Android|1997|r
+Radiohead|Karma Police|1997|r
+Radiohead|No Surprises|1998|r
+Manic Street Preachers|A Design for Life|1996|r
+Manic Street Preachers|If You Tolerate This Your Children Will Be Next|1998|r
+Stereophonics|The Bartender and the Thief|1998|r
+Stereophonics|Pick a Part That's New|1999|r
+Travis|Why Does It Always Rain on Me?|1999|r
+Travis|Driftwood|1999|r
+Coldplay|Yellow|2000|r
+Coldplay|Trouble|2000|r
+Muse|Muscle Museum|1999|r
+Placebo|Nancy Boy|1997|r
+Placebo|Pure Morning|1998|r
+James|Sit Down|1991|r
+James|Laid|1993|r
+The La's|There She Goes|1990|r
+Happy Mondays|Step On|1990|r
+Happy Mondays|Kinky Afro|1990|r
+The Charlatans|The Only One I Know|1990|r
+Primal Scream|Loaded|1990|r
+Primal Scream|Movin' On Up|1991|r
+Primal Scream|Rocks|1994|r
+Ocean Colour Scene|The Riverboat Song|1996|r
+Ocean Colour Scene|The Day We Caught the Train|1996|r
+Paul Weller|You Do Something to Me|1995|r
+Cast|Walkaway|1996|r
+Kula Shaker|Tattva|1996|r
+Sleeper|Inbetweener|1995|r
+Embrace|Come Back to What You Know|1998|r
+Space|Female of the Species|1996|r
+The Lightning Seeds|Lucky You|1994|r
+The Lightning Seeds|Pure|1989|r
+Dodgy|Good Enough|1996|r
+Babybird|You're Gorgeous|1996|r
+White Town|Your Woman|1997|d
+Chumbawamba|Tubthumping|1997|r
+EMF|Unbelievable|1990|r
+Jesus Jones|Right Here, Right Now|1990|r
+Bush|Glycerine|1995|r
+Skunk Anansie|Hedonism (Just Because You Feel Good)|1997|r
+Spice Girls|Wannabe|1996|p
+Spice Girls|Say You'll Be There|1996|p
+Spice Girls|2 Become 1|1996|p
+Spice Girls|Who Do You Think You Are|1997|p
+Spice Girls|Spice Up Your Life|1997|p
+Spice Girls|Stop|1998|p
+Spice Girls|Viva Forever|1998|p
+Geri Halliwell|Mi Chico Latino|1999|p
+Melanie C|Never Be the Same Again|2000|p
+Melanie C|I Turn to You|2000|p
+Take That|Pray|1993|p
+Take That|Relight My Fire|1993|p
+Take That|Back for Good|1995|p
+Take That|Never Forget|1995|p
+Robbie Williams|Angels|1997|p
+Robbie Williams|Let Me Entertain You|1998|p
+Robbie Williams|Millennium|1998|p
+Robbie Williams|She's the One|1999|p
+Robbie Williams|Rock DJ|2000|p
+East 17|Stay Another Day|1994|p
+East 17|House of Love|1992|p
+All Saints|Never Ever|1997|p
+All Saints|Pure Shores|2000|p
+Eternal|I Wanna Be the Only One|1997|s
+Louise|Naked|1996|p
+Steps|Tragedy|1998|p
+Steps|5, 6, 7, 8|1997|p
+S Club 7|Bring It All Back|1999|p
+S Club 7|Reach|2000|p
+Five|Keep On Movin'|1999|p
+Billie Piper|Because We Want To|1998|p
+Sugababes|Overload|2000|p
+Atomic Kitten|Right Now|1999|p
+Craig David|7 Days|2000|s
+Craig David|Fill Me In|2000|s
+Gabrielle|Dreams|1993|s
+Gabrielle|Rise|2000|s
+Des'ree|You Gotta Be|1994|s
+Des'ree|Life|1998|s
+Mark Morrison|Return of the Mack|1996|s
+Seal|Crazy|1990|s
+Seal|Kiss from a Rose|1994|s
+Lisa Stansfield|All Around the World|1989|s
+M People|Moving On Up|1993|d
+M People|Search for the Hero|1995|d
+Simply Red|Stars|1991|s
+Simply Red|Fairground|1995|s
+Jamiroquai|Virtual Insanity|1996|s
+Jamiroquai|Cosmic Girl|1996|s
+Jamiroquai|Canned Heat|1999|s
+Brand New Heavies|Midnight at the Oasis|1994|s
+Annie Lennox|Why|1992|p
+Annie Lennox|Walking on Broken Glass|1992|p
+Annie Lennox|No More "I Love You's"|1995|p
+Sting|Fields of Gold|1993|p
+Sting|Shape of My Heart|1993|p
+Eric Clapton|Tears in Heaven|1992|r
+Eric Clapton|Change the World|1996|r
+Wet Wet Wet|Love Is All Around|1994|p
+Right Said Fred|I'm Too Sexy|1991|p
+The Beautiful South|A Little Time|1990|p
+The Beautiful South|Rotterdam (Or Anywhere)|1996|p
+The Beautiful South|Perfect 10|1998|p
+Texas|Say What You Want|1997|p
+Texas|Summer Son|1999|p
+Shakespears Sister|Stay|1992|p
+Dido|Here with Me|1999|p
+Dido|Thank You|1998|p
+Everything But the Girl|Missing|1994|d
+Massive Attack|Unfinished Sympathy|1991|d
+Massive Attack|Teardrop|1998|d
+Portishead|Glory Box|1994|d
+Portishead|Sour Times|1994|d
+Morcheeba|The Sea|1998|d
+Sneaker Pimps|6 Underground|1996|d
+The Prodigy|Out of Space|1992|d
+The Prodigy|No Good (Start the Dance)|1994|d
+The Prodigy|Firestarter|1996|d
+The Prodigy|Breathe|1996|d
+The Prodigy|Smack My Bitch Up|1997|d
+The Chemical Brothers|Block Rockin' Beats|1997|d
+The Chemical Brothers|Hey Boy Hey Girl|1999|d
+Fatboy Slim|The Rockafeller Skank|1998|d
+Fatboy Slim|Praise You|1999|d
+Fatboy Slim|Right Here, Right Now|1999|d
+Underworld|Born Slippy|1996|d
+Faithless|Insomnia|1995|d
+Faithless|God Is a DJ|1998|d
+Orbital|Halcyon|1992|d
+The KLF|3 a.m. Eternal|1991|d
+The KLF|Justified & Ancient|1991|d
+N-Trance|Set You Free|1994|d
+Baby D|Let Me Be Your Fantasy|1994|d
+Olive|You're Not Alone|1997|d
+Moloko|Sing It Back|1999|d
+Moloko|The Time Is Now|2000|d
+Basement Jaxx|Red Alert|1999|d
+Basement Jaxx|Rendez-Vu|1999|d
+Artful Dodger|Re-Rewind|1999|d
+Shanks & Bigfoot|Sweet Like Chocolate|1999|d
+Apollo 440|Stop the Rock|1999|d
+Lo Fidelity Allstars|Battle Flag|1998|d
+Cornershop|Brimful of Asha|1997|r
+Toploader|Dancing in the Moonlight|2000|r
+Sonique|It Feels So Good|1998|d
+David Gray|Babylon|2000|r
+Billy Ocean|Caribbean Queen|1984|s
+Billy Ocean|When the Going Gets Tough, the Tough Get Going|1985|s
+Billy Ocean|Get Outta My Dreams, Get into My Car|1988|s
+Five Star|System Addict|1986|s
+Five Star|Rain or Shine|1986|s
+Imagination|Just an Illusion|1982|s
+Imagination|Body Talk|1981|s
+Loose Ends|Hangin' on a String|1985|s
+Junior|Mama Used to Say|1981|s
+Hot Chocolate|It Started with a Kiss|1982|s
+Eddy Grant|Electric Avenue|1982|s
+UB40|Can't Help Falling in Love|1993|s
+UB40|Kingston Town|1990|s
+Maxi Priest|Close to You|1990|s
+Soul II Soul|Keep On Movin'|1989|s
+S'Express|Theme from S'Express|1988|d
+MARRS|Pump Up the Volume|1987|d
+Bomb the Bass|Beat Dis|1987|d
+Beats International|Dub Be Good to Me|1990|d
+Groove Armada|I See You Baby|1999|d
+Sweet Female Attitude|Flowers|2000|d
+Shola Ama|You Might Need Somebody|1997|s
+Damage|Forever|1996|s
+Craig David|Walking Away|2000|s
+Sugababes|Freak Like Me|2002|p
+Sugababes|Round Round|2002|p
+Sugababes|Push the Button|2005|p
+Sugababes|About You Now|2007|p
+Girls Aloud|Sound of the Underground|2002|p
+Girls Aloud|Love Machine|2004|p
+Girls Aloud|Biology|2005|p
+Girls Aloud|The Promise|2008|p
+S Club 7|Don't Stop Movin'|2001|p
+Atomic Kitten|Whole Again|2001|p
+Atomic Kitten|The Tide Is High (Get the Feeling)|2002|p
+Blue|All Rise|2001|p
+Blue|One Love|2002|p
+Liberty X|Just a Little|2002|p
+Busted|Year 3000|2003|p
+Busted|What I Go to School For|2002|p
+McFly|Five Colours in Her Hair|2004|p
+McFly|All About You|2005|p
+Robbie Williams|Feel|2002|p
+Robbie Williams|Something Beautiful|2003|p
+Take That|Patience|2006|p
+Take That|Shine|2007|p
+Take That|Rule the World|2007|p
+Take That|Greatest Day|2008|p
+Sophie Ellis-Bextor|Murder on the Dancefloor|2001|p
+Will Young|Leave Right Now|2003|p
+James Blunt|You're Beautiful|2005|p
+James Morrison|You Give Me Something|2006|p
+Natasha Bedingfield|Unwritten|2004|p
+Natasha Bedingfield|These Words|2004|p
+Daniel Bedingfield|If You're Not the One|2002|p
+Daniel Bedingfield|Gotta Get Thru This|2001|d
+Lily Allen|Smile|2006|p
+Lily Allen|LDN|2006|p
+Lily Allen|The Fear|2009|p
+Kate Nash|Foundations|2007|p
+Leona Lewis|Bleeding Love|2007|p
+Dido|White Flag|2003|p
+KT Tunstall|Suddenly I See|2005|p
+KT Tunstall|Black Horse and the Cherry Tree|2005|p
+Cheryl|Fight for This Love|2009|p
+Alexandra Burke|Bad Boys|2009|p
+JLS|Beat Again|2009|p
+The Saturdays|Up|2008|p
+Pixie Lott|Mama Do|2009|p
+Ellie Goulding|Starry Eyed|2010|p
+Mika|Grace Kelly|2007|p
+The Ting Tings|That's Not My Name|2008|p
+Scouting for Girls|She's So Lovely|2007|p
+Coldplay|In My Place|2002|r
+Coldplay|The Scientist|2002|r
+Coldplay|Clocks|2003|r
+Coldplay|Fix You|2005|r
+Coldplay|Viva la Vida|2008|r
+Muse|Plug In Baby|2001|r
+Muse|Time Is Running Out|2003|r
+Muse|Supermassive Black Hole|2006|r
+Muse|Starlight|2006|r
+Muse|Uprising|2009|r
+Arctic Monkeys|I Bet You Look Good on the Dancefloor|2005|r
+Arctic Monkeys|When the Sun Goes Down|2006|r
+Arctic Monkeys|Fluorescent Adolescent|2007|r
+Franz Ferdinand|Take Me Out|2004|r
+Kaiser Chiefs|I Predict a Riot|2004|r
+Kaiser Chiefs|Ruby|2007|r
+Bloc Party|Banquet|2005|r
+The Libertines|Can't Stand Me Now|2004|r
+Keane|Somewhere Only We Know|2004|r
+Keane|Everybody's Changing|2004|r
+Snow Patrol|Chasing Cars|2006|r
+Snow Patrol|Run|2004|r
+Razorlight|America|2006|r
+The Kooks|Naive|2006|r
+The Fratellis|Chelsea Dagger|2006|r
+The View|Same Jeans|2007|r
+Editors|Munich|2005|r
+Kasabian|Club Foot|2004|r
+Kasabian|Fire|2009|r
+The Darkness|I Believe in a Thing Called Love|2003|r
+Elbow|One Day Like This|2008|r
+Feeder|Buck Rogers|2001|r
+Stereophonics|Dakota|2005|r
+Stereophonics|Have a Nice Day|2001|r
+Travis|Sing|2001|r
+Oasis|Stop Crying Your Heart Out|2002|r
+Oasis|Little by Little|2002|r
+Oasis|Lyla|2005|r
+Oasis|The Importance of Being Idle|2005|r
+Florence + The Machine|Dog Days Are Over|2008|r
+Florence + The Machine|You've Got the Love|2009|r
+Mumford & Sons|Little Lion Man|2009|r
+Mumford & Sons|The Cave|2010|r
+The Wombats|Let's Dance to Joy Division|2007|r
+The Zutons|Valerie|2006|r
+The Automatic|Monster|2006|r
+Biffy Clyro|Many of Horror|2010|r
+Two Door Cinema Club|What You Know|2010|r
+Gorillaz|Clint Eastwood|2001|d
+Gorillaz|Feel Good Inc.|2005|d
+Gorillaz|DARE|2005|d
+Basement Jaxx|Where's Your Head At|2001|d
+Basement Jaxx|Romeo|2001|d
+Groove Armada|Superstylin'|2001|d
+Faithless|We Come 1|2001|d
+The Chemical Brothers|Galvanize|2005|d
+The Chemical Brothers|Do It Again|2007|d
+Calvin Harris|Acceptable in the 80's|2007|d
+Calvin Harris|I'm Not Alone|2009|d
+Hot Chip|Over and Over|2006|d
+Hot Chip|Ready for the Floor|2008|d
+Goldfrapp|Ooh La La|2005|d
+Goldfrapp|Strict Machine|2003|d
+Mylo|Drop the Pressure|2004|d
+The Prodigy|Omen|2009|d
+The Prodigy|Warrior's Dance|2009|d
+Chase & Status|End Credits|2009|d
+La Roux|In for the Kill|2009|d
+La Roux|Bulletproof|2009|d
+Booty Luv|Boogie 2Nite|2006|d
+Klaxons|Golden Skans|2007|d
+The Shapeshifters|Lola's Theme|2004|d
+Amy Winehouse|Stronger Than Me|2003|s
+Amy Winehouse|Rehab|2006|s
+Amy Winehouse|You Know I'm No Good|2007|s
+Amy Winehouse|Back to Black|2007|s
+Amy Winehouse|Tears Dry on Their Own|2007|s
+Mark Ronson ; Amy Winehouse|Valerie|2007|s
+The Streets|Fit But You Know It|2004|s
+The Streets|Dry Your Eyes|2004|s
+Dizzee Rascal|Fix Up, Look Sharp|2003|s
+Dizzee Rascal|Dance wiv Me|2008|s
+Dizzee Rascal|Bonkers|2009|s
+Ms. Dynamite|Dy-Na-Mi-Tee|2002|s
+Craig David|What's Your Flava?|2002|s
+Estelle|1980|2004|s
+Estelle|American Boy|2008|s
+Corinne Bailey Rae|Put Your Records On|2006|s
+Joss Stone|You Had Me|2004|s
+Jamelia|Superstar|2003|s
+Lemar|If There's Any Justice|2004|s
+Taio Cruz|Break Your Heart|2009|s
+Taio Cruz|Dynamite|2010|s
+Tinchy Stryder|Number 1|2009|s
+Chipmunk|Oopsy Daisy|2009|s
+Tinie Tempah|Pass Out|2010|s
+Tinie Tempah|Written in the Stars|2010|s
+Plan B|She Said|2010|s
+So Solid Crew|21 Seconds|2001|s
+Wiley|Wearing My Rolex|2008|s
+Jay Sean|Down|2009|s
+Duffy|Mercy|2008|s
+Duffy|Warwick Avenue|2008|s
+Adele|Chasing Pavements|2008|s
+Labrinth|Let the Sun Shine|2010|s
+Adele|Rolling in the Deep|2010|p
+Adele|Someone Like You|2011|p
+Adele|Set Fire to the Rain|2011|p
+Adele|Skyfall|2012|p
+Adele|Hello|2015|p
+Ed Sheeran|The A Team|2011|p
+Ed Sheeran|Lego House|2011|p
+Ed Sheeran|Sing|2014|p
+Ed Sheeran|Thinking Out Loud|2014|p
+Ed Sheeran|Castle on the Hill|2017|p
+Ed Sheeran|Shape of You|2017|p
+Ed Sheeran|Perfect|2017|p
+One Direction|What Makes You Beautiful|2011|p
+One Direction|Best Song Ever|2013|p
+One Direction|Story of My Life|2013|p
+One Direction|Drag Me Down|2015|p
+Little Mix|Wings|2012|p
+Little Mix|Black Magic|2015|p
+Little Mix|Shout Out to My Ex|2016|p
+Little Mix|Touch|2016|p
+Ellie Goulding|Burn|2013|p
+Ellie Goulding|Love Me Like You Do|2015|p
+Jessie J|Price Tag|2011|p
+Jessie J|Domino|2011|p
+Olly Murs|Dance with Me Tonight|2011|p
+Olly Murs|Troublemaker|2012|p
+The Wanted|Glad You Came|2011|p
+Dua Lipa|New Rules|2017|p
+Dua Lipa|IDGAF|2018|p
+Dua Lipa|Don't Start Now|2019|p
+Dua Lipa|Physical|2020|p
+Dua Lipa|Levitating|2020|p
+Harry Styles|Sign of the Times|2017|p
+Harry Styles|Watermelon Sugar|2019|p
+Harry Styles|Adore You|2019|p
+Sam Smith|Stay with Me|2014|p
+Sam Smith|I'm Not the Only One|2014|p
+Sam Smith|Too Good at Goodbyes|2017|p
+Lewis Capaldi|Someone You Loved|2018|p
+Lewis Capaldi|Before You Go|2019|p
+Jess Glynne|Hold My Hand|2015|p
+George Ezra|Budapest|2014|p
+George Ezra|Shotgun|2018|p
+Passenger|Let Her Go|2012|p
+John Newman|Love Me Again|2013|p
+James Arthur|Say You Won't Let Go|2016|p
+James Bay|Hold Back the River|2014|p
+Tom Odell|Another Love|2012|p
+Anne-Marie|2002|2018|p
+Zayn|Pillowtalk|2016|p
+Mabel|Don't Call Me Up|2019|p
+Charli xcx|Boom Clap|2014|p
+Arctic Monkeys|R U Mine?|2012|r
+Arctic Monkeys|Do I Wanna Know?|2013|r
+Arctic Monkeys|Why'd You Only Call Me When You're High?|2013|r
+Coldplay|Every Teardrop Is a Waterfall|2011|r
+Coldplay|Paradise|2011|r
+Coldplay|A Sky Full of Stars|2014|r
+Coldplay|Adventure of a Lifetime|2015|r
+Florence + The Machine|Shake It Out|2011|r
+Mumford & Sons|I Will Wait|2012|r
+Bastille|Pompeii|2013|r
+Bastille|Good Grief|2016|r
+The 1975|Chocolate|2013|r
+The 1975|The Sound|2016|r
+The 1975|Somebody Else|2016|r
+Royal Blood|Figure It Out|2014|r
+alt-J|Breezeblocks|2012|r
+Foals|My Number|2012|r
+Catfish and the Bottlemen|Cocoon|2014|r
+Muse|Madness|2012|r
+Blossoms|Charlemagne|2015|r
+Sam Fender|Hypersonic Missiles|2019|r
+Bring Me the Horizon|Throne|2015|r
+Biffy Clyro|Black Chandelier|2013|r
+Glass Animals|Gooey|2014|r
+Noel Gallagher's High Flying Birds|AKA... What a Life!|2011|r
+Wolf Alice|Don't Delete the Kisses|2017|r
+Jake Bugg|Lightning Bolt|2012|r
+London Grammar|Strong|2013|r
+Stereophonics|C'est la Vie|2015|r
+Calvin Harris|Feel So Close|2011|d
+Calvin Harris|Sweet Nothing|2012|d
+Calvin Harris|Summer|2014|d
+Calvin Harris|Blame|2014|d
+Calvin Harris ; Dua Lipa|One Kiss|2018|d
+Calvin Harris ; Sam Smith|Promises|2018|d
+Disclosure|Latch|2012|d
+Disclosure|White Noise|2013|d
+Rudimental|Feel the Love|2012|d
+Rudimental|Waiting All Night|2013|d
+Rudimental|These Days|2018|d
+Duke Dumont|I Got U|2014|d
+Duke Dumont|Ocean Drive|2015|d
+Clean Bandit|Rather Be|2014|d
+Clean Bandit|Rockabye|2016|d
+Clean Bandit|Symphony|2017|d
+Clean Bandit|Solo|2018|d
+Sigma|Nobody to Love|2014|d
+Sigma|Changing|2014|d
+Route 94|My Love|2014|d
+Gorgon City|Ready for Your Love|2014|d
+Jax Jones|You Don't Know Me|2016|d
+Jonas Blue|Fast Car|2015|d
+Jonas Blue|Perfect Strangers|2016|d
+Sigala|Easy Love|2015|d
+DJ Fresh|Louder|2011|d
+DJ Fresh|Hot Right Now|2012|d
+Nero|Promises|2011|d
+Example|Changed the Way You Kiss Me|2011|d
+Joel Corry|Head & Heart|2020|d
+Years & Years|King|2015|d
+Naughty Boy|La La La|2013|d
+The Chemical Brothers|Go|2015|d
+Stormzy|Shut Up|2015|s
+Stormzy|Big for Your Boots|2017|s
+Stormzy|Blinded by Your Grace, Pt. 2|2017|s
+Stormzy|Vossi Bop|2019|s
+Skepta|Shutdown|2015|s
+Skepta|That's Not Me|2014|s
+Dave|Location|2019|s
+Tinie Tempah|Not Letting Go|2015|s
+Professor Green|Read All About It|2011|s
+Jorja Smith|Blue Lights|2016|s
+Jorja Smith|Be Honest|2019|s
+Ella Mai|Boo'd Up|2018|s
+Labrinth|Earthquake|2011|s
+Labrinth|Beneath Your Beautiful|2012|s
+Rita Ora|R.I.P.|2012|s
+Wretch 32|Traktor|2011|s
+Michael Kiwanuka|Cold Little Heart|2016|s
+J Hus|Did You See|2017|s
+AJ Tracey|Ladbroke Grove|2019|s
+Paloma Faith|Only Love Can Hurt Like This|2014|s
+Rag'n'Bone Man|Human|2016|s
+Emeli Sandé|Next to Me|2012|s
+Headie One|Ain't It Different|2020|s
+S1mba|Rover|2020|s
+Harry Styles|As It Was|2022|p
+Harry Styles|Late Night Talking|2022|p
+Harry Styles|Music for a Sushi Restaurant|2022|p
+Harry Styles|Aperture|2026|p
+Harry Styles|American Girls|2026|p
+Harry Styles|Ready, Steady, Go!|2026|p
+Ed Sheeran|Bad Habits|2021|p
+Ed Sheeran|Shivers|2021|p
+Ed Sheeran|Eyes Closed|2023|p
+Ed Sheeran|Azizam|2025|p
+Ed Sheeran|Sapphire|2025|p
+Adele|Easy on Me|2021|p
+Adele|Oh My God|2021|p
+Dua Lipa|Dance the Night|2023|p
+Dua Lipa|Houdini|2023|p
+Dua Lipa|Training Season|2024|p
+Lewis Capaldi|Forget Me|2022|p
+Lewis Capaldi|Survive|2025|p
+Little Mix|Sweet Melody|2020|p
+Olivia Dean|Man I Need|2025|p
+Olivia Dean|Nice to Each Other|2025|p
+Olivia Dean|So Easy (To Fall in Love)|2025|p
+Lola Young|Messy|2024|p
+Charli xcx|Speed Drive|2023|p
+Charli xcx|360|2024|p
+Charli xcx|Apple|2024|p
+Sam Ryder|Space Man|2022|p
+Myles Smith|Stargazing|2024|p
+Myles Smith|Nice to Meet You|2024|p
+Cat Burns|Go|2020|p
+Tom Grennan|Little Bit of Love|2021|p
+JADE|Angel of My Dreams|2024|p
+Skye Newman|Family Matters|2025|p
+Sienna Spiro|Die on This Hill|2025|p
+Glass Animals|Heat Waves|2020|r
+Wet Leg|Chaise Longue|2021|r
+Wet Leg|Wet Dream|2021|r
+Sam Fender|Seventeen Going Under|2021|r
+Sam Fender|Spit of You|2021|r
+Sam Fender|People Watching|2024|r
+Sam Fender ; Olivia Dean|Rein Me In|2025|r
+The Last Dinner Party|Nothing Matters|2023|r
+Wolf Alice|Smile|2021|r
+Wolf Alice|Bloom Baby Bloom|2025|r
+Arctic Monkeys|There'd Better Be a Mirrorball|2022|r
+Arctic Monkeys|Body Paint|2022|r
+Coldplay|Higher Power|2021|r
+Coldplay|feelslikeimfallinginlove|2024|r
+The 1975|I'm in Love with You|2022|r
+The 1975|About You|2022|r
+YUNGBLUD|Zombie|2025|r
+The Beatles|Now and Then|2023|r
+Royal Blood|Trouble's Coming|2020|r
+Blur|The Narcissist|2023|r
+Pulp|Spike Island|2025|r
+The Rolling Stones|Angry|2023|r
+Fred again..|Marea (We've Lost Dancing)|2021|d
+Fred again..|Delilah (pull me out of this)|2022|d
+PinkPantheress|Pain|2021|d
+PinkPantheress|Boy's a liar|2022|d
+PinkPantheress|Stateside|2025|d
+PinkPantheress|Illegal|2025|d
+Joel Corry ; RAYE ; David Guetta|Bed|2021|d
+Becky Hill ; David Guetta|Remember|2021|d
+Becky Hill ; Chase & Status|Disconnect|2023|d
+Chase & Status|Baddadan|2023|d
+Chase & Status ; Stormzy|Backbone|2024|d
+Kenya Grace|Strangers|2023|d
+LF SYSTEM|Afraid to Feel|2022|d
+Eliza Rose ; Interplanetary Criminal|B.O.T.A. (Baddest of Them All)|2022|d
+Nathan Dawe|Lighter|2020|d
+Calvin Harris|By Your Side|2021|d
+Calvin Harris ; Ellie Goulding|Miracle|2023|d
+Calvin Harris|Blessings|2025|d
+cassö ; RAYE ; D-Block Europe|Prada|2023|d
+Venbee|messy in heaven|2022|d
+Prospa ; Cloonee|Free Your Mind|2026|d
+RAYE|Escapism.|2022|s
+RAYE|Oscar Winning Tears.|2023|s
+RAYE|WHERE IS MY HUSBAND!|2025|s
+Dave|Starlight|2022|s
+Dave ; Central Cee|Sprinter|2023|s
+Dave ; Tems|Raindance|2025|s
+Central Cee|Obsessed With You|2021|s
+Central Cee|Doja|2022|s
+Stormzy|Hide & Seek|2022|s
+FLO|Cardboard Box|2022|s
+Tion Wayne ; Russ Millions|Body|2021|s
+ArrDee|Flowers (Say My Name)|2021|s
+Aitch|Baby|2022|s
+Little Simz|Woman|2021|s
+Little Simz|Gorilla|2022|s
+Jorja Smith|Little Things|2023|s
+AJ Tracey|Dinner Guest|2020|s
+Jungle|Back on 74|2023|s
+Harry Styles|Are You Listening Yet?|2026|p
+Harry Styles|Taste Back|2026|p
+Harry Styles|The Waiting Game|2026|p
+Harry Styles|Season 2 Weight Loss|2026|p
+Harry Styles|Coming Up Roses|2026|p
+Harry Styles|Pop|2026|p
+Harry Styles|Dance No More|2026|p
+Harry Styles|Paint by Numbers|2026|p
+Harry Styles|Carla's Song|2026|p
+RAYE|Nightingale Lane|2026|s
+RAYE|Click Clack Symphony|2026|s
+RAYE|I Know You're Hurting|2026|s
+RAYE|Joy|2026|s
+RAYE|I Will Overcome|2026|s
+RAYE|Beware.. The South London Lover Boy|2026|s
+RAYE|The WhatsApp Shakespeare|2026|s
+RAYE|Winter Woman|2026|s
+RAYE|Life Boat|2026|s
+RAYE|I Hate the Way I Look Today|2026|s
+RAYE|Goodbye Henry|2026|s
+RAYE|Skin & Bones|2026|s
+Gorillaz|The Mountain|2026|d
+Gorillaz|The Moon Cave|2026|d
+Gorillaz|The Hardest Thing|2026|d
+Gorillaz|Orange County|2026|d
+Gorillaz|The Empty Dream Machine|2026|d
+Gorillaz|The Plastic Guru|2026|d
+Gorillaz|Delirium|2026|d
+Gorillaz|The Shadowy Light|2026|d
+Gorillaz|Casablanca|2026|d
+Mumford & Sons|The Banjo Song|2026|r
+Mumford & Sons|Here|2026|r
+Mumford & Sons|Run Together|2026|r
+Mumford & Sons|Alleycat|2026|r
+Mumford & Sons|Begin Again|2026|r
+Mumford & Sons|Stay|2026|r
+Mumford & Sons|Badlands|2026|r
+Mumford & Sons|Icarus|2026|r
+Mumford & Sons|Clover|2026|r
+Charli xcx|Rock Music|2026|p
+Charli xcx|SS26|2026|p
+Charli xcx|Wink Wink|2026|p
+Sienna Spiro|The Visitor|2026|p
+Sienna Spiro|Great Expectation|2026|p
+Sienna Spiro|Material Lover|2026|p
+Myles Smith|Drive Safe|2026|p
+Myles Smith|Hold Me in the Dark|2026|p
+Lewis Capaldi|Stay Love|2026|p
+Sugababes|Ghost|2026|p
+Central Cee|Wagwan|2026|s
+Aitch|RMB (Ring My Bell)|2026|s
+Calvin Harris ; Jazzy|Satisfy|2026|d
+Calvin Harris ; Kasabian|Release the Pressure|2026|d
+James Hype|Be Mine|2026|d
+Ewan McVicar|Share the House|2026|d
+Prospa ; Murda Beatz|Baby|2026|d
+Bebe Rexha ; Faithless|New Religion|2026|d
+Paul McCartney|Home to Us|2026|r
+The Rolling Stones|In the Stars|2026|r
+Jona Lewie|Stop the Cavalry|1980|p
+Sheena Easton|9 to 5|1980|p
+Kelly Marie|Feels Like I'm in Love|1980|p
+Sheena Easton|Modern Girl|1980|p
+Marti Webb|Take That Look Off Your Face|1980|p
+Leo Sayer|More Than I Can Say|1980|p
+David Essex|Silver Dream Machine|1980|p
+The Korgis|Everybody's Got to Learn Sometime|1980|p
+Orchestral Manoeuvres in the Dark|Messages|1980|d
+Ultravox|Sleepwalk|1980|d
+Rah Band|Falcon|1980|d
+Freeez|Keep in Touch|1980|d
+Ultravox|Passing Strangers|1980|d
+The Human League|Empire State Human|1980|d
+Orchestral Manoeuvres in the Dark|Red Frame White Light|1980|d
+Hot Chocolate|No Doubt About It|1980|s
+UB40|King|1980|s
+UB40|The Earth Dies Screaming|1980|s
+UB40|My Way of Thinking|1980|s
+Eddy Grant|Do You Feel My Love?|1980|s
+Black Slate|Amigo|1980|s
+Linx|You're Lying|1980|s
+Joan Armatrading|Me Myself I|1980|s
+Hot Chocolate|Are You Getting Enough of What Makes You Happy|1980|s
+Adam & The Ants|Antmusic|1980|r
+Adam & The Ants|Kings of the Wild Frontier|1980|r
+Bad Manners|Special Brew|1980|r
+Adam & The Ants|Dog Eat Dog|1980|r
+The Vapors|Turning Japanese|1980|r
+Status Quo|What You're Proposing|1980|r
+Madness|Embarrassment|1980|r
+Rainbow|All Night Long|1980|r
+Queen|Flash|1980|r
+Bad Manners|Lip Up Fatty|1980|r
+Mike Berry|The Sunshine of Your Smile|1980|p
+The Piranhas|Tom Hark|1980|r
+Peter Gabriel|Games Without Frontiers|1980|r
+The Nolans|Gotta Pull Myself Together|1980|p
+David Bowie|Fashion|1980|r
+The Lambrettas|Poison Ivy|1980|r
+Hazel O'Connor|Eighth Day|1980|p
+Spandau Ballet|To Cut a Long Story Short|1980|p
+Roxy Music|Over You|1980|r
+The Beat|Mirror in the Bathroom|1980|r
+Dollar|Mirror Mirror (Mon Amour)|1981|p
+Bucks Fizz|The Land of Make Believe|1981|p
+Altered Images|Happy Birthday|1981|p
+Cliff Richard|Daddy's Home|1981|p
+Haircut 100|Favourite Shirts (Boy Meets Girl)|1981|p
+Altered Images|I Could Be Happy|1981|p
+Soft Cell|Bedsitter|1981|d
+Orchestral Manoeuvres in the Dark|Joan of Arc|1981|d
+Ultravox|The Voice|1981|d
+The Human League|Love Action (I Believe in Love)|1981|d
+Shakatak|Easier Said Than Done|1981|s
+Imagination|Flashback|1981|s
+Linx|Intuition|1981|s
+UB40|One in Ten|1981|s
+Eddy Grant|Can't Get Enough of You|1981|s
+Imagination|In and Out of Love|1981|s
+UB40|Don't Let It Pass You By|1981|s
+The Teardrop Explodes|Reward|1981|r
+Godley & Creme|Wedding Bells|1981|r
+Rod Stewart|Tonight I'm Yours (Don't Hurt Me)|1981|p
+Status Quo|Rock 'N' Roll|1981|r
+Adam & The Ants|Ant Rap|1981|r
+Kim Wilde|Cambodia|1981|p
+Modern Romance|Ay Ay Ay Ay Moosey|1981|p
+Duran Duran|My Own Way|1981|p
+Fun Boy Three|The Lunatics (Have Taken Over the Asylum)|1981|p
+Pretenders|I Go to Sleep|1981|r
+Rod Stewart|Young Turks|1981|p
+David Bowie|Wild Is the Wind|1981|r
+Elaine Paige|Memory|1981|p
+Bad Manners|Can Can|1981|r
+The Police|Spirits in the Material World|1981|r
+Shakin' Stevens|You Drive Me Crazy|1981|p
+Electric Light Orchestra|Hold on Tight|1981|r
+Shakin' Stevens|This Ole House|1981|p
+Depeche Mode|New Life|1981|d
+Landscape|Einstein a Go-Go|1981|r
+Wham!|Young Guns (Go for It)|1982|p
+Phil Collins|You Can't Hurry Love|1982|p
+Modern Romance|Best Years of Our Lives|1982|p
+A Flock of Seagulls|Wishing (If I Had a Photograph of You)|1982|d
+The Human League|Mirror Man|1982|d
+Ultravox|Hymn|1982|d
+Yazoo|The Other Side of Love|1982|d
+Soft Cell|Where the Heart Is|1982|d
+Orchestral Manoeuvres in the Dark|Maid of Orleans (The Waltz of Joan of Arc)|1982|d
+Eddy Grant|I Don't Wanna Dance|1982|s
+Musical Youth|Youth of Today|1982|s
+Hot Chocolate|Girl Crazy|1982|s
+Imagination|Changes|1982|s
+Imagination|Music and Lights|1982|s
+Blancmange|Living on the Ceiling|1982|r
+Culture Club|Time (Clock of the Heart)|1982|p
+Fleetwood Mac|Oh Diane|1982|r
+Wah!|The Story of the Blues|1982|r
+David Essex|A Winter's Tale|1982|p
+Bucks Fizz|If You Can't Stand the Heat|1982|p
+Supertramp|It's Raining Again|1982|r
+David Bowie ; Bing Crosby|Peace on Earth|1982|r
+Dexys Midnight Runners|Let's Get This Straight|1982|r
+Cliff Richard|Little Town|1982|p
+Haircut 100|Love Plus One|1982|p
+The Stranglers|Golden Brown|1982|r
+Tight Fit|Fantasy Island|1982|p
+Whitesnake|Here I Go Again|1982|r
+Japan|Nightporter|1982|r
+Talk Talk|Today|1982|p
+Tight Fit|The Lion Sleeps Tonight|1982|p
+Freeez|I.O.U.|1983|d
+Heaven 17|Come Live with Me|1983|d
+Yazoo|Nobody's Diary|1983|d
+Eurythmics|Who's That Girl?|1983|d
+Paul Young|Love of the Common People|1983|s
+Galaxy|Dancing Tight|1983|s
+Funk Masters|It's Over|1983|s
+David Grant|Watching You, Watching Me|1983|s
+Paul Young|Come Back and Stay|1983|s
+Musical Youth|Never Gonna Give You Up|1983|s
+Snowy White|Bird of Paradise|1983|s
+Paul McCartney ; Michael Jackson|Say Say Say|1983|p
+Mike Oldfield|Moonlight Shadow|1983|r
+Pretenders|2000 Miles|1983|r
+Wham!|Bad Boys|1983|p
+Howard Jones|New Song|1983|p
+Shakin' Stevens|Cry Just a Little Bit|1983|p
+JoBoxers|Boxerbeat|1983|r
+Duran Duran|Is There Something I Should Know?|1983|p
+Joe Cocker ; Jennifer Warnes|Up Where We Belong|1983|p
+Modern Romance|Walking in the Rain|1983|p
+Marilyn|Calling Your Name|1983|p
+Status Quo|Marguerita Time|1983|r
+Iron Maiden|The Trooper|1983|r
+Slade|My Oh My|1983|r
+The Belle Stars|Sign of the Times|1983|p
+The Beat|Can't Get Used to Losing You|1983|r
+The Cure|The Love Cats|1983|r
+Art of Noise|Close (To the Edit)|1984|r
+Toy Dolls|Nellie the Elephant|1984|r
+Status Quo|The Wanderer|1984|r
+Blancmange|Don't Tell Me|1984|r
+Eurythmics|Sex Crime (Nineteen Eighty Four)|1984|d
+Orchestral Manoeuvres in the Dark|Locomotion|1984|d
+Bronski Beat|Why?|1984|d
+The Human League|Louise|1984|d
+Paul Young|Everything Must Change|1984|s
+Phil Fearon and Galaxy|What Do I Do?|1984|s
+Phil Fearon and Galaxy|Everybody's Laughing|1984|s
+Shakatak|Down on the Street|1984|s
+Trevor Walters|Stuck on You|1984|s
+Imagination|Thank You My Love|1984|s
+Paul McCartney|No More Lonely Nights (Ballad)|1984|p
+Duran Duran|The Wild Boys|1984|p
+Strawberry Switchblade|Since Yesterday|1984|p
+Paul McCartney ; The Frog Chorus|We All Stand Together|1984|p
+Limahl|Never Ending Story|1984|p
+Jim Diamond|I Should Have Known Better|1984|p
+Howard Jones|Like to Get to Know You Well|1984|p
+Elaine Paige ; Barbara Dickson|I Know Him So Well|1984|p
+Thompson Twins|Doctor Doctor|1984|p
+Joe Fagin|That's Livin' Alright|1984|p
+Hazell Dean|Whatever I Do (Wherever I Go)|1984|p
+Russ Abbot|Atmosphere|1984|p
+Bananarama|Robert De Niro's Waiting|1984|p
+Shakin' Stevens|A Love Worth Waiting For|1984|p
+Elton John|Sad Songs (Say So Much)|1984|p
+Thompson Twins|You Take Me Up|1984|p
+The Bluebells|Young at Heart|1984|p
+Bronski Beat|Hit That Perfect Beat|1985|d
+Paul Hardcastle|19|1985|d
+Eurythmics ; Aretha Franklin|Sisters Are Doin' It for Themselves|1985|d
+Rah Band|Clouds Across the Moon|1985|d
+Dead or Alive|Lover Come Back to Me|1985|d
+Depeche Mode|Shake the Disease|1985|d
+Dead or Alive|In Too Deep|1985|d
+UB40|Don't Break My Heart|1985|s
+Billy Ocean|Suddenly|1985|s
+UB40|I Got You Babe|1985|s
+Dee C. Lee|See the Day|1985|s
+Paul Young|Every Time You Go Away|1985|s
+David Grant ; Jaki Graham|Could It Be I'm Falling in Love|1985|s
+Band Aid|Do They Know It's Christmas|1985|p
+Marillion|Kayleigh|1985|r
+Level 42|Something About You|1985|p
+David Bowie and Mick Jagger|Dancing in the Street|1985|r
+The Cult|She Sells Sanctuary|1985|r
+Phil Collins ; Marilyn Martin|Separate Lives|1985|p
+Feargal Sharkey|A Good Heart|1985|r
+Red Box|Lean on Me (Ah-Li-Ayo)|1985|p
+Frankie Goes to Hollywood|Welcome to the Pleasuredome|1985|p
+Fine Young Cannibals|Johnny Come Home|1985|p
+Scritti Politti|The Word Girl|1985|p
+John Parr|St. Elmo's Fire (Man in Motion)|1985|p
+Stephen 'Tin Tin' Duffy|Kiss Me|1985|p
+Midge Ure|If I Was|1985|p
+Princess|Say I'm Your Number One|1985|s
+Katrina and the Waves|Walking on Sunshine|1985|p
+Alison Moyet|That Ole Devil Called Love|1985|p
+Marti Webb|Ben|1985|p
+Jimmy Nail|Love Don't Live Here Anymore|1985|p
+Sinitta|So Macho|1986|p
+Curiosity Killed the Cat|Down to Earth|1986|p
+Mel & Kim|Showing Out (Get Fresh at the Weekend)|1986|p
+Cliff Richard ; Sarah Brightman|All I Ask of You|1986|p
+Alison Moyet|Is This Love?|1986|p
+Eurythmics|Thorn in My Side|1986|d
+Paul Hardcastle|Don't Waste My Time|1986|d
+The Communards|So Cold the Night|1986|d
+Pet Shop Boys|Suburbia|1986|d
+Jaki Graham|Set Me Free|1986|s
+Five Star|Can't Wait Another Minute|1986|s
+Billy Ocean|There'll Be Sad Songs (To Make You Cry)|1986|s
+Five Star|Find the Time|1986|s
+UB40|Sing Our Own Song|1986|s
+Jaki Graham|Step Right Up|1986|s
+Phil Fearon|I Can Prove It|1986|s
+Status Quo|In the Army Now|1986|r
+Owen Paul|My Favourite Waste of Time|1986|p
+Elkie Brooks|No More the Fool|1986|p
+Amazulu|Too Good to Be Forgotten|1986|p
+Doctor and the Medics|Spirit in the Sky|1986|p
+Samantha Fox|Touch Me (I Want Your Body)|1986|p
+Nick Kamen|Each Time You Break My Heart|1986|p
+Jim Diamond|Hi Ho Silver|1986|p
+It Bites|Calling All the Heroes|1986|r
+Rod Stewart|Every Beat of My Heart|1986|p
+The Damned|Eloise|1986|r
+Red Box|For America|1986|p
+David Bowie|Absolute Beginners|1986|r
+Pretenders|Hymn to Her|1986|r
+The Housemartins|Caravan of Love|1986|r
+Marti Webb ; The Simon May Orchestra|Always There|1986|p
+Spandau Ballet|Through the Barricades|1986|p
+Bucks Fizz|New Beginning (Mamba Seyra)|1986|p
+Wham!|The Edge of Heaven|1986|p
+Hollywood Beyond|What's the Colour of Money?|1986|p
+George Harrison|Got My Mind Set on You|1987|p
+Mel & Kim|Respectable|1987|p
+Wet Wet Wet|Angel Eyes|1987|p
+Rick Astley|Whenever You Need Somebody|1987|p
+The Christians|Ideal World|1987|p
+The Pogues|Fairytale of New York|1987|r
+The Proclaimers|Letter from America|1987|r
+Fleetwood Mac|Little Lies|1987|r
+The Housemartins|Build|1987|r
+Fleetwood Mac|Big Love|1987|r
+Billy Idol|Mony Mony|1987|r
+Krush|House Arrest|1987|d
+The Communards|Never Can Say Goodbye|1987|d
+Erasure|The Circus|1987|d
+Maxi Priest|Some Guys Have All the Luck|1987|s
+Simply Red|Ev'ry Time We Say Goodbye|1987|s
+Labi Siffre|(Something Inside) So Strong|1987|s
+Five Star|The Slightest Touch|1987|s
+Simply Red|The Right Thing|1987|s
+Five Star|Stay Out of My Life|1987|s
+Billy Ocean|Love Is Forever|1987|s
+Five Star|Somewhere Somebody|1987|s
+UB40|Rat in Mi Kitchen|1987|s
+Rick Astley|When I Fall in Love|1987|p
+Alison Moyet|Love Letters|1987|p
+Climie Fisher|Rise to the Occasion|1987|p
+Johnny Hates Jazz|Turn Back the Clock|1987|p
+Dollar|O L'amour|1987|p
+Shakin' Stevens|What Do You Want to Make Those Eyes at Me For|1987|p
+Sinitta|Toy Boy|1987|p
+Sinitta|G.T.O.|1987|p
+Bros|When Will I Be Famous?|1987|p
+Hue and Cry|Labour of Love|1987|p
+Living in a Box|Living in a Box|1987|p
+Freddie Mercury ; Montserrat Caballe|Barcelona|1987|p
+Tom Jones|A Boy from Nowhere|1987|p
+Pepsi & Shirlie|Heartache|1987|p
+T'Pau|Heart and Soul|1987|p
+Paul McCartney|Once Upon a Long Ago|1987|p
+Wet Wet Wet|Wishing I Was Lucky|1987|p
+Bananarama|Love in the First Degree|1987|p
+Wet Wet Wet|Sweet Little Mystery|1987|p
+Cliff Richard|Some People|1987|p
+Chris Rea|Driving Home for Christmas|1988|p
+Yazz|Stand Up for Your Love Rights|1988|p
+Phil Collins|Two Hearts|1988|p
+Kim Wilde|Four Letter Word|1988|p
+Rick Astley|Take Me to Your Heart|1988|p
+Rick Astley|She Wants to Dance with Me|1988|p
+Bros|Cat Among the Pigeons|1988|p
+Bananarama|Nathan Jones|1988|p
+Fleetwood Mac|Everywhere|1988|r
+Status Quo|Burning Bridges (On and Off and on Again)|1988|r
+Aztec Camera|Somewhere in My Heart|1988|r
+Iron Maiden|The Clairvoyant|1988|r
+Robert Palmer|She Makes My Day|1988|r
+The Primitives|Crash|1988|r
+Def Leppard|Love Bites|1988|r
+Bomb the Bass|Say a Little Prayer|1988|d
+Pet Shop Boys|Left to My Own Devices|1988|d
+New Order|Fine Time|1988|d
+Pet Shop Boys|Domino Dancing|1988|d
+Humanoid|Stakker Humanoid|1988|d
+D Mob|We Call It Acieed|1988|d
+Londonbeat|9 A.M. (The Comfort Zone)|1988|s
+The Pasadenas|Tribute (Right On)|1988|s
+UB40|Breakfast in Bed|1988|s
+Eddy Grant|Gimme Hope Jo'anna|1988|s
+Mica Paris|My One Temptation|1988|s
+Maxi Priest|Wild World|1988|s
+Wee Papa Girl Rappers|Wee Rule|1988|s
+Aswad|Don't Turn Around|1988|s
+Brother Beyond|He Ain't No Competition|1988|p
+Cliff Richard|Mistletoe and Wine|1988|p
+Brother Beyond|The Harder I Try|1988|p
+Phil Collins|Groovy Kind of Love|1988|p
+Bros|I Quit|1988|p
+Fairground Attraction|Perfect|1988|p
+Kim Wilde|You Came|1988|p
+Matt Bianco|Don't Blame It on That Girl|1988|p
+Transvision Vamp|I Want Your Love|1988|p
+Hazell Dean|Who's Leaving Who|1988|p
+Bros|Drop the Boy|1988|p
+Breathe|Hands to Heaven|1988|p
+Eighth Wonder|I'm Not Scared|1988|p
+Annie Lennox ; Al Green|Put a Little Love in Your Heart|1988|p
+Bananarama|I Want You Back|1988|p
+Yazz ; The Plastic Population|The Only Way Is Up|1988|p
+Fairground Attraction|Find My Love|1988|p
+Everything But the Girl|I Don't Want to Talk About It|1988|d
+S'Express|Superfly Guy|1988|d
+Bomb the Bass|Megablast|1988|d
+Fine Young Cannibals|She Drives Me Crazy|1989|p
+Texas|I Don't Want a Lover|1989|p
+Michael Ball|Love Changes Everything|1989|p
+Living in a Box|Room in Your Heart|1989|p
+The Beautiful South|Song for Whoever|1989|p
+Transvision Vamp|Baby I Don't Care|1989|p
+Mike & The Mechanics|The Living Years|1989|r
+Simple Minds|Belfast Child|1989|r
+Double Trouble ; Rebel MC|Just Keep Rockin'|1989|d
+The Beatmasters|Hey DJ I Can't Dance to That Music You're Playing|1989|d
+S'Express|Hey Music Lover|1989|d
+D Mob|It Is Time to Get Funky|1989|d
+Erasure|Drama!|1989|d
+The Beatmasters|Who's in the House?|1989|d
+Pet Shop Boys|It's Alright|1989|d
+Coldcut|People Hold On|1989|d
+Rebel MC and Double Trouble|Street Tuff|1989|s
+Soul II Soul|Get a Life|1989|s
+Simply Red|If You Don't Know Me by Now|1989|s
+UB40|Homely Girl|1989|s
+Silver Bullet|20 Seconds to Comply|1989|s
+Monie Love|Grandpa's Party|1989|s
+Holly Johnson|Americanos|1989|p
+Big Fun|Blame It on the Boogie|1989|p
+Holly Johnson|Love Train|1989|p
+Sonia|You'll Never Stop Me from Loving You|1989|p
+Sinitta|Right Back Where We Started From|1989|p
+The Reynolds Girls|I'd Rather Jack|1989|p
+Bananarama ; Lananeeneenoonoo|Help!|1989|p
+Halo James|Could Have Told You So|1989|p
+Kirsty MacColl|Days|1989|p
+Big Fun|Can't Shake the Feeling|1989|p
+Sonia|Listen to Your Heart|1989|p
+Dusty Springfield|In Private|1989|p
+Waterfront|Cry|1989|p
+Cliff Richard|I Just Don't Have the Heart|1989|p
+Shakespears Sister|You're History|1989|p
+Wet Wet Wet|Sweet Surrender|1989|p
+Living in a Box|Blow the House Down|1989|p
+Electronic|Getting Away with It|1989|r
+Marc Almond|Something's Gotten Hold of My Heart|1989|p
+The Beautiful South|You Keep It All In|1989|p
+Kim Appleby|Don't Worry|1990|p
+England New Order|World in Motion|1990|p
+Rod Stewart|Downtown Train|1990|p
+Bombalurina|Itsy Bitsy Teeny Weeny Yellow Polka Dot Bikini|1990|p
+Jimmy Somerville|To Love Somebody|1990|p
+Phil Collins|I Wish It Would Rain Down|1990|p
+River City People|Carry the Blame|1990|p
+The Farm|All Together Now|1990|r
+The Soup Dragons|I'm Free|1990|r
+Adamski|Killer|1990|d
+Blue Pearl|Naked in the Rain|1990|d
+The KLF|What Time Is Love?|1990|d
+Erasure|Blue Savannah|1990|d
+Nomad|(I Wanna Give You) Devotion|1990|d
+Chad Jackson|Hear the Drummer (Get Wicked)|1990|d
+Londonbeat|I've Been Thinking About You|1990|s
+The Chimes|I Still Haven't Found What I'm Looking For|1990|s
+Monie Love|It's a Shame (My Sister)|1990|s
+Soul II Soul|A Dream's a Dream|1990|s
+Loose Ends|Don't Be a Fool|1990|s
+Alison Limerick|Where Love Lives|1990|s
+Status Quo|The Anniversary Waltz - Part One|1990|r
+Guru Josh|Infinity (1990's Time for the Guru)|1990|d
+Candy Flip|Strawberry Fields Forever|1990|d
+The Farm|Groovy Train|1990|r
+Bass-O-Matic|Fascinating Rhythm|1990|d
+Robert Palmer ; UB40|I'll Be Your Baby Tonight|1990|r
+Off-Shore|I Can't Take the Power|1990|d
+Jimmy Somerville|You Make Me Feel (Mighty Real)|1990|p
+Rod Stewart ; Tina Turner|It Takes Two|1990|p
+808 State|Cubik|1990|d
+Robert Palmer|Mercy Mercy Me|1990|r
+Adamski|The Space Jungle|1990|d
+Cliff Richard|Saviour's Day|1990|p
+George Michael|Praying for Time|1990|p
+Del Amitri|Nothing Ever Happens|1990|r
+The Stone Roses|One Love|1990|r
+Together|Hardcore Uproar|1990|d
+Beats International|Won't Talk About It|1990|d
+Go West|King of Wishful Thinking|1990|p
+Inspiral Carpets|This Is How It Feels|1990|r
+Beverley Craven|Promise Me|1991|p
+George Michael ; Elton John|Don't Let the Sun Go Down on Me|1991|p
+Rod Stewart|Rhythm of My Heart|1991|p
+Julian Lennon|Saltwater|1991|p
+Vic Reeves and the Wonder Stuff|Dizzy|1991|p
+Cathy Dennis|Touch Me (All Night Long)|1991|p
+Chesney Hawkes|The One and Only|1991|p
+Right Said Fred|Don't Talk Just Kiss|1991|p
+Deacon Blue|Twist and Shout|1991|r
+Brian May|Driven by You|1991|r
+The Wonder Stuff|The Size of a Cow|1991|r
+EMF|I Believe|1991|r
+Oceanic|Insanity|1991|d
+Xpansions|Move Your Body (Elevation)|1991|d
+Orchestral Manoeuvres in the Dark|Sailing on the Seven Seas|1991|d
+The Prodigy|Charly|1991|d
+Bizarre Inc|Playing with Knives|1991|d
+Utah Saints|What Can You Do for Me|1991|d
+Kenny Thomas|Thinking About Your Love|1991|s
+Driza Bone|Real Love|1991|s
+Incognito|Always There|1991|s
+Simply Red|Something Got Me Started|1991|s
+Lisa Stansfield|Change|1991|s
+Kenny Thomas|Best of You|1991|s
+Lisa Stansfield|All Woman|1991|s
+Roachford|Get Ready|1991|s
+Quartz|It's Too Late|1991|d
+The Shamen|Move Any Mountain|1991|d
+The KLF|Last Train to Trancentral|1991|d
+Altern 8|Activ 8 (Come with Me)|1991|d
+Erasure|Love to Hate You|1991|d
+Erasure|Chorus|1991|d
+Bassheads|Is There Anybody Out There?|1991|d
+Bomb the Bass|Winter in July|1991|d
+Orchestral Manoeuvres in the Dark|Pandora's Box|1991|d
+Bizarre Inc|Such a Feeling|1991|d
+Sonia|Only Fools (Never Fall in Love)|1991|p
+Pet Shop Boys|Where the Streets Have No Name|1991|d
+Rod Stewart|Motown Song|1991|p
+Electronic|Get the Message|1991|r
+Voice of the Beehive|Monsters and Angels|1991|p
+Rick Astley|Cry for Help|1991|p
+Simple Minds|Let There Be Love|1991|r
+Feargal Sharkey|I've Got News for You|1991|r
+Shaft|Roobarb and Custard|1991|d
+Mike & The Mechanics|Word of Mouth|1991|r
+Tasmin Archer|Sleeping Satellite|1992|p
+Take That|Could It Be Magic|1992|p
+Rod Stewart|Tom Traubert's Blues (Waltzing Matilda)|1992|p
+Wet Wet Wet|Goodnight Girl|1992|p
+Right Said Fred|Deeply Dippy|1992|p
+Stereo MC's|Step It Up|1992|r
+Brian May|Too Much Love Will Kill You|1992|r
+Deacon Blue|Your Town|1992|r
+Genesis|I Can't Dance|1992|r
+Def Leppard|Let's Get Rocked|1992|r
+Bizarre Inc|I'm Gonna Get You|1992|d
+Undercover|Never Let Her Slip Away|1992|d
+The Shamen|Phorever People|1992|d
+Undercover|Baker Street|1992|d
+SL2|On a Ragga Tip|1992|d
+Utah Saints|Something Good|1992|d
+KWS|Please Don't Go|1992|d
+Lisa Stansfield|Someday (I'm Coming Back)|1992|s
+The Pasadenas|I'm Doing Fine Now|1992|s
+Simply Red|For Your Babies|1992|s
+Soul II Soul|Joy|1992|s
+Lisa Stansfield|Time to Make You Mine|1992|s
+Alison Limerick|Make It on My Own|1992|s
+Incognito|Don't You Worry 'Bout a Thing|1992|s
+Simply Red|Your Mirror|1992|s
+The Pasadenas|Make It with You|1992|s
+808 State ; UB40|One in Ten|1992|d
+Dina Carroll|So Close|1992|p
+Curiosity|Hang on in There Baby|1992|p
+Jimmy Nail|Ain't No Doubt|1992|p
+Freddie Mercury|In My Defence|1992|p
+Smart E's|Sesame's Treet|1992|d
+Cliff Richard|I Still Believe in You|1992|p
+D:Ream|U R the Best Thing|1992|p
+Nick Berry|Heartbeat|1992|p
+George Michael|Toofunky|1992|p
+Gat Decor|Passion|1992|d
+The Shamen|LSI|1992|d
+Opus III|It's a Fine Day|1992|d
+Urban Hype|A Trip to Trumpton|1992|d
+Take That|It Only Takes a Minute|1992|p
+The Shamen|Boss Drum|1992|d
+Elton John|The One|1992|p
+Marc Almond|The Days of Pearly Spencer|1992|p
+The Shamen|Ebeneezer Goode|1992|d
+The KLF|America: What Time Is Love|1992|d
+East 17|It's Alright|1993|p
+Dina Carroll|Don't Be a Stranger|1993|p
+Let Loose|Crazy for You|1993|p
+Dina Carroll|The Perfect Year|1993|p
+Jesus Jones|The Devil You Know|1993|r
+Paul Weller|Wild Wood|1993|r
+Little Angels|Womankind|1993|r
+Peter Gabriel|Steam|1993|r
+David Bowie|Jump They Say|1993|r
+Levellers|Belaruse|1993|r
+Def Leppard|Heaven Is|1993|r
+M People|Don't Look Any Further|1993|d
+Urban Cookie Collective|The Key the Secret|1993|d
+Urban Cookie Collective|Feels Like Heaven|1993|d
+Freak Power|Turn On, Tune In, Cop Out|1993|d
+Pet Shop Boys|I Wouldn't Normally Do This Kind of Thing|1993|d
+M People|One Night in Heaven|1993|d
+Bitty McLean|It Keeps Rainin' (Tears from My Eyes)|1993|s
+Lisa Stansfield|In All the Right Places|1993|s
+Eternal|Stay|1993|s
+Juliet Roberts|Caught in the Middle|1993|s
+Apache Indian|Arranged Marriage|1993|s
+UB40|Higher Ground|1993|s
+Louchie Lou & Michie One|Shout (It Out)|1993|s
+Elton John ; Kiki Dee|True Love|1993|p
+Take That|Babe|1993|p
+D:Ream|Things Can Only Get Better|1993|p
+Annie Lennox|Little Bird|1993|p
+Sub Sub|Ain't No Love (Ain't No Use)|1993|d
+East 17|Deep|1993|p
+K-Klass|Let Me Show You|1993|d
+Take That|Why Can't I Wake Up with You|1993|p
+The Beloved|Sweet Harmony|1993|d
+Rod Stewart|Have I Told You Lately|1993|p
+Bad Boys Inc.|Walking on Air|1993|p
+Phil Collins|Both Sides of the Story|1993|p
+The Grid|Texas Cowboys|1993|d
+Right Said Fred ; Friends|Stick It Out|1993|p
+Cliff Richard|Healing Love|1993|p
+The Prodigy|Wind It Up (Rewound)|1993|d
+UB40|Bring Me Your Cup|1993|s
+Gabrielle|Going Nowhere|1993|s
+Kim Wilde|If I Can't Have You|1993|p
+Duran Duran|Come Undone|1993|p
+Michelle Gayle|Sweetness|1994|p
+Jimmy Nail|Crocodile Shoes|1994|p
+Take That|Sure|1994|p
+Shampoo|Trouble|1994|p
+Take That|Everything Changes|1994|p
+East 17|Around the World|1994|p
+The Grid|Swamp Thing|1994|d
+Nightcrawlers|Push the Feeling On|1994|d
+China Black|Searching|1994|s
+Pato Banton|Baby Come Back|1994|s
+Aswad|Shine|1994|s
+Eternal|Oh Baby I...|1994|s
+C J Lewis|Sweets for My Sweet|1994|s
+Eternal|Just a Step from Heaven|1994|s
+Oasis|Whatever|1994|r
+Oasis|Shakermaker|1994|r
+JX|Son of a Gun|1994|d
+PJ & Duncan|Let's Get Ready to Rhumble|1994|p
+Strike|U Sure Do|1994|d
+Stiltskin|Inside|1994|r
+M-Beat|Incredible|1994|d
+Take That|Love Ain't Here Anymore|1994|p
+Elton John|Circle of Life|1994|p
+M People|Naissance|1994|d
+Bitty McLean|Dedicated to the One I Love|1994|s
+Let Loose|Seventeen|1994|p
+M People|Sight for Sore Eyes|1994|d
+Pretenders|I'll Stand by You|1994|r
+PJ & Duncan|Eternal Love|1994|p
+East 17|Steam|1994|p
+Ultimate Kaos|Some Girls|1994|p
+The Stone Roses|Love Spreads|1994|r
+Tom Jones|If I Only Knew|1994|p
+Cliff Richard|All I Have to Do Is Dream|1994|p
+Peter Andre|Mysterious Girl|1995|p
+Robson & Jerome|Unchained Melody|1995|p
+Robson & Jerome|I Believe|1995|p
+Edwyn Collins|A Girl Like You|1995|p
+East 17|Thunder|1995|p
+Berri|The Sunshine After the Rain|1995|p
+Baby D|I Need Your Loving (Everybody's Got To.)|1995|d
+N-Trance|Stayin' Alive|1995|d
+Perfecto Allstarz|Reach Up (Pig Bag)|1995|d
+Happy Clappers|I Believe|1995|d
+Clock|Axel F|1995|d
+The Human League|Tell Me When|1995|d
+Clock|Whoomph! (There It Is)|1995|d
+MN8|I've Got a Little Something for You|1995|s
+Mark Morrison|Crazy|1995|s
+Eternal|I Am Blessed|1995|s
+Lighthouse Family|Lifted|1995|s
+Lighthouse Family|Ocean Drive|1995|s
+Eternal|Power of a Woman|1995|s
+MN8|If You Only Let Me In|1995|s
+MN8|Happy|1995|s
+Queen|Heaven for Everyone|1995|r
+Scarlet|Independent Love Song|1995|p
+Def Leppard|When Love & Hate Collide|1995|r
+Ali Campbell|That Look in Your Eye|1995|p
+Wet Wet Wet|Julia Says|1995|p
+Pulp|Mis-Shapes|1995|r
+Deuce|Call It Love|1995|p
+The Beatles|Free as a Bird|1995|r
+Vanessa-Mae|Toccata & Fugue|1995|p
+EMF|I'm a Believer|1995|r
+The Boo Radleys|Wake Up Boo!|1995|r
+McAlmont & Butler|Yes|1995|r
+Dubstar|Stars|1995|r
+Louise|Light of My Life|1995|p
+M People|Itchycoo Park|1995|d
+Mike & The Mechanics|Over My Shoulder|1995|r
+Nightcrawlers|Surrender Your Love|1995|d
+Robson & Jerome|What Becomes of the Broken Hearted|1996|p
+Gary Barlow|Forever Love|1996|p
+JX|There's Nothing I Won't Do|1996|d
+The Chemical Brothers|Setting Sun|1996|d
+Lisa Marie Experience|Keep on Jumpin'|1996|d
+B.B.E.|Seven Days and One Week|1996|d
+Clock|Oh What a Night|1996|d
+Gabrielle|Give Me a Little More Time|1996|s
+Simply Red|Angel|1996|s
+Mark Morrison|Horny|1996|s
+Eternal|Someday|1996|s
+Shola Ama|You're the One I Love|1996|s
+Peter Andre|Flava|1996|p
+Take That|How Deep Is Your Love|1996|p
+Suggs ; Louchie Lou|Cecilia|1996|p
+Peter Andre|I Feel You|1996|p
+East 17|If You Ever|1996|p
+Babylon Zoo|Spaceman|1996|r
+George Michael|Spinning the Wheel|1996|p
+Mark Owen|Child|1996|p
+Robbie Williams|Freedom|1996|p
+The Beautiful South|Don't Marry Her|1996|p
+The Bluetones|Slight Return|1996|r
+Alisha's Attic|I Am, I Feel|1996|p
+Dina Carroll|Escaping|1996|p
+Reef|Place Your Hands|1996|r
+Baby D|So Pure|1996|d
+Republica|Ready to Go|1996|r
+Elton John|Something About the Way You Look Tonight|1997|p
+Spice Girls|Mama|1997|p
+Sarah Brightman|Time to Say Goodbye (Con Te Partiro)|1997|p
+Dario G|Sunchyme|1997|d
+PF Project|Choose Life|1997|d
+Double 99|Ripgroove|1997|d
+N-Trance|Do Ya Think I'm Sexy?|1997|d
+Clock|U Sexy Thing|1997|d
+Eternal|Angel of Mine|1997|s
+Damage|Wonderful Tonight|1997|s
+Brand New Heavies|You've Got a Friend|1997|s
+Eternal|Don't You Love Me|1997|s
+Gabrielle|Walk on By|1997|s
+Damage|Love Guaranteed|1997|s
+Lighthouse Family|Raincloud|1997|s
+Gary Barlow|Love Won't Wait|1997|p
+Katrina and the Waves|Love Shine a Light|1997|p
+Kula Shaker|Hush|1997|r
+George Michael|Star People '97|1997|p
+Robbie Williams|Old Before I Die|1997|p
+George Michael|Older|1997|p
+Peter Andre|All About Us|1997|p
+Wet Wet Wet|If I Never See You Again|1997|p
+All Saints|I Know Where It's At|1997|p
+Peter Andre|Natural|1997|p
+911|Bodyshakin'|1997|p
+Louise|Let's Go Round Again|1997|p
+Five|Slam Dunk (Da Funk)|1997|p
+187 Lockdown|Gunman|1997|d
+The Seahorses|Love Is the Law|1997|r
+Louise|Arms Around the World|1997|p
+Steps|Heartbeat|1998|p
+Oasis|All Around the World|1998|r
+Manic Street Preachers|The Everlasting|1998|r
+Catatonia|Mulder and Scully|1998|r
+Space|The Ballad of Tom Jones|1998|r
+Doolally|Straight from the Heart|1998|d
+Fatboy Slim|Gangster Trippin|1998|d
+Sonique|I Put a Spell on You|1998|d
+Jamiroquai|Deeper Underground|1998|s
+Lighthouse Family|High|1998|s
+Karen Ramirez|Looking for Love|1998|s
+Simply Red|The Air That I Breathe|1998|s
+Lighthouse Family|Lost in Space|1998|s
+Kele Le Roc|Little Bit of Lovin'|1998|s
+Simply Red|Say You Love Me|1998|s
+UB40|Come Back Darling|1998|s
+Spice Girls|Goodbye|1998|p
+George Michael|Outside|1998|p
+Honeyz|End of the Line|1998|p
+Robbie Williams|No Regrets|1998|p
+Another Level|Freak Me|1998|p
+All Saints|Under the Bridge|1998|p
+Spice Girls|Too Much|1998|p
+Steps|One for Sorrow|1998|p
+Billie|She Wants You|1998|p
+Billie|Because We Want To|1998|p
+Five|Everybody Get Up|1998|p
+Five|Until the Time Is Through|1998|p
+Denise & Johnny|Especially for You|1998|p
+Billie|Girlfriend|1998|p
+Another Level|Guess I Was a Fool|1998|p
+Another Level|Be Alone No More|1998|p
+E-17|Each Time|1998|p
+All Saints|War of Nerves|1998|p
+Culture Club|I Just Wanna Be Loved|1998|p
+911|More Than a Woman|1998|p
+Steps|Say You'll Be Mine|1999|p
+Martine McCutcheon|Perfect Moment|1999|p
+Travis|Turn|1999|r
+Terrorvision|Tequila|1999|r
+Glamma Kid|Why|1999|s
+Gabrielle|Sunshine|1999|s
+Glamma Kid|Taboo|1999|s
+Simply Red|Ain't That a Lot of Love|1999|s
+Jamiroquai|King for a Day|1999|s
+Kele Le Roc|My Love|1999|s
+Juliet Roberts|Bad Girls|1999|s
+Lighthouse Family|Postcard from Heaven|1999|s
+DJ Luck & MC Neat|A Little Bit of Luck|1999|d
+William Orbit|Barber's Adagio for Strings|1999|d
+Geri Halliwell|Lift Me Up|1999|p
+Martine McCutcheon|Talking in Your Sleep|1999|p
+Cliff Richard|The Millennium Prayer|1999|p
+S Club 7|Two in a Million|1999|p
+Tin Tin Out|What I Am|1999|p
+Melanie C|Northern Star|1999|p
+A1|Everytime|1999|p
+Another Level|Bomb Diggy|1999|p
+Phats & Small|Turn Around|1999|d
+Lolly|Big Boys Don't Cry|1999|p
+Steps|After the Love Has Gone|1999|p
+Steps|Better Best Forgotten|1999|p
+911|A Little Bit More|1999|p
+S Club 7|S Club Party|1999|p
+Texas|When We Are Together|1999|p
+Shaft|(Mucho Mambo) Sway|1999|d
+Geri Halliwell|Look at Me|1999|p
+S Club 7|Never Had a Dream Come True|2000|p
+All Saints|Black Coffee|2000|p
+Spice Girls|Holler|2000|p
+Five and Queen|We Will Rock You|2000|r
+Richard Ashcroft|A Song for the Lovers|2000|r
+Manic Street Preachers|The Masses Against the Classes|2000|r
+Travis|Coming Around|2000|r
+Chicane|Don't Give Up|2000|d
+Oxide & Neutrino|Bound 4 Da Reload (Casualty)|2000|d
+True Steppers|Out of Your Mind|2000|d
+Public Domain|Operation Blade (Bass in the Place)|2000|d
+Architechs|Body Groove|2000|d
+Artful Dodger ; Romina Johnson|Movin Too Fast|2000|d
+Sonique|Sky|2000|d
+Jamelia|Money|2000|s
+Gabrielle|When a Woman|2000|s
+Damage|Ghetto Romance|2000|s
+Gabrielle|Should I Stay|2000|s
+Jamelia|Call Me|2000|s
+Geri Halliwell|Bag It Up|2000|p
+A1|Take on Me|2000|p
+Billie Piper|Day & Night|2000|p
+A1|Same Old Brand New You|2000|p
+Bob the Builder|Can We Fix It|2000|p
+Robbie Williams|Kids|2000|p
+Steps|Stomp|2000|p
+S Club 7|Natural|2000|p
+Five|Don't Wanna Let You Go|2000|p
+Steps|When I Said Goodbye|2000|p
+Tom Jones ; Mousse T|Sex Bomb|2000|p
+Artful Dodger|Woman Trouble|2000|d
+Steps|The Way You Make Me Feel|2000|p
+Artful Dodger|Please Don't Turn Me On|2000|d
+Robbie Williams|Supreme|2000|p
+Martine McCutcheon|I'm Over You|2000|p
+Fatboy Slim|Sunset (Bird of Prey)|2000|d
+Steps|Deeper Shade of Blue|2000|p
+A1|Like a Rose|2000|p
+Louise|2 Faced|2000|p
+Hear'Say|Pure and Simple|2001|p
+Bob the Builder|Mambo No 5|2001|p
+Robbie Williams|Eternity|2001|p
+S Club 7|Have You Ever|2001|p
+Atomic Kitten|Eternal Flame|2001|p
+Stereophonics|Handbags and Gladrags|2001|r
+Stereophonics|Mr Writer|2001|r
+Manic Street Preachers|So Why So Sad|2001|r
+Travis|Side|2001|r
+Radiohead|Pyramid Song|2001|r
+DJ Pied Piper|Do You Really Like It|2001|d
+Jakatta|American Dream|2001|d
+Flip & Fill|True Love Never Dies|2001|d
+Gabrielle|Out of Reach|2001|s
+Craig David|Rendezvous|2001|s
+Mis-Teeq|All I Want|2001|s
+Mis-Teeq|One Night Stand|2001|s
+Jamiroquai|Little L|2001|s
+So Solid Crew|They Don't Know|2001|s
+Lighthouse Family|Free|2001|s
+Gabrielle|Don't Need the Sun to Shine|2001|s
+Hear'Say|The Way to Your Love|2001|p
+Geri Halliwell|It's Raining Men|2001|p
+Blue|Too Close|2001|p
+Blue|If You Come Back|2001|p
+Five|Let's Dance|2001|p
+Emma Bunton|What Took You So Long|2001|p
+Kate Winslet|What If|2001|p
+Sophie Ellis-Bextor|Take Me Home|2001|p
+Steps|Chain Reaction|2001|p
+Five|Closer to Me|2001|p
+Steps|Words Are Not Enough|2001|p
+Hear'Say|Everybody|2001|p
+A1|No More|2001|p
+Gorillaz|19|2001|d
+Steps|Here and Now|2001|p
+Louise|Stuck in the Middle|2001|p
+Elton John|I Want Love|2001|p
+Robbie Williams|Let Love Be Your Energy|2001|p
+Geri Halliwell|Scream If You Wanna Go Faster|2001|p
+Victoria Beckham|Not Such an Innocent Girl|2001|p
+Oasis|The Hindu Times|2002|r
+Travis|Flowers in the Window|2002|r
+Manic Street Preachers|There by the Grace of God|2002|r
+Ozzy Osbourne|Dreamer|2002|r
+Richard Ashcroft|Check the Meaning|2002|r
+X-Press 2|Lazy|2002|d
+Shy FX ; T Power|Shake Ur Body|2002|d
+Flip & Fill|Shooting Star|2002|d
+Oakenfold|Starry Eyed Surprise|2002|d
+Jakatta|My Vision|2002|d
+N-Trance|Forever|2002|d
+The Chemical Brothers|Star Guitar|2002|d
+Tim Deluxe|It Just Won't Do|2002|d
+The Prodigy|Baby's Got a Temper|2002|d
+Blazin' Squad|Crossroads|2002|s
+Big Brovaz|Nu Flow|2002|s
+Blazin' Squad|Love on the Line|2002|s
+Ms. Dynamite|It Takes More|2002|s
+Mis-Teeq|B with Me|2002|s
+Mis-Teeq|Roll On|2002|s
+Jamiroquai|Love Foolosophy|2002|s
+Gareth Gates|Unchained Melody|2002|p
+Blue|Sorry Seems to Be the Hardest Word|2002|p
+Will Young|Light My Fire|2002|p
+Will Young & Gareth Gates|The Long and Winding Road|2002|p
+Darius|Colourblind|2002|p
+Will Young|Anything Is Possible|2002|p
+Gareth Gates|Anyone of Us (Stupid Mistake)|2002|p
+Robbie Williams|Somethin' Stupid|2002|p
+S Club Juniors|One Step Closer|2002|p
+Elton John ; Alessandro Safina|Your Song|2002|p
+Atomic Kitten|It's OK|2002|p
+S Club 7|You|2002|p
+A1|Caught in the Middle|2002|p
+Liberty X|Got to Have Your Love|2002|p
+S Club Juniors|Automatic High|2002|p
+S Club|Alive|2002|p
+Atomic Kitten|Last Goodbye|2002|p
+Will Young|Don't Let Me Down|2002|p
+Blue|Fly by II|2002|p
+Sugababes|Stronger|2002|p
+David Sneddon|Stop Living the Lie|2003|p
+Gareth Gates|Spirit in the Sky|2003|p
+Daniel Bedingfield|Never Gonna Leave Your Side|2003|p
+Sugababes|Hole in the Head|2003|p
+Busted|Crashed the Wedding|2003|p
+The Darkness|Christmas Time (Don't Let the Bells End)|2003|r
+Oasis|Songbird|2003|r
+Stereophonics|Maybe Tomorrow|2003|r
+Blur|Out of Time|2003|r
+Feeder|Just the Way I'm Feeling|2003|r
+Starsailor|Silence Is Easy|2003|r
+Ultrabeat|Pretty Green Eyes|2003|d
+Ultrabeat|Feelin' Fine|2003|d
+Jaimeson|True|2003|d
+Jaimeson|Complete|2003|d
+Kosheen|All in My Head|2003|d
+Flip & Fill|I Wanna Dance with Somebody|2003|d
+Moloko|Familiar Feeling|2003|d
+Pet Shop Boys|Miracles|2003|d
+Big Brovaz|Baby Boy|2003|s
+Big Brovaz|Favourite Things|2003|s
+Mis-Teeq|Scandalous|2003|s
+Lemar|Dance|2003|s
+Simply Red|Sunrise|2003|s
+Lisa Maffia|All Over|2003|s
+Busted|You Said No|2003|p
+Fast Food Rockers|Fast Food Song|2003|p
+Girls Aloud|No Good Advice|2003|p
+Girls Aloud|Jump|2003|p
+Shane Richie|I'm Your Man|2003|p
+Sinead Quinn|I Can't Break Down|2003|p
+Rachel Stevens|Sweet Dreams My LA Ex|2003|p
+S Club|Say Goodbye|2003|p
+Kym Marsh|Cry|2003|p
+Sugababes|Too Lost in You|2003|p
+Robbie Williams|Come Undone|2003|p
+Blue|Guilty|2003|p
+Busted|Sleeping with the Light On|2003|p
+Craig David|Rise & Fall|2003|s
+UB40|Swing Low|2003|s
+Atomic Kitten|Ladies Night|2003|p
+Amy Studt|Misfit|2003|p
+Blue|U Make Me Wanna|2003|p
+Atomic Kitten|Love Doesn't Have to Hurt|2003|p
+Lemar|50:50|2003|s
+Girls Aloud|I'll Stand by You|2004|p
+Busted|Thunderbirds|2004|p
+McFly|Obviously|2004|p
+Blue|Curtain Falls|2004|p
+McFly|That Girl|2004|p
+Babyshambles|Killamangiro|2004|r
+Embrace|Ashes|2004|r
+Uniting Nations|Out of Touch|2004|d
+3 of a Kind|Baby Cakes|2004|d
+Michael Gray|The Weekend|2004|d
+LMC|Take Me to the Clouds Above|2004|d
+Basement Jaxx|Good Luck|2004|d
+Flip & Fill|Discoland|2004|d
+Faithless|Mass Destruction|2004|d
+Jamelia|DJ|2004|s
+Jamelia|Thank You|2004|s
+Lethal Bizzle|Pow (Forward)|2004|s
+Dizzee Rascal|Dream|2004|s
+McFly|Room on the 3rd Floor|2004|p
+Michelle|All This Time|2004|p
+Busted|Who's David|2004|p
+Sam & Mark|With a Little Help from My Friends|2004|p
+Robbie Williams|Misunderstood|2004|p
+Rachel Stevens|Some Girls|2004|p
+Robbie Williams|Radio|2004|p
+Blue|Breathe Easy|2004|p
+Jay Sean|Eyes on You|2004|s
+George Michael|Amazing|2004|p
+Jamie Cullum|Everlasting Love|2004|p
+Jamelia|See It in a Boy's Eyes|2004|s
+Natasha Bedingfield|Single|2004|p
+Kaiser Chiefs|Oh My God|2004|r
+Girls Aloud|The Show|2004|p
+Steve Brookstein|Against All Odds|2004|p
+Shaznay Lewis|Never Felt Like This Before|2004|p
+Busted|Air Hostess|2004|p
+Beverley Knight|Come as You Are|2004|p
+George Michael|Flawless (Go to the City)|2004|p
+Nizlopi|JCB Song|2005|p
+Sandi Thom|I Wish I Was a Punk Rocker|2005|p
+James Blunt|Goodbye My Lover|2005|p
+Kaiser Chiefs|Everyday I Love You Less and Less|2005|r
+Razorlight|Somewhere Else|2005|r
+Mylo|Doctor Pressure|2005|d
+Audio Bullys|Shot You Down|2005|d
+Gorillaz|Dirty Harry|2005|d
+Sunset Strippers|Falling Stars|2005|d
+Mint Royale|Singin' in the Rain|2005|d
+Craig David|Don't Love You No More|2005|s
+Lemar|Time to Grow|2005|s
+Jamiroquai|Feels Just Like It Should|2005|s
+Craig David|All the Way|2005|s
+Jamiroquai|Seven Days in Sunny June|2005|s
+Kano|Nite Nite|2005|s
+Javine|Touch My Fire|2005|s
+Joss Stone|Don't Cha Wanna Ride|2005|s
+Lemar|Don't Give It Up|2005|s
+Ordinary Boys|Boys Will Be Boys|2005|r
+Simon Webbe|No Worries|2005|p
+Coldplay|Speed of Sound|2005|r
+Charlotte Church|Crazy Chick|2005|p
+Robbie Williams|Tripping|2005|p
+Sugababes|Ugly|2005|p
+Jem|They|2005|p
+Hard-Fi|Hard to Beat|2005|r
+Simon Webbe|Lay Your Hands|2005|p
+KT Tunstall|Other Side of the World|2005|p
+Athlete|Wires|2005|r
+McFly|I'll Be OK|2005|p
+Franz Ferdinand|Do You Want To|2005|r
+James Blunt|Wisemen|2005|p
+The Coral|In the Morning|2005|r
+Basement Jaxx|Oh My Gosh|2005|d
+David Gray|The One I Love|2005|r
+Liberty X|Song 4 Lovers|2005|p
+Lee Ryan|Army of Lovers|2005|p
+Coldplay|Talk|2005|r
+Shayne Ward|That's My Goal|2006|p
+The Feeling|Fill My Little World|2006|p
+The Feeling|Never Be Lonely|2006|p
+The Feeling|Sewn|2006|p
+Girls Aloud|Something Kinda Ooooh|2006|p
+Bodyrox|Yeah Yeah|2006|d
+Oakenfold|Faster Kill Pussycat|2006|d
+Chicane|Stoned in Love|2006|d
+The Shapeshifters|Incredible|2006|d
+Michael Gray|Borderline|2006|d
+Pet Shop Boys|I'm with Stupid|2006|d
+Massive Attack|Live with Me|2006|d
+Lemar|It's Not That Easy|2006|s
+Jamelia|Something About You|2006|s
+Jamelia|Beware of the Dog|2006|s
+The Streets|When You Wasn't Famous|2006|s
+Craig David|Unbelievable|2006|s
+Lemar|Someone Should Tell You|2006|s
+The Streets|Never Went to Church|2006|s
+The Kooks|She Moves in Her Own Way|2006|r
+Paolo Nutini|Last Request|2006|r
+Snow Patrol|You're All I Have|2006|r
+Razorlight|In the Morning|2006|r
+Will Young|All Time Love|2006|p
+James Morrison|Wonderful World|2006|p
+Shayne Ward|No Promises|2006|p
+Kasabian|Empire|2006|r
+Keane|Is It Any Wonder|2006|r
+The Feeling|Love It When You Call|2006|p
+Primal Scream|Country Girl|2006|r
+Will Young|Who Am I|2006|p
+Jamie T|Sheila|2006|r
+Snow Patrol|Set the Fire to the Third Bar|2006|r
+Sugababes|Red Dress|2006|p
+All Saints|Rock Steady|2006|p
+Embrace|Nature's Law|2006|r
+McFly|Don't Stop Me Now|2006|p
+Dirty Pretty Things|Bang Bang You're Dead|2006|r
+Hard-Fi|Cash Machine|2006|r
+The Hoosiers|Worried About Ray|2007|p
+Newton Faulkner|Dream Catch Me|2007|p
+Reverend and the Makers|Heavyweight Champion of the World|2007|r
+Bloc Party|Flux|2007|r
+Amy Macdonald|This Is the Life|2007|r
+Paolo Nutini|New Shoes|2007|r
+Arctic Monkeys|Brianstorm|2007|r
+T2|Heartbroken|2007|d
+Calvin Harris|The Girls|2007|d
+Klaxons|It's Not Over Yet|2007|d
+Booty Luv|Some Kinda Rush|2007|d
+Groove Armada|Song 4 Mutya (Out of Control)|2007|d
+Booty Luv|Shine|2007|d
+Mark Ronson|Stop Me|2007|s
+Mark Ronson|Oh My God|2007|s
+Craig David|Hot Stuff (Let's Dance)|2007|s
+Kano|This Is the Girl|2007|s
+Dizzee Rascal|Reflex|2007|s
+The Hoosiers|Goodbye Mr A|2007|p
+Girls Aloud|Call the Shots|2007|p
+Just Jack|Starz in Their Eyes|2007|p
+Scouting for Girls|Elvis Ain't Dead|2007|p
+Mika|Love Today|2007|p
+Mika|Happy Ending|2007|p
+Leona Lewis|A Moment Like This|2007|p
+James Blunt|1973|2007|p
+Mika|Big Girl (You Are Beautiful)|2007|p
+Mutya Buena|Real Girl|2007|p
+Shayne Ward|No U Hang Up|2007|p
+Mika|Relax Take It Easy|2007|p
+Natasha Bedingfield|Soulmate|2007|p
+Shayne Ward|Breathless|2007|p
+Manic Street Preachers|Your Love Alone Is Not Enough|2007|r
+Jack Penate|Torn on the Platform|2007|r
+Sugababes|Change|2007|p
+Sugababes|Walk This Way|2007|p
+Ordinary Boys|I Luv U|2007|r
+Snow Patrol|Signal Fire|2007|r
+Adele|Make You Feel My Love|2008|p
+Leona Lewis|Run|2008|p
+James Morrison|Broken Strings|2008|p
+Alesha Dixon|The Boy Does Nothing|2008|p
+The Ting Tings|Shut Up and Let Me Go|2008|p
+Coldplay|Violet Hill|2008|r
+Noah and the Whale|5 Years Time|2008|r
+One Night Only|Just for Tonight|2008|r
+The Verve|Love Is Noise|2008|r
+Keane|Spiralling|2008|r
+Biffy Clyro|Mountains|2008|r
+Pendulum|Propane Nightmares|2008|d
+Goldfrapp|A&E|2008|d
+Platnum|Love Shy (Thinking About You)|2008|d
+Ultrabeat|Discolights|2008|d
+Wideboys|Daddy-O|2008|d
+Goldfrapp|Happiness|2008|d
+Chicane|Bruised Water|2008|d
+Infadels|Free Things for Poor People|2008|d
+Taio Cruz|Come on Girl|2008|s
+Ironik|Stay with Me|2008|s
+N-Dubz|Strong Again|2008|s
+Adele|Hometown Glory|2008|p
+Scouting for Girls|Heartbeat|2008|p
+Leona Lewis|Better in Time|2008|p
+Girls Aloud|Can't Speak French|2008|p
+X Factor Finalists|Hero|2008|p
+The Saturdays|Issues|2008|p
+Sugababes|Girls|2008|p
+David Jordan|Sun Goes Down|2008|p
+Jay Sean|Ride It|2008|s
+Taio Cruz|She's Like a Star|2008|s
+The Kooks|Always Where I Need to Be|2008|r
+Girls Aloud|The Loving Kind|2008|p
+Leon Jackson|When You Believe|2008|p
+The Saturdays|If This Is Love|2008|p
+Duffy|Rain on Your Parade|2008|s
+The Wombats|Moving to New York|2008|r
+Kaiser Chiefs|Never Miss a Beat|2008|r
+Leona Lewis|Forgive Me|2008|p
+Snow Patrol|Take Back the City|2008|r
+Taio Cruz|I Can Be|2008|s
+The Saturdays|Ego|2009|p
+Pixie Lott|Cry Me Out|2009|p
+JLS|One Shot|2009|p
+Cheryl Cole|3 Words|2009|p
+Paolo Nutini|Pencil Full of Lead|2009|r
+Noisettes|Don't Upset the Rhythm (Go Baby Go)|2009|r
+Noisettes|Never Forget You|2009|r
+The Big Pink|Dominos|2009|r
+Snow Patrol|Just Say Yes|2009|r
+Calvin Harris|Ready for the Weekend|2009|d
+Chicane|Poppiholla|2009|d
+Example|Watch the Sun Come Up|2009|d
+N-Dubz|Playing with Fire|2009|s
+Chipmunk|Look for Me|2009|s
+Tinchy Stryder|Never Leave You|2009|s
+Dizzee Rascal|Holiday|2009|s
+Alexandra Burke|Broken Heels|2009|p
+Pixie Lott|Boys & Girls|2009|p
+Robbie Williams|You Know Me|2009|p
+JLS|Everybody in Love|2009|p
+Lily Allen|Not Fair|2009|p
+Alesha Dixon|Breathe Slow|2009|p
+Dizzee Rascal|Dirtee Cash|2009|s
+Cheryl Cole|Parachute|2009|p
+Alexandra Burke|All Night Long|2009|p
+Alexandra Burke|Hallelujah|2009|p
+N-Dubz|I Need You|2009|s
+Tinchy Stryder|Take Me Back|2009|s
+Leona Lewis|Happy|2009|p
+Mr Hudson|Supernova|2009|s
+Robbie Williams|Bodies|2009|p
+Little Boots|Remedy|2009|p
+Paloma Faith|New York|2009|s
+Chipmunk|Diamond Rings|2009|s
+Ironik|Tiny Dancer (Hold Me Closer)|2009|s
+Sugababes|About a Girl|2009|p
+Jessie J|Do It Like a Dude|2010|p
+Eliza Doolittle|Pack Up|2010|p
+Ellie Goulding|Your Song|2010|p
+The Wanted|All Time Low|2010|p
+Take That|The Flood|2010|p
+Olly Murs|Please Don't Let Me Go|2010|p
+Scouting for Girls|This Ain't a Love Song|2010|p
+Coldplay|Christmas Lights|2010|r
+Fyfe Dangerfield|She's Always a Woman|2010|r
+Muse|Neutron Star Collision (Love Is Forever)|2010|r
+Hurts|Wonderful Life|2010|r
+The Wombats|Tokyo (Vampires & Wolves)|2010|r
+Biffy Clyro|Bubbles|2010|r
+Katy B|Katy on a Mission|2010|d
+DJ Fresh|Gold Dust|2010|d
+Example|Kickstarts|2010|d
+Roll Deep|Good Times|2010|d
+Katy B|Lights On|2010|d
+Roll Deep|Green Light|2010|d
+Example|Won't Go Quietly|2010|d
+Magnetic Man|I Need Air|2010|d
+Pendulum|Watercolour|2010|d
+Tinie Tempah|Invincible|2010|s
+Tinie Tempah|Frisky|2010|s
+Professor Green|I Need You Tonight|2010|s
+Aggro Santos|Candy|2010|s
+McFly|Shine a Light|2010|p
+The Saturdays|Higher|2010|p
+Olly Murs|Thinking of Me|2010|p
+JLS|Love You More|2010|p
+Cheryl Cole|Promise This|2010|p
+The Wanted|Heart Vacancy|2010|p
+Cheryl Cole|The Flood|2010|p
+Robbie Williams & Gary Barlow|Shame|2010|p
+The Wanted|Lose My Mind|2010|p
+Alexandra Burke|Start Without You|2010|p
+Tinie Tempah|Wonderman|2010|s
+JLS|The Club Is Alive|2010|p
+Dizzee Rascal|Dirtee Disco|2010|s
+Plan B|Stay Too Long|2010|s
+N-Dubz|Girls|2010|s
+Diana Vickers|Once|2010|p
+N-Dubz|Best Behaviour|2010|s
+Mark Ronson|Bang Bang Bang|2010|s
+Tinchy Stryder|Game Over|2010|s
+Alexa Goddard|Turn My Swag On|2010|p
+Coldplay ; Rihanna|Princess of China|2011|r
+Noah and the Whale|L.I.F.E.G.O.E.S.O.N.|2011|r
+Coldplay|Charlie Brown|2011|r
+Snow Patrol|Called Out in the Dark|2011|r
+Arctic Monkeys|Don't Sit Down 'Cause I've Moved Your Chair|2011|r
+Calvin Harris|Bounce|2011|d
+Chase & Status|Blind Faith|2011|d
+Example|Stay Awake|2011|d
+Nero|Guilt|2011|d
+Nero|Me and You|2011|d
+Dappy|No Regrets|2011|s
+Emeli Sandé|Heaven|2011|s
+Chipmunk|Champion|2011|s
+Wretch 32|Don't Go|2011|s
+Taio Cruz|Higher|2011|s
+Wretch 32|Unorthodox|2011|s
+Olly Murs|Heart Skips a Beat|2011|p
+Rizzle Kicks|Mama Do the Hump|2011|p
+Birdy|Skinny Love|2011|p
+Pixie Lott|All About Tonight|2011|p
+Rizzle Kicks|Down with the Trumpets|2011|p
+JLS|She Makes Me Wanna|2011|p
+Charlene Soraia|Wherever You Will Go|2011|p
+Jessie J|Nobody's Perfect|2011|p
+Cher Lloyd|Swagger Jagger|2011|p
+Ed Sheeran|Drunk|2011|p
+Will Young|Jealousy|2011|p
+Matt Cardle|When We Collide|2011|p
+Jessie J|Who You Are|2011|p
+JLS|Eyes Wide Shut|2011|p
+James Morrison|I Won't Let You Go|2011|p
+The Wanted|Lightning|2011|p
+Ed Sheeran|You Need Me I Don't Need You|2011|p
+Little Mix|Cannonball|2011|p
+The Saturdays|Notorious|2011|p
+Jessie J|Who's Laughing Now|2011|p
+Robbie Williams|Candy|2012|p
+One Direction|Little Things|2012|p
+James Arthur|Impossible|2012|p
+Alex Clare|Too Close|2012|p
+Ben Howard|Only Love|2012|r
+Bastille|Flaws|2012|r
+Jake Bugg|Two Fingers|2012|r
+Calvin Harris|I Need Your Love|2012|d
+Calvin Harris|Drinking from the Bottle|2012|d
+Calvin Harris|Let's Go|2012|d
+Calvin Harris|We'll Be Coming Back|2012|d
+Rudimental|Not Giving In|2012|d
+Emeli Sandé|Read All About It Pt 3|2012|s
+Rita Ora|How We Do (Party)|2012|s
+Wiley|Heatwave|2012|s
+Emeli Sandé|Clown|2012|s
+Paloma Faith|Picking Up the Pieces|2012|s
+Wiley|Can You Hear Me (Ayayaya)|2012|s
+Tulisa|Young|2012|p
+Cheryl|Call My Name|2012|p
+Stooshe|Black Heart|2012|p
+Ellie Goulding|Anything Could Happen|2012|p
+One Direction|Live While We're Young|2012|p
+One Direction|Kiss You|2012|p
+Jessie J|Laserlight|2012|p
+Emeli Sandé|My Kind of Love|2012|s
+Labrinth|Express Yourself|2012|s
+The Wanted|Chasing the Sun|2012|p
+Gabrielle Aplin|The Power of Love|2012|p
+Conor Maynard|Can't Say No|2012|p
+Conor Maynard|Turn Around|2012|p
+Military Wives|Wherever You Are|2012|p
+Cheryl|Under the Sun|2012|p
+Gary Barlow|Sing|2012|p
+Marina & The Diamonds|Primadonna|2012|p
+Sub Focus|Tidal Wave|2012|d
+Little Mix|DNA|2012|p
+Amelia Lily|You Bring Me Joy|2012|p
+Leona Lewis|One More Sleep|2013|p
+Ellie Goulding|How Long Will I Love You|2013|p
+Ed Sheeran|I See Fire|2013|p
+Olly Murs|Dear Darlin'|2013|p
+The Saturdays|What About Us|2013|p
+Bastille|Of the Night|2013|r
+Bastille|Things We Lost in the Fire|2013|r
+Stereophonics|Indian Summer|2013|r
+Duke Dumont|Need U (100 Percent)|2013|d
+Disclosure|You & Me|2013|d
+Calvin Harris|Under Control|2013|d
+Wilkinson|Afterglow|2013|d
+Calvin Harris|Thinking About You|2013|d
+Disclosure|F for You|2013|d
+Fuse ODG|Antenna|2013|s
+Dizzee Rascal|Bassline Junkie|2013|s
+Tinie Tempah|Trampoline|2013|s
+Dizzee Rascal|Goin' Crazy|2013|s
+Wiley|Load|2013|s
+Rita Ora|Radioactive|2013|s
+Tinie Tempah|Children of the Sun|2013|s
+Wiley|Lights On|2013|s
+Wretch 32|Blackout|2013|s
+One Direction|One Way or Another (Teenage Kicks)|2013|p
+James Blunt|Bonfire Heart|2013|p
+Gary Barlow|Let Me Go|2013|p
+Birdy|Wings|2013|p
+The Vamps|Can We Dance|2013|p
+Jessie J|Wild|2013|p
+Little Mix|Move|2013|p
+Ellie Goulding|Explosions|2013|p
+Lily Allen|Somewhere Only We Know|2013|p
+Fatboy Slim|Eat Sleep Rave Repeat|2013|d
+DJ Fresh|Earthquake|2013|d
+Sam Bailey|Skyscraper|2013|p
+Rizzle Kicks|Skip to the Good Bit|2013|p
+Jessie J|It's My Party|2013|p
+Conor Maynard|R U Crazy|2013|p
+Chase & Status|Lost & Not Found|2013|d
+Olly Murs|Army of Two|2013|p
+The Wanted|Walks Like Rihanna|2013|p
+Gabrielle Aplin|Please Don't Say You Love Me|2013|p
+Breach|Everything You Never Had (We Had It All)|2013|d
+Ella Henderson|Ghost|2014|p
+Sam Smith|Money on My Mind|2014|p
+Coldplay|Magic|2014|r
+Paolo Nutini|Scream (Funk My Life Up)|2014|r
+Kasabian|Eez-Eh|2014|r
+Jamie T|Zombie|2014|r
+Bring Me the Horizon|Drown|2014|r
+Calvin Harris|Outside|2014|d
+Mark Ronson|Uptown Funk|2014|s
+Rita Ora|I Will Never Let You Down|2014|s
+Fuse ODG|Dangerous Love|2014|s
+Labrinth|Jealous|2014|s
+Fuse ODG|Million Pound Girl (Badder Than Bad)|2014|s
+Paloma Faith|Can't Rely on You|2014|s
+Professor Green|Lullaby|2014|s
+Jessie J|Bang Bang|2014|p
+Ed Sheeran|Photograph|2014|p
+Ed Sheeran|Don't|2014|p
+James Bay|Let It Go|2014|p
+George Ezra|Blame It on Me|2014|p
+Sam Smith|Like I Can|2014|p
+Ed Sheeran|Bloodstream|2014|p
+Olly Murs|Up|2014|p
+Take That|These Days|2014|p
+Cheryl Cole|Crazy Stupid Love|2014|p
+Clean Bandit|Real Love|2014|d
+Ben Haenow|Something I Need|2014|p
+One Direction|Steal My Girl|2014|p
+Sam Smith|Lay Me Down|2014|p
+One Direction|Night Changes|2014|p
+Rixton|Me and My Broken Heart|2014|p
+Blonde|I Loved You|2014|d
+Olly Murs|Wrapped Up|2014|p
+Years & Years|Desire|2014|d
+Secondcity|I Wanna Feel|2014|d
+Jess Glynne|Don't Be So Hard on Yourself|2015|p
+Sam Smith|Writing's on the Wall|2015|p
+One Direction|History|2015|p
+Ellie Goulding|On My Mind|2015|p
+Mumford & Sons|Believe|2015|r
+The 1975|Love Me|2015|r
+Coldplay|Everglow|2015|r
+The 1975|Ugh|2015|r
+Mumford & Sons|The Wolf|2015|r
+Years & Years|Eyes Shut|2015|d
+Calvin Harris ; Disciples|How Deep Is Your Love|2015|d
+Rudimental|Lay It All on Me|2015|d
+Naughty Boy|Runnin' (Lose It All)|2015|d
+MNEK ; Zara Larsson|Never Forget You|2015|s
+Krept & Konan|Freak of the Week|2015|s
+99 Souls|Girl Is Mine (Destiny's Child & Brandy)|2015|s
+WSTRN|In2|2015|s
+Craig David ; Big Narstie|When the Bassline Drops|2015|s
+Rita Ora|Poison|2015|s
+Philip George|Wish You Were Mine|2015|d
+Snakehips|All My Friends|2015|d
+Years & Years|Shine|2015|d
+Sigala|Sweet Lovin'|2015|d
+One Direction|Perfect|2015|p
+Adele|When We Were Young|2015|p
+Little Mix|Love Me Like You|2015|p
+Fleur East|Sax|2015|p
+Jess Glynne|Take Me Home|2015|p
+Olly Murs|Kiss Me|2015|p
+Karen Harding|Say Something|2015|d
+Little Mix|Hair|2015|p
+Jamie Lawson|Wasn't Expecting That|2015|p
+DJ Fresh|Gravity|2015|d
+Sigma|Glitterball|2015|d
+Blonde|All Cried Out|2015|d
+Disclosure|Omen|2015|d
+Sigma|Coming Home|2015|d
+Jessie J|Flashlight|2015|p
+Philip George ; Anton Powers|Alone No More|2015|d
+Calum Scott|Dancing on My Own|2016|p
+Anne-Marie|Alarm|2016|p
+Little Mix|Secret Love Song|2016|p
+Adele|Send My Love (To Your New Lover)|2016|p
+Zayn|I Don't Wanna Live Forever|2016|p
+Coldplay|Hymn for the Weekend|2016|r
+The Stone Roses|All for One|2016|r
+The Stone Roses|Beautiful Thing|2016|r
+David Bowie|Lazarus|2016|r
+David Bowie|Blackstar|2016|r
+Radiohead|Burn the Witch|2016|r
+Calvin Harris|This Is What You Came For|2016|d
+Clean Bandit|Tears|2016|d
+Calvin Harris|My Way|2016|d
+Jonas Blue|By Your Side|2016|d
+Blonde ; Craig David|Nothing Like This|2016|d
+Sigala|Say You Do|2016|d
+Tinie Tempah|Girls Like|2016|s
+JP Cooper|September Song|2016|s
+Tom Zanetti|You Want Me|2016|s
+Craig David ; Sigala|Ain't Giving Up|2016|s
+Emeli Sandé|Hurts|2016|s
+Craig David|One More Time|2016|s
+The Vamps|All Night|2016|p
+Olly Murs|You Don't Know Love|2016|p
+Dua Lipa|Hotter Than Hell|2016|p
+Ellie Goulding|Still Falling for You|2016|p
+Louis Tomlinson ; Steve Aoki|Just Hold On|2016|p
+Louisa Johnson|So Good|2016|p
+Sigala|Give Me Your Love|2016|d
+Charli xcx|After the Afterparty|2016|p
+Dua Lipa|Blow Your Mind (Mwah)|2016|p
+Offaiah|Trouble|2016|d
+Adele|Water Under the Bridge|2016|p
+Robbie Williams|Love My Life|2016|p
+Riton|Rinse & Repeat|2016|d
+Matt Terry|When Christmas Comes Around|2016|p
+Snakehips|Cruel|2016|d
+Sigma|Find Me|2016|d
+Sigma|Cry|2016|d
+Zayn|Like I Would|2016|p
+Olly Murs|Grow Up|2016|p
+Little Mix|Oops|2016|p
+Ed Sheeran|Galway Girl|2017|p
+Liam Payne|Strip That Down|2017|p
+Little Mix|Power|2017|p
+Liam Gallagher|Wall of Glass|2017|r
+Elbow|Golden Slumbers|2017|r
+Liam Gallagher|For What It's Worth|2017|r
+Liam Gallagher|Greedy Soul|2017|r
+Liam Gallagher|Chinatown|2017|r
+Kasabian|You're in Love with a Psycho|2017|r
+London Grammar|Rooting for You|2017|r
+Bastille|World Gone Mad|2017|r
+Sigala ; Ella Eyre|Came Here for Love|2017|d
+Jonas Blue|Mama|2017|d
+Clean Bandit|I Miss You|2017|d
+Calvin Harris|Slide|2017|d
+Jax Jones|Breathe|2017|d
+Rudimental|Sun Comes Up|2017|d
+CamelPhat ; Elderbrook|Cola|2017|d
+James Hype|More Than Friends|2017|d
+Rita Ora|Anywhere|2017|s
+Rita Ora|Your Song|2017|s
+Rag'n'Bone Man|Skin|2017|s
+Big Shaq|Man's Not Hot|2017|s
+Yungen|Bestie|2017|s
+Ramz|Barking|2017|s
+Mabel|Finders Keepers|2017|p
+Zayn|Dusk Till Dawn|2017|p
+Anne-Marie|Ciao Adios|2017|p
+Stefflon Don ; French Montana|Hurtin' Me|2017|s
+Not3s|My Lover|2017|s
+Craig David|I Know You|2017|s
+Dua Lipa|Be the One|2017|p
+Dave|No Words|2017|s
+Disciples|On My Mind|2017|d
+Little Mix|No More Sad Songs|2017|p
+Ed Sheeran|Supermarket Flowers|2017|p
+Jax Jones|Instruction|2017|d
+RAYE|Decline|2017|s
+Ed Sheeran|What Do I Know|2017|p
+James Arthur|Naked|2017|p
+Ed Sheeran|Happier|2017|p
+Rak-Su|Dimelo|2017|p
+J Hus|Bouff Daddy|2017|s
+Steel Banglez|Bad|2017|s
+Zayn|Still Got Time|2017|p
+Tom Walker|Leave a Light On|2018|p
+George Ezra|Paradise|2018|p
+Freya Ridings|Lost Without You|2018|p
+Lewis Capaldi|Grace|2018|p
+Jess Glynne|Thursday|2018|p
+The 1975|Tootimetootimetootime|2018|r
+The 1975|Give Yourself a Try|2018|r
+Arctic Monkeys|Four Out of Five|2018|r
+The 1975|It's Not Living (If It's Not with You)|2018|r
+Arctic Monkeys|Star Treatment|2018|r
+Mumford & Sons|Guiding Light|2018|r
+Arctic Monkeys|One Point Perspective|2018|r
+The 1975|Love It If We Made It|2018|r
+Bring Me the Horizon|Mantra|2018|r
+Sigala ; Paloma Faith|Lullaby|2018|d
+Jonas Blue|Rise|2018|d
+Years & Years|If You're Over Me|2018|d
+Banx & Ranx|Answerphone|2018|d
+M-22|First Time|2018|d
+Dave|Funky Friday|2018|s
+Mark Ronson|Nothing Breaks Like a Heart|2018|s
+Rita Ora|Let You Love Me|2018|s
+Cadet ; Deno Driz|Advice|2018|s
+B Young|Jumanji|2018|s
+AJ Tracey ; Not3s|Butterflies|2018|s
+Hardy Caprio|Best Life|2018|s
+B Young|079me|2018|s
+Jess Glynne|I'll Be There|2018|p
+Little Mix|Woman Like Me|2018|p
+Liam Payne|For You (Fifty Shades Freed)|2018|p
+Jess Glynne|All I Am|2018|p
+George Ezra|Hold My Girl|2018|p
+Liam Payne ; J Balvin|Familiar|2018|p
+Mabel|Fine Line|2018|p
+James Arthur ; Anne-Marie|Write the Stars|2018|p
+Sigala|Just Got Paid|2018|d
+Ellie Goulding|Close to Me|2018|p
+Jax Jones|Play|2018|d
+Jax Jones|Ring Ring|2018|d
+Clean Bandit|Baby|2018|d
+Dappy|Oh My|2018|s
+Jonas Blue|Polaroid|2018|d
+James Arthur|Empty Space|2018|p
+ZieZie|Fine Girl|2018|s
+Charli xcx|1999|2018|p
+George Ezra|Pretty Shining People|2018|p
+Yxng Bane|Vroom|2018|s
+Ed Sheeran ; Justin Bieber|I Don't Care|2019|p
+Lewis Capaldi|Bruises|2019|p
+Lewis Capaldi|Hold Me While You Wait|2019|p
+Tom Walker|Just You and I|2019|p
+Coldplay|Orphans|2019|r
+Catfish and the Bottlemen|Longshot|2019|r
+Liam Gallagher|Shockwave|2019|r
+Sam Fender|Will We Talk|2019|r
+Bastille|Joy|2019|r
+Bring Me the Horizon|Medicine|2019|r
+Bastille|Can't Fight This Feeling|2019|r
+Liam Gallagher|Once|2019|r
+Calvin Harris ; Rag'n'Bone Man|Giant|2019|d
+Joel Corry|Sorry|2019|d
+Sigala ; Becky Hill|Wish You Well|2019|d
+Jax Jones|This Is Real|2019|d
+Jax Jones|All Day and Night|2019|d
+Endor|Pump It Up|2019|d
+Riton ; Oliver Heldens|Turn Me On|2019|d
+Jonas Blue|What I Like About You|2019|d
+Jax Jones ; Bebe Rexha|Harder|2019|d
+Stormzy|Own It|2019|s
+Young T & Bugsey|Don't Rush|2019|s
+Young T & Bugsey|Strike a Pose|2019|s
+NSG|Options|2019|s
+Russ ; Tion Wayne|Keisha & Becky|2019|s
+Ed Sheeran|Beautiful People|2019|p
+Sam Smith ; Normani|Dancing with a Stranger|2019|p
+Ed Sheeran|South of the Border|2019|p
+Harry Styles|Falling|2019|p
+Mabel|Mad Love|2019|p
+Aitch|Taste (Make It Shake)|2019|s
+Sam Smith|How Do You Sleep|2019|p
+Mist|So High|2019|s
+Wiley|Boasty|2019|s
+Ed Sheeran|Take Me Back to London|2019|p
+Harry Styles|Lights Up|2019|p
+Dave|Professor X|2019|s
+Aitch|Buss Down|2019|s
+Steel Banglez|Fashion Week|2019|s
+Headie One|Both|2019|s
+Freya Ridings|Castles|2019|p
+Stormzy|Crown|2019|s
+J Hus|Must Be|2019|s
+Fredo|Netflix & Chill|2019|s
+Little Mix|Think About Us|2019|p
+Dua Lipa|Break My Heart|2020|p
+KSI|Really Love|2020|p
+Wes Nelson ; Hardy Caprio|See Nobody|2020|p
+Little Mix|Break Up Song|2020|p
+Ed Sheeran|Afterglow|2020|p
+The 1975|If You're Too Shy (Let Me Know)|2020|r
+Liam Gallagher|All You're Dreaming Of|2020|r
+Bring Me the Horizon|Parasite Eve|2020|r
+Bring Me the Horizon|Teardrops|2020|r
+The 1975|Me & You Together Song|2020|r
+Bring Me the Horizon|Obey|2020|r
+Bring Me the Horizon|Kingslayer|2020|r
+Joel Corry|Lonely|2020|d
+Nathan Dawe|Flowers|2020|d
+Paul Woolford ; Diplo|Looking for Me|2020|d
+220 Kid ; Gracey|Don't Need Love|2020|d
+Clean Bandit|Tick Tock|2020|d
+Becky Hill|Better Off Without You|2020|d
+Sigala ; James Arthur|Lasting Lover|2020|d
+Aitch|Rain|2020|s
+AJ Tracey ; Mabel|West Ten|2020|s
+Tion Wayne|I Dunno|2020|s
+Central Cee|Loading|2020|s
+Headie One & Drake|Only You Freestyle|2020|s
+Niko B|Who's That What's That|2020|s
+Mabel|Boyfriend|2020|p
+Little Mix|Confetti|2020|p
+Sam Smith|Diamonds|2020|p
+Little Mix|Holiday|2020|p
+James Arthur|Train Wreck|2020|p
+Becky Hill ; Sigala|Heaven on My Mind|2020|d
+PS1|Fake Friends|2020|d
+Jax Jones|Tequila|2020|d
+Jax Jones|I Miss U|2020|d
+KSI|Houdini|2020|p
+Harry Styles|Golden|2020|p
+D-Block Europe|UFO|2020|s
+Headie One|Princess Cuts|2020|s
+J Hus|Play Play|2020|s
+Rudimental|Come Over|2020|d
+DigDat|Ei8ht Mile|2020|s
+Jess Glynne|This Christmas|2020|p
+Nathan Dawe ; Little Mix|No Time for Tears|2020|d
+Sam Smith|To Die For|2020|p
+Anne-Marie|Birthday|2020|p
+Elton John ; Dua Lipa|Cold Heart|2021|p
+Ed Sheeran ; Elton John|Merry Christmas|2021|p
+Ella Henderson ; Tom Grennan|Let's Go Home Together|2021|p
+Anne-Marie|Don't Play|2021|p
+Coldplay ; BTS|My Universe|2021|r
+Coldplay ; Selena Gomez|Let Somebody Go|2021|r
+Bring Me the Horizon|DiE4u|2021|r
+Becky Hill ; Topic|My Heart Goes (LA Di Da)|2021|d
+Riton|Friday|2021|d
+Joel Corry|Out Out|2021|d
+Clean Bandit|Drive|2021|d
+D-Block Europe|Overseas|2021|s
+Dave|Clash|2021|s
+Tom Zanetti|Didn't Know|2021|s
+A1 & J1|Latest Trends|2021|s
+Arz|Alone with You|2021|s
+Nathan Evans|Wellerman|2021|p
+Mimi Webb|Good Without|2021|p
+Ed Sheeran|Overpass Graffiti|2021|p
+Majestic & Boney M|Rasputin|2021|d
+Navos|Believe Me|2021|d
+Anne-Marie ; Little Mix|Kiss My (Uh Oh)|2021|p
+Joel Corry|I Wish|2021|d
+KSI|Holiday|2021|p
+Ewan McVicar|Tell Me Something Good|2021|d
+Adele|I Drink Wine|2021|p
+Anne-Marie ; Niall Horan|Our Song|2021|p
+D-Block Europe|Make You Smile|2021|s
+D-Block Europe|Ferrari Horses|2021|s
+Central Cee|Commitment Issues|2021|s
+Digga D|Wasted|2021|s
+ArrDee|Oliver Twist|2021|s
+Digga D ; AJ Tracey|Bringing It Back|2021|s
+Griff|Black Hole|2021|p
+Dave|Verdansk|2021|s
+Ed Sheeran|Visiting Hours|2021|p
+George Ezra|Green Green Grass|2022|p
+Sam Smith ; Kim Petras|Unholy|2022|p
+Anne-Marie ; Aitch|Psycho|2022|p
+George Ezra|Anyone for You|2022|p
+Liam Gallagher|Everything's Electric|2022|r
+Sam Fender|Getting Started|2022|r
+Declan McKenna|Brazil|2022|r
+Arctic Monkeys|I Ain't Quite Where I Think I Am|2022|r
+The 1975|Oh Caroline|2022|r
+Jax Jones|Where Did You Go|2022|d
+Nathan Dawe|21 Reasons|2022|d
+Bad Boy Chiller Crew|BMW|2022|d
+James Hype|Ferrari|2022|d
+Tion Wayne & La Roux|IFTK|2022|s
+Central Cee|Let Go|2022|s
+Mimi Webb|House on Fire|2022|p
+Bru-C|No Excuses|2022|d
+Lewis Capaldi|Pointless|2022|p
+Ed Sheeran|2step|2022|p
+Tom Grennan|Mind Me|2022|p
+Sigala ; Talia Mar|Stay the Night|2022|d
+KSI|Not Over Yet|2022|p
+Bugzy Malone ; Teedee|Out of Nowhere|2022|s
+Joel Corry ; Tom Grennan|Lionheart (Fearless)|2022|d
+Elton John ; Britney Spears|Hold Me Closer|2022|p
+Aitch ; Ed Sheeran|My G|2022|s
+Ed Sheeran|Celestial|2022|p
+A1 & J1|Night Away (Dance)|2022|s
+Fred again..|Turn on the Lights Again|2022|d
+Wilkinson ; Issey Cross|Used to This|2022|d
+Ed Sheeran|The Joker and the Queen|2022|p
+Joel Corry|What Would You Do|2022|d
+Calvin Harris|Potion|2022|d
+Digga D|Pump 101|2022|s
+Mimi Webb|Ghost of You|2022|p
+Lewis Capaldi|Wish You the Best|2023|p
+Mimi Webb|Red Flags|2023|p
+Mae Stephens|If We Ever Broke Up|2023|p
+Anne-Marie ; Shania Twain|Unhealthy|2023|p
+Tom Grennan|How Does It Feel|2023|p
+Bakar|Hell N Back|2023|r
+Bring Me the Horizon|Lost|2023|r
+Beabadoobee|Glue Song|2023|r
+Bring Me the Horizon|Darkside|2023|r
+Beabadoobee|A Night to Remember|2023|r
+Fred again..|Adore U|2023|d
+Switch Disco ; Ella Henderson|React|2023|d
+Billy Gillies|DNA (Loving You)|2023|d
+Hannah Laing ; Roro|Good Love|2023|d
+J Hus|Who Told You|2023|s
+Strandz|Us Against the World|2023|s
+D-Block Europe ; Clavish|Pakistan|2023|s
+Stormzy ; RAYE|The Weekend|2023|s
+Dave|UK Rap|2023|s
+Rudimental|Dancing Is Healing|2023|d
+Calvin Harris ; Sam Smith|Desire|2023|d
+Jax Jones|Whistle|2023|d
+DOD|So Much in Love|2023|d
+Fred again.. ; Baby Keem|Leavemealone|2023|d
+Bou|Closer|2023|d
+Issey Cross|Bittersweet Goodbye|2023|d
+Chase & Status|Liquor & Cigarettes|2023|d
+Tom Odell|Black Friday|2023|p
+Digga D|Energy|2023|s
+Headie One|Martin's Sofa|2023|s
+Sam Ryder|You're Christmas to Me|2023|p
+Hannah Laing ; HVRR|Party All the Time|2023|d
+Dave|Trojan Horse|2023|s
+Tom Grennan|Here|2023|p
+Becky Hill|Side Effects|2023|d
+Harry Styles|Satellite|2023|p
+Fred again.. ; Jozzy|Ten|2023|d
+Caity Baser|Pretty Boys|2023|p
+Paris Paloma|Labour|2023|p
+Charli xcx|Guess|2024|p
+Artemas|I Like the Way You Kiss Me|2024|p
+Coldplay|We Pray|2024|r
+Bring Me the Horizon|Kool-Aid|2024|r
+Liam Gallagher ; John Squire|Just Another Rainbow|2024|r
+Bring Me the Horizon|Top 10 Statues That Cried Blood|2024|r
+Coldplay|All My Love|2024|r
+Fontaines D.C.|Bug|2024|r
+Fontaines D.C.|Starburster|2024|r
+Chrystal|The Days|2024|d
+BL3SS|Kisses|2024|d
+Calvin Harris ; Rag'n'Bone Man|Lovers in a Past Life|2024|d
+Rudimental|Green & Gold|2024|d
+Becky Hill ; Sonny Fodera|Never Be Alone|2024|d
+Nathan Dawe|We Ain't Here for Long|2024|d
+Calvin Harris|Free|2024|d
+Majestic|Set My Heart on Fire|2024|d
+Jordan Adetunji|Kehlani|2024|s
+Central Cee|BAND4BAND|2024|s
+Pozer|Kitchen Stove|2024|s
+D-Block Europe ; Noizy|Eagle|2024|s
+RAYE|Worth It|2024|s
+Central Cee|I Will|2024|s
+RAYE|Genesis|2024|s
+Headie One|Cry No More|2024|s
+Pozer|Malicious Intentions|2024|s
+Ella Henderson|Alibi|2024|p
+Dua Lipa|Illusion|2024|p
+KSI|Thick of It|2024|p
+Good Neighbours|Home|2024|p
+Charli xcx|Sympathy Is a Knife|2024|p
+Perrie|Forget About Us|2024|p
+Tom Grennan|It Can't Be Christmas|2024|p
+Charli xcx|Von Dutch|2024|p
+Charli xcx|Talk Talk|2024|p
+Clean Bandit|Cry Baby|2024|d
+Fred again..|Places to Be|2024|d
+Artemas|If U Think I'm Pretty|2024|p
+Jax Jones|Never Be Lonely|2024|d
+Nathan Evans|Heather on the Hill|2024|p
+Nimino|I Only Smoke When I Drink|2024|d
+Becky Hill|Outside of Love|2024|d
+Central Cee|Gen Z Luv|2024|s
+Goddard ; Cat Burns|Wasted Youth|2024|d
+Skepta|Gas Me Up (Diligent)|2024|s
+Disclosure|She's Gone Dance On|2024|d
+Lola Young|One Thing|2025|p
+Sam Fender|Arm's Length|2025|r
+Sleep Token|Caramel|2025|r
+Sleep Token|Emergence|2025|r
+Sam Fender|Little Bit Closer|2025|r
+Sleep Token|Damocles|2025|r
+Fred again..|Victory Lap|2025|d
+Nathan Dawe ; Abi Flynn|Here in Your Arms|2025|d
+Sammy Virji|Cops & Robbers|2025|d
+James Hype|Don't Wake Me Up|2025|d
+PinkPantheress|Tonight|2025|d
+Rudimental ; Khalid|All I Know|2025|d
+Central Cee|GBP|2025|s
+Central Cee ; Dave|CRG|2025|s
+AJ Tracey ; Jorja Smith|Crush|2025|s
+Aitch ; Bou|Raving in the Studio|2025|s
+Central Cee ; Lil Durk|Truth in the Lies|2025|s
+Jorja Smith|The Way I Love You|2025|s
+Mark Ronson ; RAYE|Suzanne|2025|s
+Skye Newman|Hairdresser|2025|p
+Ed Sheeran|Old Phone|2025|p
+Olivia Dean|It Isn't Perfect but It Might Be|2025|p
+Myles Smith|Gold|2025|p
+Aitch|A Guy Called|2025|s
+Sub Focus|Push the Tempo|2025|d
+Lola Young|Dealer|2025|p
+Calvin Harris|Smoke the Pain Away|2025|d
+Sleep Token|Even in Arcadia|2025|r
+Fontaines D.C.|It's Amazing to Be Young|2025|r
+Nemzzz|Dilemma|2025|s
+Rudimental ; Jess Glynne|Back to Me|2025|d
+Ed Sheeran|Drive|2025|p
+Skye Newman|Out Out|2025|p
+JADE|Plastic Box|2025|p
+JADE|It Girl|2025|p
+Central Cee ; Sexyy Red|Guilt Trippin|2025|s
+Black Sabbath|War Pigs|2025|r
+Sam Fender|Remember My Name|2025|r
+Black Sabbath|Iron Man|2025|r`.split('\n').map((l,id)=>{const [a,t,y,g]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g}});
 /* Other spellings that should count */
 const ALSO={"I'm Gonna Be (500 Miles)":['500 miles'],"If You Tolerate This Your Children Will Be Next":['if you tolerate this'],"Running Up That Hill":['a deal with god'],"5, 6, 7, 8":['5678'],"Sweet Dreams (Are Made of This)":['sweet dreams'],
-"Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Queen & David Bowie":['queen','david bowie','bowie'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
+"Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Boy's a liar":['boys a liar pt 2'],"Florence + The Machine":['florence','florence and the machine'],"Noel Gallagher's High Flying Birds":['noel gallagher'],"Bring Me the Horizon":['bmth'],"Mumford & Sons":['mumford'],"Fred again..":['fred'],"Blinded by Your Grace, Pt. 2":['blinded by your grace'],"Marea (We've Lost Dancing)":['weve lost dancing'],"When the Going Gets Tough, the Tough Get Going":['when the going gets tough'],"The Shapeshifters":['shapeshifters'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
 
 const $=i=>document.getElementById(i),au=$('au'),PRE='rewind-uk-party-',sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('rewind-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('rewind-'+k,JSON.stringify(v))}catch{}};
@@ -517,12 +2794,12 @@ const SOURCES=[
   async q=>(await jsonp('https://itunes.apple.com/search?country=GB&media=music&entity=song&limit=40&term='+q)).results.map(r=>({a:r.artistName,t:r.trackName,al:r.collectionName||'',clip:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','300x300'),link:r.trackViewUrl,shop:'Listen on Apple Music'})),
   async q=>((await jsonp('https://api.deezer.com/search?output=jsonp&limit=40&q='+q)).data||[]).map(r=>({a:r.artist.name,t:r.title,al:r.album?.title||'',clip:r.preview,art:r.album?.cover_medium,link:r.link,shop:'Listen on Deezer'}))];
 const BAD=/karaoke|tribute|\blive\b|re-?record|instrumental|acoustic|\bdemo\b|remix|made famous|in the style/i,MEH=/\bmix\b|version|extended|\bedit\b|dub/i;
-const pick=(s,rs)=>rs.map((r,i)=>{if(!r.clip||!r.a||!r.t)return;const A=norm(r.a),B=norm(s.a);
-  if(!(A.includes(B)||(A.length>3&&B.includes(A))))return;if(!(norm(r.t).startsWith(norm(s.t))||bare(r.t)===bare(s.t)))return;
+const pick=(s,rs)=>rs.map((r,i)=>{if(!r.clip||!r.a||!r.t)return;const A=norm(r.a),B=norm(s.who[0]);
+  if(!s.who.some(w=>{const n=norm(w);return A.includes(n)||(A.length>3&&n.includes(A))}))return;if(!(norm(r.t).startsWith(norm(s.t))||bare(r.t)===bare(s.t)))return;
   const extra=r.t.replace(/’/g,"'").toLowerCase().replace(s.t.toLowerCase(),'');
   if(BAD.test(extra)||BAD.test(r.a)||/karaoke|tribute|\blive\b(?! forever)/i.test(r.al))return;
   return{r,p:i+(MEH.test(r.t)?50:0)+(A===B?0:20)}}).filter(Boolean).sort((x,y)=>x.p-y.p)[0]?.r;
-async function find(s){const q=encodeURIComponent(s.a+' '+s.t.replace(/[()?]/g,''));let reached=false;
+async function find(s){const q=encodeURIComponent(s.who[0]+' '+s.t.replace(/[()?]/g,''));let reached=false;
   for(const src of SOURCES){try{const r=pick(s,await src(q));reached=true;if(r)return r}catch{}}
   if(!reached)throw Error('offline');return null}
 
@@ -542,12 +2819,16 @@ function tell(p){
   try{p.conn.send(m)}catch{}}
 const tellAll=()=>P.forEach(tell);
 
+const inPool=(e,g)=>{const [a,b]=e.split('-').map(Number);return SONGS.filter(s=>s.y>=a&&s.y<=b&&(!g||s.g===g))};
+const poolNow=()=>inPool($('oE').value,$('oG').value);
+const showPool=()=>$('pool').textContent=poolNow().length+' British songs to draw from';
+$('oE').onchange=$('oG').onchange=showPool;showPool();
 function create(){
   const b=base();$('hErr').textContent='';
   if(!/^https?:\/\/[^\s/]+/.test(b)){$('hErr').textContent='Add the web address of this page first, starting with https://';$('addr').focus();return}
   if(!window.Peer||!window.qrcode){$('hErr').textContent='Part of the page didn’t load. Check your connection and reload.';return}
   save('addr',$('addr').value.trim());$('create').disabled=true;$('create').textContent='Creating…';
-  opt={n:+$('oN').value,t:+$('oT').value,e:$('oE').value};
+  opt={n:Math.min(+$('oN').value,poolNow().length),t:+$('oT').value,e:$('oE').value,g:$('oG').value};
   const L='ABCDEFGHJKLMNPQRSTUVWXYZ';code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>L[x%24]).join('');
   peer=new Peer(PRE+code,{});
   const reset=()=>{$('create').disabled=false;$('create').textContent='Create game'};
@@ -559,13 +2840,15 @@ function lobby(){
   phase='lobby';round=0;P.forEach(p=>{p.score=p.base=0;p.ans=null});
   const link=base()+'#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
   $('url').textContent=base().replace(/^https?:\/\//,'');$('code').textContent=code;$('joinAt').textContent='Join code '+code;
-  const used=load('used',[]),pool=SONGS.filter(s=>opt.e==='all'||(opt.e==='80')===(s.y<1990));
-  let fresh=pool.filter(s=>!used.includes(s.id));if(fresh.length<opt.n+5){fresh=pool;save('used',[])}
+  const used=load('used',[]),pool=inPool(opt.e,opt.g);
+  let fresh=pool.filter(s=>!used.includes(s.id));if(fresh.length<Math.min(opt.n+5,pool.length)){fresh=pool;save('used',used.filter(i=>!pool.some(s=>s.id===i)))}
   deck=fresh.map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   prep();show('lobby');players();tellAll()}
 /* get the next clip ready early; ahead resolves to {s,clip} or throws */
 function prep(){ahead=(async()=>{while(deck.length){const s=deck.pop();let c;try{c=await find(s)}catch(e){deck.push(s);throw e}if(c){new Audio(c.clip).preload='auto';return{s,clip:c}}}throw Error('empty')})();ahead.catch(()=>{})}
 
+/* on a duet, naming either artist counts */
+const byWho=v=>[cur.s.a,...cur.s.who,...cur.s.a.split(/ (?:&|and) /i).filter(x=>norm(x).length>4)].some(w=>matches(v,w));
 function heard(c,m){
   if(!m||typeof m!=='object')return;
   if(m.t==='hi'){
@@ -581,7 +2864,7 @@ function heard(c,m){
   if(m.t==='ans'&&phase==='ask'&&m.n===round&&!p.ans){
     const cut=x=>String(x??'').slice(0,80).trim(),s=cut(m.s),a=cut(m.a);
     p.ans={s,a,frac:Math.max(0,1-(performance.now()-t0)/(opt.t*1000))};
-    p.ok={s:matches(s,cur.s.t)||matches(a,cur.s.t),a:matches(a,cur.s.a)||matches(s,cur.s.a)};
+    p.ok={s:matches(s,cur.s.t)||matches(a,cur.s.t),a:byWho(a)||byWho(s)};
     tell(p);count()}}
 /* song: up to 1000, artist: up to 500; half is for speed */
 const gain=p=>p.ans?Math.round(((p.ok.s?1000:0)+(p.ok.a?500:0))*(.5+.5*p.ans.frac)/10)*10:0;
@@ -598,7 +2881,7 @@ async function nextRound(){
   let got;for(let i=0;i<4&&!got;i++){
     try{const x=await ahead;au.pause();au.src=x.clip.clip;au.load();
       await new Promise((ok,no)=>{const t=setTimeout(no,8000);au.oncanplay=()=>{clearTimeout(t);ok()};au.onerror=()=>{clearTimeout(t);no()}});got=x}
-    catch(e){if(me!==job)return;prep();if(e?.message==='offline')return fail('The music service can’t be reached. Check your connection and try again.');if(e?.message==='empty')return fail('There are no more songs.')}}
+    catch(e){if(me!==job)return;prep();if(e?.message==='offline')return fail('The music service can’t be reached. Check your connection and try again.');if(e?.message==='empty'){if(!round)return fail('No clips were found for this choice.');btn.disabled=false;return finish()}}}
   if(me!==job)return;if(!got)return fail('That clip wouldn’t load. Try again.');
   btn.disabled=false;btn.textContent=was;
   cur=got;round++;prep();save('used',[...load('used',[]),cur.s.id]);
