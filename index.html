@@ -77,7 +77,7 @@ a{color:var(--blue);font-weight:600}
           <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
           <label>Gap between sections<select id="oT"><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="7" selected>7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option></select></label>
           <label>Years<select id="oE"><option value="1980-2026">All, 1980 to 2026</option><option value="1980-1990">1980 to 1990</option><option value="1990-2000">1990 to 2000</option><option value="2000-2010">2000 to 2010</option><option value="2010-2020">2010 to 2020</option><option value="2020-2026">2020 to 2026</option><optgroup label="One year"><option value="2026-2026">2026</option><option value="2025-2025">2025</option><option value="2024-2024">2024</option><option value="2023-2023">2023</option><option value="2022-2022">2022</option><option value="2021-2021">2021</option><option value="2020-2020">2020</option><option value="2019-2019">2019</option><option value="2018-2018">2018</option><option value="2017-2017">2017</option><option value="2016-2016">2016</option><option value="2015-2015">2015</option><option value="2014-2014">2014</option><option value="2013-2013">2013</option><option value="2012-2012">2012</option><option value="2011-2011">2011</option><option value="2010-2010">2010</option><option value="2009-2009">2009</option><option value="2008-2008">2008</option><option value="2007-2007">2007</option><option value="2006-2006">2006</option><option value="2005-2005">2005</option><option value="2004-2004">2004</option><option value="2003-2003">2003</option><option value="2002-2002">2002</option><option value="2001-2001">2001</option><option value="2000-2000">2000</option><option value="1999-1999">1999</option><option value="1998-1998">1998</option><option value="1997-1997">1997</option><option value="1996-1996">1996</option><option value="1995-1995">1995</option><option value="1994-1994">1994</option><option value="1993-1993">1993</option><option value="1992-1992">1992</option><option value="1991-1991">1991</option><option value="1990-1990">1990</option><option value="1989-1989">1989</option><option value="1988-1988">1988</option><option value="1987-1987">1987</option><option value="1986-1986">1986</option><option value="1985-1985">1985</option><option value="1984-1984">1984</option><option value="1983-1983">1983</option><option value="1982-1982">1982</option><option value="1981-1981">1981</option><option value="1980-1980">1980</option></optgroup></select></label>
-          <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="s">Soul, R&amp;B, rap, reggae</option><option value="x">Christmas songs</option></select></label>
+          <label>Genre<select id="oG"><option value="">All genres</option><option value="p">Pop</option><option value="r">Rock and indie</option><option value="d">Dance and electronic</option><option value="h">Rap and hip-hop</option><option value="s">Soul, R&amp;B and reggae</option><option value="x">Christmas songs</option></select></label>
         </div>
         <p id="pool" role="status"></p></div>
         <button id="create" class="hot">Create game</button><p id="hErr" class="err" role="alert"></p>
@@ -139,7 +139,7 @@ a{color:var(--blue);font-weight:600}
 <script>
 {
 /* Add songs here: Artist|Title|Year|Genre   (put ; between artists on a duet, and add |x for a Christmas song)
-   Genres: p pop, r rock and indie, d dance and electronic, s soul, R&B, rap and reggae */
+   Genres: p pop, r rock and indie, d dance and electronic, h rap and hip-hop, s soul, R&B and reggae */
 const SONGS=`Wham!|Wake Me Up Before You Go-Go|1984|p
 Wham!|Last Christmas|1984|p|x
 Wham!|Club Tropicana|1983|p
@@ -633,12 +633,12 @@ Amy Winehouse|You Know I'm No Good|2007|s
 Amy Winehouse|Back to Black|2007|s
 Amy Winehouse|Tears Dry on Their Own|2007|s
 Mark Ronson ; Amy Winehouse|Valerie|2007|s
-The Streets|Fit But You Know It|2004|s
-The Streets|Dry Your Eyes|2004|s
-Dizzee Rascal|Fix Up, Look Sharp|2003|s
-Dizzee Rascal|Dance wiv Me|2008|s
-Dizzee Rascal|Bonkers|2009|s
-Ms. Dynamite|Dy-Na-Mi-Tee|2002|s
+The Streets|Fit But You Know It|2004|h
+The Streets|Dry Your Eyes|2004|h
+Dizzee Rascal|Fix Up, Look Sharp|2003|h
+Dizzee Rascal|Dance wiv Me|2008|h
+Dizzee Rascal|Bonkers|2009|h
+Ms. Dynamite|Dy-Na-Mi-Tee|2002|h
 Craig David|What's Your Flava?|2002|s
 Estelle|American Boy|2008|s
 Corinne Bailey Rae|Put Your Records On|2006|s
@@ -647,13 +647,13 @@ Jamelia|Superstar|2003|s
 Lemar|If There's Any Justice|2004|s
 Taio Cruz|Break Your Heart|2009|s
 Taio Cruz|Dynamite|2010|s
-Tinchy Stryder|Number 1|2009|s
-Chipmunk|Oopsy Daisy|2009|s
-Tinie Tempah|Pass Out|2010|s
-Tinie Tempah|Written in the Stars|2010|s
+Tinchy Stryder|Number 1|2009|h
+Chipmunk|Oopsy Daisy|2009|h
+Tinie Tempah|Pass Out|2010|h
+Tinie Tempah|Written in the Stars|2010|h
 Plan B|She Said|2010|s
-So Solid Crew|21 Seconds|2001|s
-Wiley|Wearing My Rolex|2008|s
+So Solid Crew|21 Seconds|2001|h
+Wiley|Wearing My Rolex|2008|h
 Jay Sean|Down|2009|s
 Duffy|Mercy|2008|s
 Duffy|Warwick Avenue|2008|s
@@ -766,29 +766,29 @@ Joel Corry|Head & Heart|2020|d
 Years & Years|King|2015|d
 Naughty Boy|La La La|2013|d
 The Chemical Brothers|Go|2015|d
-Stormzy|Shut Up|2015|s
-Stormzy|Big for Your Boots|2017|s
-Stormzy|Blinded by Your Grace, Pt. 2|2017|s
-Stormzy|Vossi Bop|2019|s
-Skepta|Shutdown|2015|s
-Dave|Location|2019|s
-Tinie Tempah|Not Letting Go|2015|s
-Professor Green|Read All About It|2011|s
+Stormzy|Shut Up|2015|h
+Stormzy|Big for Your Boots|2017|h
+Stormzy|Blinded by Your Grace, Pt. 2|2017|h
+Stormzy|Vossi Bop|2019|h
+Skepta|Shutdown|2015|h
+Dave|Location|2019|h
+Tinie Tempah|Not Letting Go|2015|h
+Professor Green|Read All About It|2011|h
 Jorja Smith|Blue Lights|2016|s
 Jorja Smith|Be Honest|2019|s
 Ella Mai|Boo'd Up|2018|s
 Labrinth|Earthquake|2011|s
 Labrinth|Beneath Your Beautiful|2012|s
 Rita Ora|R.I.P.|2012|s
-Wretch 32|Traktor|2011|s
+Wretch 32|Traktor|2011|h
 Michael Kiwanuka|Cold Little Heart|2016|s
-J Hus|Did You See|2017|s
-AJ Tracey|Ladbroke Grove|2019|s
+J Hus|Did You See|2017|h
+AJ Tracey|Ladbroke Grove|2019|h
 Paloma Faith|Only Love Can Hurt Like This|2014|s
 Rag'n'Bone Man|Human|2016|s
 Emeli Sandé|Next to Me|2012|s
-Headie One|Ain't It Different|2020|s
-S1mba|Rover|2020|s
+Headie One|Ain't It Different|2020|h
+S1mba|Rover|2020|h
 Harry Styles|As It Was|2022|p
 Harry Styles|Late Night Talking|2022|p
 Harry Styles|Music for a Sushi Restaurant|2022|p
@@ -844,7 +844,7 @@ Joel Corry ; RAYE ; David Guetta|Bed|2021|d
 Becky Hill ; David Guetta|Remember|2021|d
 Becky Hill ; Chase & Status|Disconnect|2023|d
 Chase & Status|Baddadan|2023|d
-Chase & Status ; Stormzy|Backbone|2024|d
+Chase & Status ; Stormzy|Backbone|2024|h
 Kenya Grace|Strangers|2023|d
 LF SYSTEM|Afraid to Feel|2022|d
 Eliza Rose ; Interplanetary Criminal|B.O.T.A. (Baddest of Them All)|2022|d
@@ -856,17 +856,17 @@ cassö ; RAYE ; D-Block Europe|Prada|2023|d
 Prospa ; Cloonee|Free Your Mind|2026|d
 RAYE|Escapism.|2022|s
 RAYE|WHERE IS MY HUSBAND!|2025|s
-Dave|Starlight|2022|s
-Dave ; Central Cee|Sprinter|2023|s
-Dave ; Tems|Raindance|2025|s
-Central Cee|Obsessed With You|2021|s
-Central Cee|Doja|2022|s
-Stormzy|Hide & Seek|2022|s
-Tion Wayne ; Russ Millions|Body|2021|s
-ArrDee|Flowers (Say My Name)|2021|s
-Aitch|Baby|2022|s
+Dave|Starlight|2022|h
+Dave ; Central Cee|Sprinter|2023|h
+Dave ; Tems|Raindance|2025|h
+Central Cee|Obsessed With You|2021|h
+Central Cee|Doja|2022|h
+Stormzy|Hide & Seek|2022|h
+Tion Wayne ; Russ Millions|Body|2021|h
+ArrDee|Flowers (Say My Name)|2021|h
+Aitch|Baby|2022|h
 Jorja Smith|Little Things|2023|s
-AJ Tracey|Dinner Guest|2020|s
+AJ Tracey|Dinner Guest|2020|h
 Jungle|Back on 74|2023|s
 RAYE|Nightingale Lane|2026|s
 RAYE|Click Clack Symphony|2026|s
@@ -876,8 +876,8 @@ Sienna Spiro|The Visitor|2026|p
 Sienna Spiro|Great Expectation|2026|p
 Myles Smith|Drive Safe|2026|p
 Lewis Capaldi|Stay Love|2026|p
-Central Cee|Wagwan|2026|s
-Aitch|RMB (Ring My Bell)|2026|s
+Central Cee|Wagwan|2026|h
+Aitch|RMB (Ring My Bell)|2026|h
 Calvin Harris ; Jazzy|Satisfy|2026|d
 Calvin Harris ; Kasabian|Release the Pressure|2026|d
 James Hype|Be Mine|2026|d
@@ -1022,7 +1022,7 @@ The Beautiful South|Song for Whoever|1989|p
 Transvision Vamp|Baby I Don't Care|1989|p
 Mike & The Mechanics|The Living Years|1989|r
 Simple Minds|Belfast Child|1989|r
-Rebel MC and Double Trouble|Street Tuff|1989|s
+Rebel MC and Double Trouble|Street Tuff|1989|h
 Soul II Soul|Get a Life|1989|s
 Simply Red|If You Don't Know Me by Now|1989|s
 Holly Johnson|Americanos|1989|p
@@ -1104,7 +1104,7 @@ Eternal|Oh Baby I...|1994|s
 C J Lewis|Sweets for My Sweet|1994|s
 Oasis|Whatever|1994|r
 Oasis|Shakermaker|1994|r
-PJ & Duncan|Let's Get Ready to Rhumble|1994|p
+PJ & Duncan|Let's Get Ready to Rhumble|1994|h
 Strike|U Sure Do|1994|d
 Stiltskin|Inside|1994|r
 M-Beat|Incredible|1994|d
@@ -1188,7 +1188,7 @@ All Saints|Black Coffee|2000|p
 Five and Queen|We Will Rock You|2000|r
 Richard Ashcroft|A Song for the Lovers|2000|r
 Chicane|Don't Give Up|2000|d
-Oxide & Neutrino|Bound 4 Da Reload (Casualty)|2000|d
+Oxide & Neutrino|Bound 4 Da Reload (Casualty)|2000|h
 True Steppers|Out of Your Mind|2000|d
 Architechs|Body Groove|2000|d
 Artful Dodger ; Romina Johnson|Movin Too Fast|2000|d
@@ -1223,8 +1223,8 @@ Steps|Chain Reaction|2001|p
 Oasis|The Hindu Times|2002|r
 X-Press 2|Lazy|2002|d
 Oakenfold|Starry Eyed Surprise|2002|d
-Blazin' Squad|Crossroads|2002|s
-Big Brovaz|Nu Flow|2002|s
+Blazin' Squad|Crossroads|2002|h
+Big Brovaz|Nu Flow|2002|h
 Mis-Teeq|B with Me|2002|s
 Gareth Gates|Unchained Melody|2002|p
 Blue|Sorry Seems to Be the Hardest Word|2002|p
@@ -1259,7 +1259,7 @@ Uniting Nations|Out of Touch|2004|d
 Michael Gray|The Weekend|2004|d
 Basement Jaxx|Good Luck|2004|d
 Jamelia|Thank You|2004|s
-Lethal Bizzle|Pow (Forward)|2004|s
+Lethal Bizzle|Pow (Forward)|2004|h
 Busted|Who's David|2004|p
 Rachel Stevens|Some Girls|2004|p
 Robbie Williams|Radio|2004|p
@@ -1336,7 +1336,7 @@ Noah and the Whale|5 Years Time|2008|r
 One Night Only|Just for Tonight|2008|r
 The Verve|Love Is Noise|2008|r
 Pendulum|Propane Nightmares|2008|d
-Ironik|Stay with Me|2008|s
+Ironik|Stay with Me|2008|h
 Adele|Hometown Glory|2008|p
 Scouting for Girls|Heartbeat|2008|p
 Leona Lewis|Better in Time|2008|p
@@ -1355,23 +1355,23 @@ Paolo Nutini|Pencil Full of Lead|2009|r
 Noisettes|Don't Upset the Rhythm (Go Baby Go)|2009|r
 Noisettes|Never Forget You|2009|r
 Calvin Harris|Ready for the Weekend|2009|d
-N-Dubz|Playing with Fire|2009|s
-Chipmunk|Look for Me|2009|s
-Tinchy Stryder|Never Leave You|2009|s
-Dizzee Rascal|Holiday|2009|s
+N-Dubz|Playing with Fire|2009|h
+Chipmunk|Look for Me|2009|h
+Tinchy Stryder|Never Leave You|2009|h
+Dizzee Rascal|Holiday|2009|h
 Alexandra Burke|Broken Heels|2009|p
 Pixie Lott|Boys & Girls|2009|p
 JLS|Everybody in Love|2009|p
 Lily Allen|Not Fair|2009|p
 Alesha Dixon|Breathe Slow|2009|p
-Dizzee Rascal|Dirtee Cash|2009|s
+Dizzee Rascal|Dirtee Cash|2009|h
 Cheryl Cole|Parachute|2009|p
 Alexandra Burke|Hallelujah|2009|p
-N-Dubz|I Need You|2009|s
+N-Dubz|I Need You|2009|h
 Leona Lewis|Happy|2009|p
 Robbie Williams|Bodies|2009|p
 Little Boots|Remedy|2009|p
-Ironik|Tiny Dancer (Hold Me Closer)|2009|s
+Ironik|Tiny Dancer (Hold Me Closer)|2009|h
 Jessie J|Do It Like a Dude|2010|p
 Eliza Doolittle|Pack Up|2010|p
 Ellie Goulding|Your Song|2010|p
@@ -1383,35 +1383,35 @@ Coldplay|Christmas Lights|2010|r|x
 Katy B|Katy on a Mission|2010|d
 DJ Fresh|Gold Dust|2010|d
 Example|Kickstarts|2010|d
-Roll Deep|Good Times|2010|d
+Roll Deep|Good Times|2010|h
 Example|Won't Go Quietly|2010|d
 Pendulum|Watercolour|2010|d
-Tinie Tempah|Invincible|2010|s
-Tinie Tempah|Frisky|2010|s
-Aggro Santos|Candy|2010|s
+Tinie Tempah|Invincible|2010|h
+Tinie Tempah|Frisky|2010|h
+Aggro Santos|Candy|2010|h
 The Saturdays|Higher|2010|p
 Olly Murs|Thinking of Me|2010|p
 JLS|Love You More|2010|p
 Cheryl Cole|Promise This|2010|p
 Robbie Williams & Gary Barlow|Shame|2010|p
 JLS|The Club Is Alive|2010|p
-Dizzee Rascal|Dirtee Disco|2010|s
+Dizzee Rascal|Dirtee Disco|2010|h
 Plan B|Stay Too Long|2010|s
 Coldplay ; Rihanna|Princess of China|2011|r
 Noah and the Whale|L.I.F.E.G.O.E.S.O.N.|2011|r
 Calvin Harris|Bounce|2011|d
 Chase & Status|Blind Faith|2011|d
 Example|Stay Awake|2011|d
-Dappy|No Regrets|2011|s
+Dappy|No Regrets|2011|h
 Emeli Sandé|Heaven|2011|s
-Wretch 32|Don't Go|2011|s
+Wretch 32|Don't Go|2011|h
 Taio Cruz|Higher|2011|s
-Wretch 32|Unorthodox|2011|s
+Wretch 32|Unorthodox|2011|h
 Olly Murs|Heart Skips a Beat|2011|p
-Rizzle Kicks|Mama Do the Hump|2011|p
+Rizzle Kicks|Mama Do the Hump|2011|h
 Birdy|Skinny Love|2011|p
 Pixie Lott|All About Tonight|2011|p
-Rizzle Kicks|Down with the Trumpets|2011|p
+Rizzle Kicks|Down with the Trumpets|2011|h
 JLS|She Makes Me Wanna|2011|p
 Jessie J|Nobody's Perfect|2011|p
 Cher Lloyd|Swagger Jagger|2011|p
@@ -1434,7 +1434,7 @@ Calvin Harris|We'll Be Coming Back|2012|d
 Rudimental|Not Giving In|2012|d
 Emeli Sandé|Read All About It Pt 3|2012|s
 Rita Ora|How We Do (Party)|2012|s
-Wiley|Heatwave|2012|s
+Wiley|Heatwave|2012|h
 Emeli Sandé|Clown|2012|s
 Paloma Faith|Picking Up the Pieces|2012|s
 Tulisa|Young|2012|p
@@ -1483,7 +1483,7 @@ Rita Ora|I Will Never Let You Down|2014|s
 Fuse ODG|Dangerous Love|2014|s
 Labrinth|Jealous|2014|s
 Fuse ODG|Million Pound Girl (Badder Than Bad)|2014|s
-Professor Green|Lullaby|2014|s
+Professor Green|Lullaby|2014|h
 Jessie J|Bang Bang|2014|p
 Ed Sheeran|Photograph|2014|p
 Ed Sheeran|Don't|2014|p
@@ -1513,7 +1513,7 @@ Rudimental|Lay It All on Me|2015|d
 Naughty Boy|Runnin' (Lose It All)|2015|d
 MNEK ; Zara Larsson|Never Forget You|2015|s
 99 Souls|Girl Is Mine (Destiny's Child & Brandy)|2015|s
-WSTRN|In2|2015|s
+WSTRN|In2|2015|h
 Craig David ; Big Narstie|When the Bassline Drops|2015|s
 Philip George|Wish You Were Mine|2015|d
 Snakehips|All My Friends|2015|d
@@ -1538,7 +1538,7 @@ Calvin Harris|This Is What You Came For|2016|d
 Clean Bandit|Tears|2016|d
 Calvin Harris|My Way|2016|d
 Sigala|Say You Do|2016|d
-Tinie Tempah|Girls Like|2016|s
+Tinie Tempah|Girls Like|2016|h
 JP Cooper|September Song|2016|s
 Ellie Goulding|Still Falling for You|2016|p
 Louis Tomlinson ; Steve Aoki|Just Hold On|2016|p
@@ -1556,14 +1556,14 @@ James Hype|More Than Friends|2017|d
 Rita Ora|Anywhere|2017|s
 Rita Ora|Your Song|2017|s
 Rag'n'Bone Man|Skin|2017|s
-Big Shaq|Man's Not Hot|2017|s
-Yungen|Bestie|2017|s
-Ramz|Barking|2017|s
+Big Shaq|Man's Not Hot|2017|h
+Yungen|Bestie|2017|h
+Ramz|Barking|2017|h
 Mabel|Finders Keepers|2017|p
 Zayn|Dusk Till Dawn|2017|p
 Anne-Marie|Ciao Adios|2017|p
-Stefflon Don ; French Montana|Hurtin' Me|2017|s
-Not3s|My Lover|2017|s
+Stefflon Don ; French Montana|Hurtin' Me|2017|h
+Not3s|My Lover|2017|h
 Craig David|I Know You|2017|s
 Dua Lipa|Be the One|2017|p
 Little Mix|No More Sad Songs|2017|p
@@ -1578,10 +1578,10 @@ Jess Glynne|Thursday|2018|p
 Sigala ; Paloma Faith|Lullaby|2018|d
 Jonas Blue|Rise|2018|d
 Years & Years|If You're Over Me|2018|d
-Dave|Funky Friday|2018|s
+Dave|Funky Friday|2018|h
 Mark Ronson|Nothing Breaks Like a Heart|2018|s
 Rita Ora|Let You Love Me|2018|s
-Cadet ; Deno Driz|Advice|2018|s
+Cadet ; Deno Driz|Advice|2018|h
 Jess Glynne|I'll Be There|2018|p
 Little Mix|Woman Like Me|2018|p
 Liam Payne|For You (Fifty Shades Freed)|2018|p
@@ -1601,24 +1601,24 @@ Jax Jones|This Is Real|2019|d
 Jax Jones|All Day and Night|2019|d
 Endor|Pump It Up|2019|d
 Riton ; Oliver Heldens|Turn Me On|2019|d
-Stormzy|Own It|2019|s
-Young T & Bugsey|Don't Rush|2019|s
-Young T & Bugsey|Strike a Pose|2019|s
-NSG|Options|2019|s
-Russ ; Tion Wayne|Keisha & Becky|2019|s
+Stormzy|Own It|2019|h
+Young T & Bugsey|Don't Rush|2019|h
+Young T & Bugsey|Strike a Pose|2019|h
+NSG|Options|2019|h
+Russ ; Tion Wayne|Keisha & Becky|2019|h
 Ed Sheeran|Beautiful People|2019|p
 Sam Smith ; Normani|Dancing with a Stranger|2019|p
 Ed Sheeran|South of the Border|2019|p
 Harry Styles|Falling|2019|p
 Mabel|Mad Love|2019|p
-Aitch|Taste (Make It Shake)|2019|s
+Aitch|Taste (Make It Shake)|2019|h
 Sam Smith|How Do You Sleep|2019|p
-Wiley|Boasty|2019|s
+Wiley|Boasty|2019|h
 Ed Sheeran|Take Me Back to London|2019|p
 Harry Styles|Lights Up|2019|p
 Dua Lipa|Break My Heart|2020|p
-KSI|Really Love|2020|p
-Wes Nelson ; Hardy Caprio|See Nobody|2020|p
+KSI|Really Love|2020|h
+Wes Nelson ; Hardy Caprio|See Nobody|2020|h
 Little Mix|Break Up Song|2020|p
 Ed Sheeran|Afterglow|2020|p
 Joel Corry|Lonely|2020|d
@@ -1627,9 +1627,9 @@ Paul Woolford ; Diplo|Looking for Me|2020|d
 220 Kid ; Gracey|Don't Need Love|2020|d
 Clean Bandit|Tick Tock|2020|d
 Sigala ; James Arthur|Lasting Lover|2020|d
-Aitch|Rain|2020|s
-AJ Tracey ; Mabel|West Ten|2020|s
-Tion Wayne|I Dunno|2020|s
+Aitch|Rain|2020|h
+AJ Tracey ; Mabel|West Ten|2020|h
+Tion Wayne|I Dunno|2020|h
 Mabel|Boyfriend|2020|p
 Little Mix|Confetti|2020|p
 Sam Smith|Diamonds|2020|p
@@ -1642,19 +1642,19 @@ Coldplay ; BTS|My Universe|2021|r
 Becky Hill ; Topic|My Heart Goes (LA Di Da)|2021|d
 Riton|Friday|2021|d
 Joel Corry|Out Out|2021|d
-D-Block Europe|Overseas|2021|s
-Dave|Clash|2021|s
-A1 & J1|Latest Trends|2021|s
+D-Block Europe|Overseas|2021|h
+Dave|Clash|2021|h
+A1 & J1|Latest Trends|2021|h
 Nathan Evans|Wellerman|2021|p
 Mimi Webb|Good Without|2021|p
 Ed Sheeran|Overpass Graffiti|2021|p
 Majestic & Boney M|Rasputin|2021|d
 Anne-Marie ; Little Mix|Kiss My (Uh Oh)|2021|p
-KSI|Holiday|2021|p
+KSI|Holiday|2021|h
 Adele|I Drink Wine|2021|p
-Central Cee|Commitment Issues|2021|s
-ArrDee|Oliver Twist|2021|s
-Dave|Verdansk|2021|s
+Central Cee|Commitment Issues|2021|h
+ArrDee|Oliver Twist|2021|h
+Dave|Verdansk|2021|h
 Ed Sheeran|Visiting Hours|2021|p
 George Ezra|Green Green Grass|2022|p
 Sam Smith ; Kim Petras|Unholy|2022|p
@@ -1662,17 +1662,17 @@ Anne-Marie ; Aitch|Psycho|2022|p
 George Ezra|Anyone for You|2022|p
 Jax Jones|Where Did You Go|2022|d
 Nathan Dawe|21 Reasons|2022|d
-Bad Boy Chiller Crew|BMW|2022|d
+Bad Boy Chiller Crew|BMW|2022|h
 James Hype|Ferrari|2022|d
-Tion Wayne & La Roux|IFTK|2022|s
-Central Cee|Let Go|2022|s
+Tion Wayne & La Roux|IFTK|2022|h
+Central Cee|Let Go|2022|h
 Mimi Webb|House on Fire|2022|p
 Lewis Capaldi|Pointless|2022|p
 Ed Sheeran|2step|2022|p
 Sigala ; Talia Mar|Stay the Night|2022|d
-KSI|Not Over Yet|2022|p
+KSI|Not Over Yet|2022|h
 Elton John ; Britney Spears|Hold Me Closer|2022|p
-Aitch ; Ed Sheeran|My G|2022|s
+Aitch ; Ed Sheeran|My G|2022|h
 Ed Sheeran|Celestial|2022|p
 Ed Sheeran|The Joker and the Queen|2022|p
 Lewis Capaldi|Wish You the Best|2023|p
@@ -1682,8 +1682,8 @@ Fred again..|Adore U|2023|d
 Switch Disco ; Ella Henderson|React|2023|d
 Billy Gillies|DNA (Loving You)|2023|d
 Hannah Laing ; Roro|Good Love|2023|d
-J Hus|Who Told You|2023|s
-Strandz|Us Against the World|2023|s
+J Hus|Who Told You|2023|h
+Strandz|Us Against the World|2023|h
 Rudimental|Dancing Is Healing|2023|d
 Calvin Harris ; Sam Smith|Desire|2023|d
 Sam Ryder|You're Christmas to Me|2023|p|x
@@ -1691,16 +1691,16 @@ Charli xcx|Guess|2024|p
 Artemas|I Like the Way You Kiss Me|2024|p
 Chrystal|The Days|2024|d
 BL3SS|Kisses|2024|d
-Jordan Adetunji|Kehlani|2024|s
-Central Cee|BAND4BAND|2024|s
+Jordan Adetunji|Kehlani|2024|h
+Central Cee|BAND4BAND|2024|h
 Ella Henderson|Alibi|2024|p
 Dua Lipa|Illusion|2024|p
-KSI|Thick of It|2024|p
+KSI|Thick of It|2024|h
 Tom Grennan|It Can't Be Christmas|2024|p|x
 Lola Young|One Thing|2025|p
 Sleep Token|Emergence|2025|r
 Fred again..|Victory Lap|2025|d
-Central Cee ; Dave|CRG|2025|s
+Central Cee ; Dave|CRG|2025|h
 Mark Ronson ; RAYE|Suzanne|2025|s
 Skye Newman|Hairdresser|2025|p
 Slade|Merry Xmas Everybody|1973|r|x
@@ -1773,7 +1773,11 @@ Radiohead|Fake Plastic Trees|1995|r
 Keane|Bedshaped|2004|r
 Coldplay|Sparks|2000|r
 Muse|Hysteria|2003|r
-Snow Patrol|Open Your Eyes|2006|r`.split('\n').map((l,id)=>{const [a,t,y,g,x]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g,xmas:!!x}});
+Snow Patrol|Open Your Eyes|2006|r
+Stereo MC's|Connected|1992|h
+Monie Love|It's a Shame (My Sister)|1990|h
+Derek B|Bad Young Brother|1988|h
+The Streets|Blinded by the Lights|2004|h`.split('\n').map((l,id)=>{const [a,t,y,g,x]=l.split('|'),who=a.split(' ; ');return{id,a:who.join(' & '),who,t,y:+y,g,xmas:!!x}});
 /* Other names people may search for */
 const ALSO={"I'm Gonna Be (500 Miles)":['500 miles'],"If You Tolerate This Your Children Will Be Next":['if you tolerate this'],"Running Up That Hill":['a deal with god'],"5, 6, 7, 8":['5678'],"Sweet Dreams (Are Made of This)":['sweet dreams'],
 "Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Boy's a liar":['boys a liar pt 2'],"Florence + The Machine":['florence','florence and the machine'],"Noel Gallagher's High Flying Birds":['noel gallagher'],"Bring Me the Horizon":['bmth'],"Mumford & Sons":['mumford'],"Fred again..":['fred'],"Blinded by Your Grace, Pt. 2":['blinded by your grace'],"Marea (We've Lost Dancing)":['weve lost dancing'],"When the Going Gets Tough, the Tough Get Going":['when the going gets tough'],"The Shapeshifters":['shapeshifters'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
@@ -1858,7 +1862,7 @@ function create(){
   peer.on('error',e=>{if(phase!=='setup')return;peer.destroy();reset();if(e.type==='unavailable-id')return create();$('hErr').textContent='Couldn’t reach the game server. Check your connection and try again.'})}
 function lobby(){
   phase='lobby';round=0;P.forEach(p=>{p.score=p.base=0;Object.assign(p,blank())});
-  const link=base().split('?')[0]+'?v=8#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
+  const link=base().split('?')[0]+'?v=9#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
   $('url').textContent=base().replace(/^https?:\/\//,'');$('code').textContent=code;$('joinAt').textContent='Join code '+code;
   makeDeck();prep();show('lobby');players();tellAll()}
 function makeDeck(){
@@ -1976,7 +1980,7 @@ window.rewindLocal=deliver=>{const c={open:true,local:true,close(){c.open=false}
   return{get open(){return c.open},close:c.close,send:m=>{const x=copy(m);setTimeout(()=>heard(c,x))}}};
 const meButtons=on=>document.querySelectorAll('.me').forEach(b=>b.textContent=on?'Stop playing':'Play too');
 function sitDown(){
-  const d=el('div'),f=el('iframe');d.id='seat';f.title='Your guesses';f.src=location.href.split(/[?#]/)[0]+'?v=8#'+code;d.append(f);$('host').append(d);document.body.classList.add('seated');meButtons(true)}
+  const d=el('div'),f=el('iframe');d.id='seat';f.title='Your guesses';f.src=location.href.split(/[?#]/)[0]+'?v=9#'+code;d.append(f);$('host').append(d);document.body.classList.add('seated');meButtons(true)}
 function standUp(){
   $('seat')?.remove();document.body.classList.remove('seated');meButtons(false);
   for(const p of [...P.values()])if(p.conn?.local){p.conn.close();P.delete(p.pid)}
