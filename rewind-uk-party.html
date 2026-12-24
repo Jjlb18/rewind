@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewind UK party</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#ffd21f;--ink:#14142b;--blue:#1d3fd1;--red:#f0304f;--paper:#fffdf3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--sun);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,64px)}h2{font-size:clamp(26px,4vw,44px);overflow-wrap:anywhere}p{margin:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button,select,input{min-height:52px;border:3px solid var(--ink);border-radius:12px;padding:8px 18px;background:#fff}
+button{cursor:pointer;font-weight:800;background:var(--paper)}button:hover:not(:disabled){background:#fff0a8}button:disabled{opacity:.5;cursor:default}
+select{padding-inline:10px;width:100%}
+.hot{background:var(--red);color:#fff;font-size:21px;min-height:62px}.hot:hover:not(:disabled){background:#cf1c3a}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+label{font-weight:600;display:grid;gap:4px}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 40px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start;margin-top:28px}
+.stack{display:grid;gap:16px;align-content:start}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row>label{flex:1 1 135px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:22px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}header b{font-size:20px}
+.err{font-weight:600}.err:empty{display:none}
+#qr{width:min(100%,360px);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px}#qr svg{display:block;width:100%;height:auto}
+#code{font-size:clamp(44px,7vw,76px);letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips button{background:var(--blue);color:#fff;min-height:46px;padding:4px 16px}.chips button:hover{background:var(--red)}.off{opacity:.45}
+#tape{width:min(100%,560px);display:block;margin:auto}
+.reel{transform-box:fill-box;transform-origin:center;animation:spin 2.6s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+#clock{font-size:clamp(90px,17vw,190px);line-height:1;font-variant-numeric:tabular-nums}
+.meter{height:26px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}.meter div{height:100%;width:100%;background:var(--red)}
+#rows{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:66vh;overflow:auto}
+#rows li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 14px}
+#rows li:first-child{background:#fff;box-shadow:inset 0 0 0 3px var(--red)}
+#rows b{overflow-wrap:anywhere}#rows .pts{font-weight:800;text-align:right}#rows .pts small{display:block;font-weight:600;color:var(--blue)}
+.ans{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ans button{min-height:36px;padding:2px 12px;font-size:15px;font-weight:600;border-width:2px;background:var(--ink);color:#fff;text-align:left;overflow-wrap:anywhere}.ans button[aria-pressed=true]{background:var(--blue)}.ans button:hover{background:var(--red)}
+#cover{width:170px;height:170px;border:3px solid var(--ink);border-radius:12px}
+a{color:var(--blue);font-weight:600}
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:36px auto 24px;text-align:center}
+#podium div div{border:3px solid var(--ink);border-radius:14px 14px 0 0;color:#fff;padding-top:14px;font:48px "Bowlby One",Impact,sans-serif}#podium b{display:block;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
+#phone .wrap{max-width:480px}#phone input{width:100%;min-height:58px;font-size:20px}#phone .hot{width:100%}
+#pcard{text-align:center;min-height:60vh;display:grid;align-content:center;gap:14px}
+.full{color:#fff}.good{background:var(--blue)}.bad{background:var(--ink)}.full a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+<!-- big screen -->
+<div id="host"><div class="wrap">
+  <header id="bar" hidden><b>Rewind UK</b><b id="mid"></b><b id="joinAt"></b></header>
+
+  <section id="setup">
+    <h1>Rewind UK party</h1>
+    <div class="two">
+      <div class="panel stack">
+        <h2>Host a game</h2>
+        <p>This screen plays the music. Everyone else scans a code and types the song and artist on their phone.</p>
+        <div class="row">
+          <label>Songs<select id="oN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+          <label>Answer time (s)<select id="oT"><option>15</option><option selected>20</option><option>30</option></select></label>
+          <label>Years<select id="oE"><option value="all">1980 to 2000</option><option value="80">1980s</option><option value="90">1990 to 2000</option></select></label>
+        </div>
+        <label id="addrBox" hidden>Web address of this page<input id="addr" type="url" placeholder="https://name.github.io/rewind/"><span style="font-weight:400">You opened this as a file on your computer, which phones can’t reach. Put the file online, then open it there, or paste its address here.</span></label>
+        <button id="create" class="hot">Create game</button><p id="hErr" class="err" role="alert"></p>
+      </div>
+      <form id="codeForm" class="panel stack"><h2>Join a game</h2><label>Game code<input id="codeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Join</button></form>
+    </div>
+  </section>
+
+  <section id="lobby" hidden>
+    <div class="two">
+      <div class="stack"><h2>Scan to join</h2><div id="qr"></div><p>or open <b id="url" style="overflow-wrap:anywhere"></b> and enter</p><div id="code" class="big"></div></div>
+      <div class="stack"><h2 id="pc">Waiting for players</h2><ul id="chips" class="chips"></ul><p id="kickTip" hidden>Click a name to remove it.</p><button id="begin" class="hot" disabled>Start game</button><p id="lErr" class="err" role="status"></p></div>
+    </div>
+  </section>
+
+  <section id="ask" hidden>
+    <div class="two" style="align-items:center">
+      <svg id="tape" viewBox="0 0 560 356" role="img" aria-label="A cassette tape playing">
+        <rect x="4" y="4" width="552" height="348" rx="26" fill="#1d3fd1" stroke="#14142b" stroke-width="8"/><rect x="38" y="34" width="484" height="222" rx="14" fill="#fffdf3" stroke="#14142b" stroke-width="5"/>
+        <path d="M40 190h480v18H40z" fill="#f0304f"/><path d="M40 208h480v18H40z" fill="#ffd21f"/>
+        <text id="tl" x="280" y="92" text-anchor="middle" font-family="'Bowlby One',Impact,sans-serif" font-size="34" fill="#14142b"></text>
+        <rect x="118" y="124" width="324" height="104" rx="52" fill="#14142b"/><g fill="#6b3a24"><circle cx="176" cy="176" r="44"/><circle cx="384" cy="176" r="34"/></g><rect x="232" y="142" width="96" height="68" rx="6" fill="#33365c"/>
+        <g class="reel"><circle cx="176" cy="176" r="25" fill="#fff"/><path d="M176 153v13M176 186v13M153 176h13M186 176h13" stroke="#14142b" stroke-width="7"/></g><g class="reel"><circle cx="384" cy="176" r="25" fill="#fff"/><path d="M384 153v13M384 186v13M361 176h13M394 176h13" stroke="#14142b" stroke-width="7"/></g>
+        <path d="M112 350l22-68h292l22 68z" fill="#ffd21f" stroke="#14142b" stroke-width="6"/><g fill="#14142b"><circle cx="176" cy="320" r="11"/><circle cx="384" cy="320" r="11"/></g>
+      </svg>
+      <div class="stack" style="text-align:center"><p id="cue" class="big" style="font-size:28px"></p><div id="clock" class="big"></div><div class="meter"><div id="fill"></div></div><h2 id="got"></h2><div class="row" style="justify-content:center"><button id="endRound">Show answer now</button></div></div>
+    </div>
+  </section>
+
+  <section id="reveal" hidden>
+    <div class="two">
+      <div class="stack"><p>It was</p><h2 id="rT"></h2><p id="rA" style="font-size:24px;font-weight:600"></p><img id="cover" alt=""><a id="buy" target="_blank" rel="noopener"></a><div class="row"><button id="next" class="hot"></button><button id="finish">End game</button></div><p id="rErr" class="err" role="status"></p></div>
+      <div class="stack"><h2>Scores</h2><p>Blue answers count. Click an answer to change the ruling.</p><ol id="rows"></ol></div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <h1 style="text-align:center;margin-top:28px">And the winner is…</h1><div id="podium"></div><p id="rest" style="text-align:center"></p>
+    <div class="row" style="justify-content:center;margin-top:24px"><button id="again" class="hot">Play again</button></div>
+  </section>
+  <p style="margin-top:30px" class="row"><label style="display:flex;flex:none;gap:10px;align-items:center">Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".8" style="min-height:0;padding:0;width:140px;accent-color:var(--blue)"></label></p>
+</div></div>
+
+<!-- phones -->
+<div id="phone" hidden><div class="wrap">
+  <header><b id="pName">Rewind UK</b><b id="pScore"></b></header>
+  <form id="nameForm" class="stack" style="margin-top:28px"><h2>Join the game</h2><label>Your name<input id="nick" maxlength="16" autocomplete="off" required></label><button class="hot">Join</button></form>
+  <form id="ansForm" class="stack" style="margin-top:20px" hidden><div class="meter"><div id="pFill"></div></div><h2 id="pQ"></h2>
+    <label>Song title<input id="aS" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><label>Artist<input id="aA" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></label><button class="hot">Lock it in</button></form>
+  <div id="pcard" hidden><h2 id="pBig"></h2><p id="pSmall" style="font-size:20px"></p></div>
+  <p id="pErr" class="err" role="status" style="margin-top:14px"></p>
+</div></div>
+<audio id="au" preload="auto"></audio>
+
+<script>
+{
+/* Add songs here: Artist|Title|Year */
+const SONGS=`Wham!|Wake Me Up Before You Go-Go|1984
+Wham!|Last Christmas|1984
+Wham!|Club Tropicana|1983
+Wham!|Freedom|1984
+Wham!|I'm Your Man|1985
+George Michael|Careless Whisper|1984
+George Michael|Faith|1987
+Queen|Another One Bites the Dust|1980
+Queen|I Want to Break Free|1984
+Queen|Radio Ga Ga|1984
+Queen|A Kind of Magic|1986
+Queen|I Want It All|1989
+Queen & David Bowie|Under Pressure|1981
+David Bowie|Ashes to Ashes|1980
+David Bowie|Let's Dance|1983
+David Bowie|Modern Love|1983
+David Bowie|China Girl|1983
+Duran Duran|Rio|1982
+Duran Duran|Hungry Like the Wolf|1982
+Duran Duran|Girls on Film|1981
+Duran Duran|The Reflex|1984
+Duran Duran|Save a Prayer|1982
+Duran Duran|A View to a Kill|1985
+Spandau Ballet|True|1983
+Spandau Ballet|Gold|1983
+Culture Club|Karma Chameleon|1983
+Culture Club|Do You Really Want to Hurt Me|1982
+Eurythmics|Sweet Dreams (Are Made of This)|1983
+Eurythmics|Here Comes the Rain Again|1984
+Eurythmics|There Must Be an Angel (Playing with My Heart)|1985
+The Human League|Don't You Want Me|1981
+The Human League|(Keep Feeling) Fascination|1983
+The Human League|Human|1986
+Soft Cell|Tainted Love|1981
+Depeche Mode|Just Can't Get Enough|1981
+Depeche Mode|Everything Counts|1983
+Depeche Mode|People Are People|1984
+Depeche Mode|Never Let Me Down Again|1987
+Depeche Mode|Personal Jesus|1989
+New Order|Blue Monday|1983
+New Order|Bizarre Love Triangle|1986
+New Order|True Faith|1987
+Joy Division|Love Will Tear Us Apart|1980
+The Cure|Just Like Heaven|1987
+The Cure|Close to Me|1985
+The Cure|In Between Days|1985
+The Cure|Lovesong|1989
+The Cure|Lullaby|1989
+The Smiths|This Charming Man|1983
+The Smiths|How Soon Is Now?|1985
+The Smiths|Heaven Knows I'm Miserable Now|1984
+The Smiths|Panic|1986
+Tears for Fears|Shout|1984
+Tears for Fears|Everybody Wants to Rule the World|1985
+Tears for Fears|Mad World|1982
+Tears for Fears|Head Over Heels|1985
+Tears for Fears|Sowing the Seeds of Love|1989
+Pet Shop Boys|West End Girls|1985
+Pet Shop Boys|It's a Sin|1987
+Pet Shop Boys|Always on My Mind|1987
+Pet Shop Boys|Heart|1988
+Frankie Goes to Hollywood|Relax|1983
+Frankie Goes to Hollywood|Two Tribes|1984
+Frankie Goes to Hollywood|The Power of Love|1984
+Kate Bush|Running Up That Hill|1985
+Kate Bush|Cloudbusting|1985
+Kate Bush|Babooshka|1980
+Phil Collins|In the Air Tonight|1981
+Phil Collins|Sussudio|1985
+Phil Collins|Against All Odds|1984
+Phil Collins|Another Day in Paradise|1989
+Genesis|Invisible Touch|1986
+Genesis|Land of Confusion|1986
+Peter Gabriel|Sledgehammer|1986
+Dire Straits|Money for Nothing|1985
+Dire Straits|Walk of Life|1985
+Dire Straits|Romeo and Juliet|1981
+The Police|Don't Stand So Close to Me|1980
+The Police|Every Breath You Take|1983
+The Police|Every Little Thing She Does Is Magic|1981
+Madness|Our House|1982
+Madness|It Must Be Love|1981
+Madness|Baggy Trousers|1980
+Madness|House of Fun|1982
+The Specials|Ghost Town|1981
+Dexys Midnight Runners|Come On Eileen|1982
+Dexys Midnight Runners|Geno|1980
+Adam & The Ants|Stand and Deliver|1981
+Adam & The Ants|Prince Charming|1981
+Adam Ant|Goody Two Shoes|1982
+Ultravox|Vienna|1981
+Ultravox|Dancing with Tears in My Eyes|1984
+Orchestral Manoeuvres in the Dark|Enola Gay|1980
+Orchestral Manoeuvres in the Dark|Souvenir|1981
+Orchestral Manoeuvres in the Dark|If You Leave|1986
+Yazoo|Only You|1982
+Yazoo|Don't Go|1982
+Erasure|A Little Respect|1988
+Erasure|Sometimes|1986
+Bronski Beat|Smalltown Boy|1984
+The Communards|Don't Leave Me This Way|1986
+Simple Minds|Don't You (Forget About Me)|1985
+Simple Minds|Alive and Kicking|1985
+Simply Red|Holding Back the Years|1985
+Rick Astley|Never Gonna Give You Up|1987
+Rick Astley|Together Forever|1988
+Bananarama|Venus|1986
+Bananarama|Cruel Summer|1983
+Kim Wilde|Kids in America|1981
+Kim Wilde|You Keep Me Hangin' On|1986
+Bonnie Tyler|Total Eclipse of the Heart|1983
+Bonnie Tyler|Holding Out for a Hero|1984
+Billy Idol|White Wedding|1982
+Billy Idol|Rebel Yell|1983
+The Clash|Should I Stay or Should I Go|1982
+The Clash|Rock the Casbah|1982
+Elton John|I'm Still Standing|1983
+Elton John|I Guess That's Why They Call It the Blues|1983
+Elton John|Nikita|1985
+Iron Maiden|Run to the Hills|1982
+Iron Maiden|The Number of the Beast|1982
+Motörhead|Ace of Spades|1980
+Def Leppard|Pour Some Sugar on Me|1987
+Def Leppard|Photograph|1983
+Whitesnake|Is This Love|1987
+Talk Talk|It's My Life|1984
+Talk Talk|Life's What You Make It|1985
+A Flock of Seagulls|I Ran (So Far Away)|1982
+Thompson Twins|Hold Me Now|1983
+Howard Jones|What Is Love?|1983
+Howard Jones|Things Can Only Get Better|1985
+Nik Kershaw|Wouldn't It Be Good|1984
+Nik Kershaw|The Riddle|1984
+Paul Young|Wherever I Lay My Hat|1983
+Level 42|Lessons in Love|1986
+Go West|We Close Our Eyes|1985
+T'Pau|China in Your Hand|1987
+Fine Young Cannibals|Good Thing|1989
+The Stone Roses|She Bangs the Drums|1989
+The Stone Roses|Fools Gold|1989
+Soul II Soul|Back to Life|1989
+The Proclaimers|I'm Gonna Be (500 Miles)|1988
+Deacon Blue|Real Gone Kid|1988
+UB40|Red Red Wine|1983
+Musical Youth|Pass the Dutchie|1982
+Kajagoogoo|Too Shy|1983
+Dead or Alive|You Spin Me Round (Like a Record)|1984
+Visage|Fade to Grey|1980
+Robert Palmer|Addicted to Love|1986
+Steve Winwood|Higher Love|1986
+John Lennon|(Just Like) Starting Over|1980
+John Lennon|Woman|1981
+The Rolling Stones|Start Me Up|1981
+Cutting Crew|(I Just) Died in Your Arms|1986
+Sade|Smooth Operator|1984
+Sade|Your Love Is King|1984
+Swing Out Sister|Breakout|1986
+Modern English|I Melt with You|1982
+Echo & The Bunnymen|The Killing Moon|1984
+The Jam|Town Called Malice|1982
+The Jam|Going Underground|1980
+Shakin' Stevens|Merry Christmas Everyone|1985
+Big Country|In a Big Country|1983
+The Housemartins|Happy Hour|1986
+Johnny Hates Jazz|Shattered Dreams|1987
+ABC|The Look of Love|1982
+Heaven 17|Temptation|1983
+Asia|Heat of the Moment|1982
+Yes|Owner of a Lonely Heart|1983
+Depeche Mode|Enjoy the Silence|1990
+George Michael|Freedom! '90|1990
+George Michael|Fastlove|1996
+George Michael|Jesus to a Child|1996
+Elton John|Sacrifice|1989
+Elton John|Can You Feel the Love Tonight|1994
+Queen|Innuendo|1991
+Queen|The Show Must Go On|1991
+Pet Shop Boys|Go West|1993
+Pet Shop Boys|Being Boring|1990
+Duran Duran|Ordinary World|1993
+The Cure|Friday I'm in Love|1992
+Erasure|Always|1994
+New Order|Regret|1993
+Iron Maiden|Fear of the Dark|1992
+Oasis|Supersonic|1994
+Oasis|Live Forever|1994
+Oasis|Cigarettes & Alcohol|1994
+Oasis|Some Might Say|1995
+Oasis|Roll with It|1995
+Oasis|Wonderwall|1995
+Oasis|Don't Look Back in Anger|1996
+Oasis|D'You Know What I Mean?|1997
+Oasis|Stand by Me|1997
+Oasis|Go Let It Out|2000
+Blur|There's No Other Way|1991
+Blur|Girls & Boys|1994
+Blur|Parklife|1994
+Blur|Country House|1995
+Blur|The Universal|1995
+Blur|Beetlebum|1997
+Blur|Song 2|1997
+Blur|Tender|1999
+Blur|Coffee & TV|1999
+Pulp|Common People|1995
+Pulp|Disco 2000|1995
+Pulp|Do You Remember the First Time?|1994
+Suede|Animal Nitrate|1993
+Suede|Trash|1996
+Suede|Beautiful Ones|1996
+Supergrass|Alright|1995
+Supergrass|Pumping on Your Stereo|1999
+Elastica|Connection|1994
+The Verve|Bitter Sweet Symphony|1997
+The Verve|The Drugs Don't Work|1997
+The Verve|Lucky Man|1997
+Radiohead|Creep|1992
+Radiohead|High and Dry|1995
+Radiohead|Street Spirit (Fade Out)|1996
+Radiohead|Paranoid Android|1997
+Radiohead|Karma Police|1997
+Radiohead|No Surprises|1998
+Manic Street Preachers|A Design for Life|1996
+Manic Street Preachers|If You Tolerate This Your Children Will Be Next|1998
+Stereophonics|The Bartender and the Thief|1998
+Stereophonics|Pick a Part That's New|1999
+Travis|Why Does It Always Rain on Me?|1999
+Travis|Driftwood|1999
+Coldplay|Yellow|2000
+Coldplay|Trouble|2000
+Muse|Muscle Museum|1999
+Placebo|Nancy Boy|1997
+Placebo|Pure Morning|1998
+James|Sit Down|1991
+James|Laid|1993
+The La's|There She Goes|1990
+Happy Mondays|Step On|1990
+Happy Mondays|Kinky Afro|1990
+The Charlatans|The Only One I Know|1990
+Primal Scream|Loaded|1990
+Primal Scream|Movin' On Up|1991
+Primal Scream|Rocks|1994
+Ocean Colour Scene|The Riverboat Song|1996
+Ocean Colour Scene|The Day We Caught the Train|1996
+Paul Weller|You Do Something to Me|1995
+Cast|Walkaway|1996
+Kula Shaker|Tattva|1996
+Sleeper|Inbetweener|1995
+Embrace|Come Back to What You Know|1998
+Space|Female of the Species|1996
+The Lightning Seeds|Lucky You|1994
+The Lightning Seeds|Pure|1989
+Dodgy|Good Enough|1996
+Babybird|You're Gorgeous|1996
+White Town|Your Woman|1997
+Chumbawamba|Tubthumping|1997
+EMF|Unbelievable|1990
+Jesus Jones|Right Here, Right Now|1990
+Bush|Glycerine|1995
+Skunk Anansie|Hedonism (Just Because You Feel Good)|1997
+Spice Girls|Wannabe|1996
+Spice Girls|Say You'll Be There|1996
+Spice Girls|2 Become 1|1996
+Spice Girls|Who Do You Think You Are|1997
+Spice Girls|Spice Up Your Life|1997
+Spice Girls|Stop|1998
+Spice Girls|Viva Forever|1998
+Geri Halliwell|Mi Chico Latino|1999
+Melanie C|Never Be the Same Again|2000
+Melanie C|I Turn to You|2000
+Take That|Pray|1993
+Take That|Relight My Fire|1993
+Take That|Back for Good|1995
+Take That|Never Forget|1995
+Robbie Williams|Angels|1997
+Robbie Williams|Let Me Entertain You|1998
+Robbie Williams|Millennium|1998
+Robbie Williams|She's the One|1999
+Robbie Williams|Rock DJ|2000
+East 17|Stay Another Day|1994
+East 17|House of Love|1992
+All Saints|Never Ever|1997
+All Saints|Pure Shores|2000
+Eternal|I Wanna Be the Only One|1997
+Louise|Naked|1996
+Steps|Tragedy|1998
+Steps|5, 6, 7, 8|1997
+S Club 7|Bring It All Back|1999
+S Club 7|Reach|2000
+Five|Keep On Movin'|1999
+Billie Piper|Because We Want To|1998
+Sugababes|Overload|2000
+Atomic Kitten|Right Now|1999
+Craig David|7 Days|2000
+Craig David|Fill Me In|2000
+Gabrielle|Dreams|1993
+Gabrielle|Rise|2000
+Des'ree|You Gotta Be|1994
+Des'ree|Life|1998
+Mark Morrison|Return of the Mack|1996
+Seal|Crazy|1990
+Seal|Kiss from a Rose|1994
+Lisa Stansfield|All Around the World|1989
+M People|Moving On Up|1993
+M People|Search for the Hero|1995
+Simply Red|Stars|1991
+Simply Red|Fairground|1995
+Jamiroquai|Virtual Insanity|1996
+Jamiroquai|Cosmic Girl|1996
+Jamiroquai|Canned Heat|1999
+Brand New Heavies|Midnight at the Oasis|1994
+Annie Lennox|Why|1992
+Annie Lennox|Walking on Broken Glass|1992
+Annie Lennox|No More "I Love You's"|1995
+Sting|Fields of Gold|1993
+Sting|Shape of My Heart|1993
+Eric Clapton|Tears in Heaven|1992
+Eric Clapton|Change the World|1996
+Wet Wet Wet|Love Is All Around|1994
+Right Said Fred|I'm Too Sexy|1991
+The Beautiful South|A Little Time|1990
+The Beautiful South|Rotterdam (Or Anywhere)|1996
+The Beautiful South|Perfect 10|1998
+Texas|Say What You Want|1997
+Texas|Summer Son|1999
+Shakespears Sister|Stay|1992
+Dido|Here with Me|1999
+Dido|Thank You|1998
+Everything But the Girl|Missing|1994
+Massive Attack|Unfinished Sympathy|1991
+Massive Attack|Teardrop|1998
+Portishead|Glory Box|1994
+Portishead|Sour Times|1994
+Morcheeba|The Sea|1998
+Sneaker Pimps|6 Underground|1996
+The Prodigy|Out of Space|1992
+The Prodigy|No Good (Start the Dance)|1994
+The Prodigy|Firestarter|1996
+The Prodigy|Breathe|1996
+The Prodigy|Smack My Bitch Up|1997
+The Chemical Brothers|Block Rockin' Beats|1997
+The Chemical Brothers|Hey Boy Hey Girl|1999
+Fatboy Slim|The Rockafeller Skank|1998
+Fatboy Slim|Praise You|1999
+Fatboy Slim|Right Here, Right Now|1999
+Underworld|Born Slippy|1996
+Faithless|Insomnia|1995
+Faithless|God Is a DJ|1998
+Orbital|Halcyon|1992
+The KLF|3 a.m. Eternal|1991
+The KLF|Justified & Ancient|1991
+N-Trance|Set You Free|1994
+Baby D|Let Me Be Your Fantasy|1994
+Olive|You're Not Alone|1997
+Moloko|Sing It Back|1999
+Moloko|The Time Is Now|2000
+Basement Jaxx|Red Alert|1999
+Basement Jaxx|Rendez-Vu|1999
+Artful Dodger|Re-Rewind|1999
+Shanks & Bigfoot|Sweet Like Chocolate|1999
+Apollo 440|Stop the Rock|1999
+Lo Fidelity Allstars|Battle Flag|1998
+Cornershop|Brimful of Asha|1997
+Toploader|Dancing in the Moonlight|2000
+Sonique|It Feels So Good|1998
+David Gray|Babylon|2000`.split('\n').map((l,id)=>{const [a,t,y]=l.split('|');return{id,a,t,y:+y}});
+/* Other spellings that should count */
+const ALSO={"I'm Gonna Be (500 Miles)":['500 miles'],"If You Tolerate This Your Children Will Be Next":['if you tolerate this'],"Running Up That Hill":['a deal with god'],"5, 6, 7, 8":['5678'],"Sweet Dreams (Are Made of This)":['sweet dreams'],
+"Orchestral Manoeuvres in the Dark":['omd','orchestral maneuvers in the dark'],"Queen & David Bowie":['queen','david bowie','bowie'],"Frankie Goes to Hollywood":['frankie'],"Dexys Midnight Runners":['dexys'],"Manic Street Preachers":['manics','manic street'],"Echo & The Bunnymen":['bunnymen'],"David Bowie":['bowie'],"The Chemical Brothers":['chemical bros'],"Melanie C":['mel c'],"Spice Girls":['the spice girls'],"Billie Piper":['billie'],"Eric Clapton":['clapton'],"Paul Weller":['weller'],"The Rolling Stones":['stones']};
+
+const $=i=>document.getElementById(i),au=$('au'),PRE='rewind-uk-party-',sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('rewind-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('rewind-'+k,JSON.stringify(v))}catch{}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').trim().replace(/^the /,'').replace(/[^a-z0-9]/g,'');
+const bare=s=>norm(s.replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/ - .*/,'').trim());
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+
+/* ---- marking typed answers ---- */
+const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+const flat=s=>norm(s.toLowerCase().replace(/[a-z]+/g,w=>NUM[w]??w));
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function matches(typed,real){
+  const v=flat(typed);if(!v)return false;
+  return [real,real.replace(/\([^)]*\)/g,''),...(ALSO[real]||[])].some(r=>{const x=flat(r),n=x.length;if(!n)return false;
+    return dist(v,x)<=(n<5?0:n<9?1:n<15?2:3)||(n>=8&&v.startsWith(x))})}
+
+/* ---- finding clips ---- */
+let cbN=0;
+const jsonp=url=>new Promise((ok,no)=>{const cb='rewindCb'+(++cbN),s=document.createElement('script');
+  const end=f=>v=>{clearTimeout(t);s.remove();window[cb]=()=>{};f(v)};const t=setTimeout(()=>end(no)(Error('timeout')),8000);
+  window[cb]=end(ok);s.onerror=()=>end(no)(Error('blocked'));s.src=url+'&callback='+cb;document.head.append(s)});
+const SOURCES=[
+  async q=>(await jsonp('https://itunes.apple.com/search?country=GB&media=music&entity=song&limit=40&term='+q)).results.map(r=>({a:r.artistName,t:r.trackName,al:r.collectionName||'',clip:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','300x300'),link:r.trackViewUrl,shop:'Listen on Apple Music'})),
+  async q=>((await jsonp('https://api.deezer.com/search?output=jsonp&limit=40&q='+q)).data||[]).map(r=>({a:r.artist.name,t:r.title,al:r.album?.title||'',clip:r.preview,art:r.album?.cover_medium,link:r.link,shop:'Listen on Deezer'}))];
+const BAD=/karaoke|tribute|\blive\b|re-?record|instrumental|acoustic|\bdemo\b|remix|made famous|in the style/i,MEH=/\bmix\b|version|extended|\bedit\b|dub/i;
+const pick=(s,rs)=>rs.map((r,i)=>{if(!r.clip||!r.a||!r.t)return;const A=norm(r.a),B=norm(s.a);
+  if(!(A.includes(B)||(A.length>3&&B.includes(A))))return;if(!(norm(r.t).startsWith(norm(s.t))||bare(r.t)===bare(s.t)))return;
+  const extra=r.t.replace(/’/g,"'").toLowerCase().replace(s.t.toLowerCase(),'');
+  if(BAD.test(extra)||BAD.test(r.a)||/karaoke|tribute|\blive\b(?! forever)/i.test(r.al))return;
+  return{r,p:i+(MEH.test(r.t)?50:0)+(A===B?0:20)}}).filter(Boolean).sort((x,y)=>x.p-y.p)[0]?.r;
+async function find(s){const q=encodeURIComponent(s.a+' '+s.t.replace(/[()?]/g,''));let reached=false;
+  for(const src of SOURCES){try{const r=pick(s,await src(q));reached=true;if(r)return r}catch{}}
+  if(!reached)throw Error('offline');return null}
+
+/* ================= HOST ================= */
+let peer,code,P=new Map(),banned=new Set(),phase='setup',opt,round=0,cur,ahead,deck=[],t0=0,timer=0,job=0;
+const show=id=>{for(const s of ['setup','lobby','ask','reveal','end'])$(s).hidden=s!==id;$('bar').hidden=id==='setup'||id==='lobby';scrollTo(0,0)};
+const live=p=>p.conn?.open&&Date.now()-p.seen<16000;
+const ranked=()=>[...P.values()].sort((a,b)=>b.score-a.score);
+const rankOf=p=>1+[...P.values()].filter(o=>o.score>p.score).length;
+const base=()=>{const v=location.protocol.startsWith('http')?location.href:$('addr').value.trim();return v.split('#')[0]};
+function tell(p){
+  if(!p.conn?.open)return;
+  const m={t:'state',phase,name:p.name,score:p.score,n:round,total:opt.n};
+  if(phase==='ask'){m.left=Math.max(0,opt.t*1000-(performance.now()-t0));m.all=opt.t*1000;m.locked=!!p.ans}
+  if(phase==='reveal')Object.assign(m,{title:cur.s.t,artist:cur.s.a,ok:p.ok,gain:gain(p),rank:rankOf(p),of:P.size});
+  if(phase==='end')Object.assign(m,{rank:rankOf(p),of:P.size});
+  try{p.conn.send(m)}catch{}}
+const tellAll=()=>P.forEach(tell);
+
+function create(){
+  const b=base();$('hErr').textContent='';
+  if(!/^https?:\/\/[^\s/]+/.test(b)){$('hErr').textContent='Add the web address of this page first, starting with https://';$('addr').focus();return}
+  if(!window.Peer||!window.qrcode){$('hErr').textContent='Part of the page didn’t load. Check your connection and reload.';return}
+  save('addr',$('addr').value.trim());$('create').disabled=true;$('create').textContent='Creating…';
+  opt={n:+$('oN').value,t:+$('oT').value,e:$('oE').value};
+  const L='ABCDEFGHJKLMNPQRSTUVWXYZ';code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>L[x%24]).join('');
+  peer=new Peer(PRE+code,{});
+  const reset=()=>{$('create').disabled=false;$('create').textContent='Create game'};
+  peer.on('open',()=>{if(phase!=='setup')return;reset();phase='lobby';lobby()});
+  peer.on('connection',c=>c.on('data',m=>heard(c,m)));
+  peer.on('disconnected',()=>setTimeout(()=>{if(!peer.destroyed&&peer.disconnected)peer.reconnect()},1500));
+  peer.on('error',e=>{if(phase!=='setup')return;peer.destroy();reset();if(e.type==='unavailable-id')return create();$('hErr').textContent='Couldn’t reach the game server. Check your connection and try again.'})}
+function lobby(){
+  phase='lobby';round=0;P.forEach(p=>{p.score=p.base=0;p.ans=null});
+  const link=base()+'#'+code,q=qrcode(0,'M');q.addData(link);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});
+  $('url').textContent=base().replace(/^https?:\/\//,'');$('code').textContent=code;$('joinAt').textContent='Join code '+code;
+  const used=load('used',[]),pool=SONGS.filter(s=>opt.e==='all'||(opt.e==='80')===(s.y<1990));
+  let fresh=pool.filter(s=>!used.includes(s.id));if(fresh.length<opt.n+5){fresh=pool;save('used',[])}
+  deck=fresh.map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  prep();show('lobby');players();tellAll()}
+/* get the next clip ready early; ahead resolves to {s,clip} or throws */
+function prep(){ahead=(async()=>{while(deck.length){const s=deck.pop();let c;try{c=await find(s)}catch(e){deck.push(s);throw e}if(c){new Audio(c.clip).preload='auto';return{s,clip:c}}}throw Error('empty')})();ahead.catch(()=>{})}
+
+function heard(c,m){
+  if(!m||typeof m!=='object')return;
+  if(m.t==='hi'){
+    const pid=String(m.pid).slice(0,40);if(banned.has(pid)){c.send({t:'kick'});return}
+    let p=P.get(pid);
+    if(!p){if(P.size>=60){c.send({t:'full'});return}
+      let nm=String(m.name||'').replace(/\s+/g,' ').trim().slice(0,16)||'Player',k=2,base=nm;while([...P.values()].some(o=>o.name.toLowerCase()===nm.toLowerCase()))nm=base+' '+k++;
+      p={pid,name:nm,score:0,base:0,ans:null,ok:{s:false,a:false}};P.set(pid,p)}
+    if(p.conn&&p.conn!==c)p.conn.close();
+    p.conn=c;p.seen=Date.now();c.pid=pid;tell(p);players();if(phase==='ask')count();return}
+  const p=P.get(c.pid);if(!p||p.conn!==c)return;p.seen=Date.now();
+  if(m.t==='ping'){try{c.send({t:'pong'})}catch{}}
+  if(m.t==='ans'&&phase==='ask'&&m.n===round&&!p.ans){
+    const cut=x=>String(x??'').slice(0,80).trim(),s=cut(m.s),a=cut(m.a);
+    p.ans={s,a,frac:Math.max(0,1-(performance.now()-t0)/(opt.t*1000))};
+    p.ok={s:matches(s,cur.s.t)||matches(a,cur.s.t),a:matches(a,cur.s.a)||matches(s,cur.s.a)};
+    tell(p);count()}}
+/* song: up to 1000, artist: up to 500; half is for speed */
+const gain=p=>p.ans?Math.round(((p.ok.s?1000:0)+(p.ok.a?500:0))*(.5+.5*p.ans.frac)/10)*10:0;
+function players(){
+  const a=[...P.values()];$('pc').textContent=a.length?a.length+(a.length===1?' player':' players'):'Waiting for players';$('begin').disabled=!a.length;$('kickTip').hidden=!a.length;
+  $('chips').replaceChildren(...a.map(p=>{const li=el('li'),b=el('button',p.name,live(p)?'':'off');b.title='Remove '+p.name;b.onclick=()=>{banned.add(p.pid);P.delete(p.pid);try{p.conn.send({t:'kick'})}catch{}players()};li.append(b);return li}))}
+function count(){const on=[...P.values()].filter(p=>live(p)||p.ans),d=on.filter(p=>p.ans).length;$('got').textContent=`${d} of ${on.length} answered`;if(on.length&&d===on.length)reveal()}
+
+async function nextRound(){
+  const me=++job,btn=phase==='lobby'?$('begin'):$('next'),err=phase==='lobby'?$('lErr'):$('rErr'),was=btn.textContent;
+  err.textContent='';btn.disabled=true;btn.textContent='Loading song…';
+  au.muted=true;au.play().catch(()=>{});  /* lets the browser play sound later without another click */
+  const fail=t=>{btn.disabled=false;btn.textContent=was;err.textContent=t};
+  let got;for(let i=0;i<4&&!got;i++){
+    try{const x=await ahead;au.pause();au.src=x.clip.clip;au.load();
+      await new Promise((ok,no)=>{const t=setTimeout(no,8000);au.oncanplay=()=>{clearTimeout(t);ok()};au.onerror=()=>{clearTimeout(t);no()}});got=x}
+    catch(e){if(me!==job)return;prep();if(e?.message==='offline')return fail('The music service can’t be reached. Check your connection and try again.');if(e?.message==='empty')return fail('There are no more songs.')}}
+  if(me!==job)return;if(!got)return fail('That clip wouldn’t load. Try again.');
+  btn.disabled=false;btn.textContent=was;
+  cur=got;round++;prep();save('used',[...load('used',[]),cur.s.id]);
+  P.forEach(p=>{p.base=p.score;p.ans=null;p.ok={s:false,a:false}});
+  phase='count';$('mid').textContent=`Song ${round} of ${opt.n}`;$('tl').textContent='Song '+round;$('cue').textContent='Get ready';$('got').textContent='';$('fill').style.width='100%';$('endRound').hidden=true;$('clock').textContent=3;show('ask');tellAll();
+  for(let i=3;i>0;i--){$('clock').textContent=i;await sleep(900);if(me!==job)return}
+  au.muted=false;au.currentTime=0;
+  try{await au.play()}catch{$('cue').textContent='Click to play the song';$('clock').textContent='▶';await new Promise(r=>$('clock').onclick=r);$('clock').onclick=null;await au.play().catch(()=>{})}
+  if(me!==job)return;
+  t0=performance.now();phase='ask';$('cue').textContent='Name the song and artist';$('endRound').hidden=false;tellAll();count();
+  clearInterval(timer);timer=setInterval(()=>{const left=opt.t*1000-(performance.now()-t0);$('clock').textContent=Math.max(0,Math.ceil(left/1000));$('fill').style.width=Math.max(0,left/opt.t/10)+'%';if(left<-1200)reveal()},100)}
+function reveal(){
+  if(phase!=='ask')return;clearInterval(timer);phase='reveal';
+  $('rT').textContent=cur.s.t;$('rA').textContent=cur.s.a+', '+cur.s.y;$('cover').hidden=!cur.clip.art;if(cur.clip.art)$('cover').src=cur.clip.art;
+  $('buy').href=cur.clip.link;$('buy').textContent=cur.clip.shop;$('rErr').textContent='';
+  $('next').textContent=round>=opt.n?'See the winners':'Next song';$('finish').hidden=round>=opt.n;score();show('reveal')}
+function score(){
+  P.forEach(p=>p.score=p.base+gain(p));
+  $('rows').replaceChildren(...ranked().map(p=>{
+    const li=el('li'),pts=el('span',p.score.toLocaleString('en-GB'),'pts');if(gain(p))pts.append(el('small','+'+gain(p)));
+    const box=el('div',null,'ans');
+    if(!p.ans)box.textContent='No answer';else for(const k of ['s','a']){const b=el('button',(k==='s'?'Song: ':'Artist: ')+(p.ans[k]||'blank'));b.setAttribute('aria-pressed',p.ok[k]);b.onclick=()=>{p.ok[k]=!p.ok[k];score()};box.append(b)}
+    li.append(el('b',rankOf(p)),el('b',p.name),pts,box);return li}));
+  tellAll()}
+function finish(){
+  job++;au.pause();phase='end';const r=ranked(),H=[150,210,110],C=['var(--blue)','var(--red)','var(--ink)'];
+  $('mid').textContent='Final scores';
+  $('podium').replaceChildren(...[1,0,2].map((i,c)=>{const d=el('div');if(r[i]){d.append(el('b',r[i].name),el('span',r[i].score.toLocaleString('en-GB')));const s=el('div',rankOf(r[i]));s.style.cssText=`height:${H[c]}px;background:${C[c]}`;d.append(s)}return d}));
+  $('rest').textContent=r.slice(3).map(p=>`${rankOf(p)}. ${p.name} ${p.score.toLocaleString('en-GB')}`).join('   ');show('end');tellAll()}
+$('create').onclick=create;$('begin').onclick=nextRound;$('next').onclick=()=>round>=opt.n?finish():nextRound();$('finish').onclick=finish;$('endRound').onclick=reveal;$('again').onclick=lobby;
+$('vol').value=load('vol',.8);au.volume=$('vol').value;$('vol').oninput=()=>{au.volume=$('vol').value;save('vol',+$('vol').value)};
+setInterval(()=>{if(phase==='lobby')players();else if(phase==='ask')count()},4000);
+addEventListener('beforeunload',e=>{if(!['setup','end'].includes(phase))e.preventDefault()});
+
+/* ================= PHONE ================= */
+let room,me,pp,link,last=0,pn=0,sent=false,pt=0,joined=false,out=false,trying=0;
+const card=(big,small,cls)=>{$('nameForm').hidden=$('ansForm').hidden=true;$('pcard').hidden=false;$('pBig').textContent=big;$('pSmall').textContent=small||'';document.body.className=cls?'full '+cls:''};
+function phone(c){
+  room=c;$('host').hidden=true;$('phone').hidden=false;$('nick').value=load('nick','');
+  try{me=sessionStorage.getItem('rewind-pid')}catch{}
+  if(!me){me=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16)).join('');try{sessionStorage.setItem('rewind-pid',me)}catch{}}}
+function dial(){
+  if(out)return;clearTimeout(trying);trying=setTimeout(()=>{if(!link?.open){if(!joined)$('pErr').textContent='Still trying to connect. Check your internet and that the game is open on the big screen.';dial()}},10000);
+  try{link?.close()}catch{}
+  const go=()=>{const l=link=pp.connect(PRE+room,{reliable:true});
+    l.on('open',()=>{if(l!==link)return;last=Date.now();l.send({t:'hi',pid:me,name:$('nick').value})});
+    l.on('data',m=>{if(l!==link)return;last=Date.now();$('pErr').textContent='';got(m)});
+    l.on('close',()=>{if(l===link)lost()})};
+  if(pp&&!pp.destroyed&&!pp.disconnected&&pp.open)return go();
+  pp?.destroy();pp=new Peer(undefined,{});const mine=pp;pp.on('open',()=>{if(mine===pp)go()});
+  pp.on('error',e=>{if(mine!==pp||e.type!=='peer-unavailable')return;
+    if(joined)$('pErr').textContent='Lost the game. Trying to get back in…';
+    else{clearTimeout(trying);$('pcard').hidden=true;$('nameForm').hidden=false;$('pErr').textContent=`There’s no open game with the code ${room}. Check the big screen and scan again.`}})}
+const lost=()=>{if(out||!joined)return;$('pErr').textContent='Connection lost. Reconnecting…';clearTimeout(trying);trying=setTimeout(dial,1000)};
+function got(m){
+  if(m.t==='kick'){out=true;clearInterval(pt);return card('You’ve been removed','The host took you out of this game.','bad')}
+  if(m.t==='full'){out=true;return card('This game is full','')}
+  if(m.t!=='state')return;
+  joined=true;$('pName').textContent=m.name;$('pScore').textContent=m.score.toLocaleString('en-GB');
+  if(m.phase!=='ask')clearInterval(pt);
+  const place=`You’re ${ord(m.rank)} of ${m.of}`;
+  if(m.phase==='lobby')card('You’re in!','See your name on the big screen? Wait for the host to start.');
+  if(m.phase==='count')card('Get ready','Song '+m.n+' of '+m.total);
+  if(m.phase==='ask'){
+    if(m.locked)return card('Locked in!','Waiting for everyone else.');
+    if(pn!==m.n||$('ansForm').hidden){if(pn!==m.n){$('aS').value=$('aA').value='';sent=false}pn=m.n;document.body.className='';$('pcard').hidden=$('nameForm').hidden=true;$('ansForm').hidden=false;$('pQ').textContent='Song '+m.n;$('aS').focus()}
+    const end=performance.now()+m.left;clearInterval(pt);pt=setInterval(()=>{const l=end-performance.now();$('pFill').style.width=Math.max(0,l/m.all*100)+'%';if(l<200){clearInterval(pt);answer()}},100)}
+  if(m.phase==='reveal'){const s=m.ok.s,a=m.ok.a;card(s&&a?'Both right!':s?'Got the song!':a?'Got the artist!':'Not this time',`${m.title} by ${m.artist}. ${m.gain?'+'+m.gain+' points. ':''}${place}.`,s||a?'good':'bad')}
+  if(m.phase==='end')card(m.rank===1?'You win!':`You finished ${ord(m.rank)}`,m.score.toLocaleString('en-GB')+' points',m.rank===1?'good':'')}
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+function answer(){const s=$('aS').value.trim(),a=$('aA').value.trim();if(!s&&!a||$('ansForm').hidden)return;if(!link?.open)return $('pErr').textContent='Reconnecting. Try again in a moment.';link.send({t:'ans',n:pn,s,a});sent=true}
+$('nameForm').onsubmit=e=>{e.preventDefault();if(!$('nick').value.trim())return;if(!window.Peer)return $('pErr').textContent='Part of the page didn’t load. Reload and try again.';
+  save('nick',$('nick').value.trim());$('pErr').textContent='';card('Joining…','');dial();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}};
+$('ansForm').onsubmit=e=>{e.preventDefault();if(document.activeElement===$('aS')&&!$('aA').value)return $('aA').focus();if(!$('aS').value.trim()&&!$('aA').value.trim())return $('aS').focus();answer()};
+setInterval(()=>{if(!joined||out)return;if(link?.open){try{link.send({t:'ping'})}catch{}if(Date.now()-last>14000){last=Date.now();dial()}}},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&joined&&!out&&(!link?.open||Date.now()-last>9000)){$('pErr').textContent='Reconnecting…';dial()}});
+
+/* ---- which screen ---- */
+$('codeForm').onsubmit=e=>{e.preventDefault();const c=$('codeIn').value.trim().toUpperCase();if(/^[A-Z]{5}$/.test(c))location.hash=c;else $('codeIn').focus()};
+$('addr').value=load('addr','');$('addrBox').hidden=location.protocol.startsWith('http');
+const route=()=>{const c=location.hash.slice(1).toUpperCase();if(/^[A-Z]{5}$/.test(c)&&phase==='setup'){if(room&&room!==c)return location.reload();phone(c)}};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
